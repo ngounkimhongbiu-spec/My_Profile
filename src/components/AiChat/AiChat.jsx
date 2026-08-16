@@ -259,9 +259,9 @@ function BotMessage({ text, isSpeaking }) {
    ───────────────────────────────────────────────────────────── */
 const AiChat = () => {
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState('km'); // Default to Khmer as requested
+  const [lang, setLang] = useState('en'); // Default English
   const [messages, setMessages] = useState([
-    { role: 'bot', text: KB_KM.greet, id: 0 },
+    { role: 'bot', text: KB_EN.greet, id: 0 },
   ]);
   const [input, setInput] = useState('');
   const [muted, setMuted] = useState(true);
