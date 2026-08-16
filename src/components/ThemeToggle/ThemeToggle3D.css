@@ -1,0 +1,179 @@
+/* ==========================================================================
+   3D LIGHT / DARK MODE TOGGLE BUTTON — TACTILE PHYSICAL SWITCH
+   ========================================================================== */
+
+.theme-toggle-3d {
+  position: relative;
+  width: 64px;
+  height: 34px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 600px;
+  transform-style: preserve-3d;
+  flex-shrink: 0;
+}
+
+/* Recessed 3D Physical Track */
+.toggle-track-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.7),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.theme-toggle-3d.is-dark .toggle-track-3d {
+  background: linear-gradient(135deg, #07090e 0%, #121826 100%);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.theme-toggle-3d.is-light .toggle-track-3d {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Background Icons in Track */
+.track-indicator-dark,
+.track-indicator-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.moon-icon {
+  color: #00f0ff;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+}
+
+.sun-icon {
+  color: #f59e0b;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7));
+}
+
+.theme-toggle-3d.is-dark .track-indicator-light {
+  opacity: 0.35;
+}
+
+.theme-toggle-3d.is-light .track-indicator-dark {
+  opacity: 0.35;
+}
+
+/* 3D Tactile Sliding Thumb Sphere */
+.toggle-thumb-3d {
+  position: absolute;
+  top: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-3d.is-dark .toggle-thumb-3d {
+  left: 4px;
+}
+
+.theme-toggle-3d.is-light .toggle-thumb-3d {
+  left: calc(100% - 30px);
+}
+
+.thumb-metallic-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(0, 240, 255, 0.4);
+}
+
+.theme-toggle-3d.is-dark .thumb-metallic-body {
+  background: radial-gradient(circle at 35% 30%, #00f0ff 0%, #4f46e5 70%, #1e1b4b 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(0, 240, 255, 0.6);
+}
+
+.theme-toggle-3d.is-light .thumb-metallic-body {
+  background: radial-gradient(circle at 35% 30%, #fde047 0%, #f59e0b 65%, #b45309 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 0 15px rgba(245, 158, 11, 0.7);
+}
+
+.thumb-active-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  z-index: 2;
+}
+
+.thumb-active-icon.dark {
+  color: #06070a;
+}
+
+.thumb-active-icon.light {
+  color: #06070a;
+}
+
+/* 3D Specular Glare Arc on Thumb */
+.thumb-specular-glare {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 10px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+/* Outer 3D Neon Edge Rim */
+.toggle-outer-3d-rim {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-toggle-3d:hover .toggle-outer-3d-rim {
+  opacity: 1;
+}

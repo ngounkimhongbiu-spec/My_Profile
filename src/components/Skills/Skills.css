@@ -1,158 +1,379 @@
+/* ==========================================================================
+   SKILLS & TECH ARSENAL SECTION — 3D CYBER EDITORIAL
+   ========================================================================== */
+
 .skills-section {
-  background: var(--bg-primary);
   position: relative;
+  z-index: 2;
 }
 
-.skills-section::before {
-  content: '';
+/* ──────────────── INFINITE MARQUEE RIBBON ──────────────── */
+.skills-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.skills-marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.skills-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: rgba(16, 20, 36, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  color: #00f0ff;
+  font-size: 0.6rem;
+}
+
+/* ──────────────── CYBER NUMBERED FILTER NAV ──────────────── */
+.skills-filter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.filter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  background: rgba(12, 16, 26, 0.8);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: #94a3b8;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cat-num-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #64748b;
+  transition: color 0.25s ease;
+}
+
+.tab-icon {
+  font-size: 0.95rem;
+}
+
+.filter-pill-btn:hover {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: rgba(0, 240, 255, 0.4);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.filter-pill-btn:hover .cat-num-tag {
+  color: #00f0ff;
+}
+
+.filter-pill-btn.active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(99, 102, 241, 0.3) 100%);
+  border-color: #00f0ff;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.35), 0 0 15px rgba(99, 102, 241, 0.25);
+}
+
+.filter-pill-btn.active .cat-num-tag {
+  color: #00f0ff;
+}
+
+/* ──────────────── 3D SKILLS CARDS GRID ──────────────── */
+.skills-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-bottom: 4rem;
+  perspective: 1200px;
+}
+
+.skill-card-3d-wrap {
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+.skill-card-surface {
+  position: relative;
+  background: rgba(10, 13, 22, 0.88);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card-3d-wrap:hover .skill-card-surface {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 240, 255, 0.18);
+}
+
+/* Holographic 3D Light Glare Follower */
+.card-glare-overlay {
   position: absolute;
-  bottom: -100px;
-  left: -100px;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.05), transparent 70%);
+  inset: 0;
+  pointer-events: none;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+/* Card Header Top Row */
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  position: relative;
+  z-index: 2;
+}
+
+.skill-icon-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.skill-card-3d-wrap:hover .skill-icon-avatar {
+  transform: scale(1.08);
+}
+
+.skill-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-grow: 1;
+}
+
+.skill-title-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.skill-level-pill {
+  width: fit-content;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-desc-text {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: 0.25rem 0 1.25rem;
+  flex-grow: 1;
+  position: relative;
+  z-index: 2;
+}
+
+/* ──────────────── DYNAMIC NEON LASER TUBE PROGRESS BAR ──────────────── */
+.skill-track-wrap {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  overflow: visible;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 2;
+}
+
+.skill-track-fill {
+  height: 100%;
+  border-radius: 9999px;
+  position: relative;
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.progress-glow-head {
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+}
+
+/* Cyber Decorative Corner Dots */
+.card-corner-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-bottom: 3rem;
+.cc-tl { top: 8px; left: 8px; }
+.cc-tr { top: 8px; right: 8px; }
+.cc-bl { bottom: 8px; left: 8px; }
+.cc-br { bottom: 8px; right: 8px; }
+
+/* ──────────────── ARCHITECTURE & SPECIALIZATIONS BANNER ──────────────── */
+.skills-specialties-banner {
+  background: rgba(10, 13, 22, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.85rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.skill-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 2rem;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.skill-card:hover {
-  border-color: rgba(124, 58, 237, 0.4);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.skill-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-}
-
-.skill-cat-indicator {
-  width: 4px;
-  height: 24px;
-  border-radius: 4px;
-}
-
-.skill-cat-title {
-  font-size: 1.1rem;
+.specialties-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00f0ff;
+  margin-bottom: 1.1rem;
   font-weight: 700;
-  color: var(--text-primary);
 }
 
-.skill-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.skill-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.skill-name-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.skill-icon {
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-}
-
-.skill-name {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.skill-percent {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
-}
-
-.skill-bar-track {
-  height: 5px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  height: 100%;
-  border-radius: 10px;
-}
-
-/* Tech Badges */
-.tech-badges {
-  text-align: center;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.badges-label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
-  margin-bottom: 1rem;
-}
-
-.badges-row {
+.specialties-tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: center;
+  gap: 0.65rem;
 }
 
-.tech-badge {
-  padding: 0.4rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
+.specialty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 50px;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  font-family: 'Fira Code', monospace;
-  transition: all 0.2s;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  transition: all 0.25s ease;
 }
 
-.tech-badge:hover {
-  border-color: var(--accent-1);
-  color: var(--accent-1);
-  background: rgba(124, 58, 237, 0.08);
+.badge-spark {
+  color: #00f0ff;
+  font-size: 0.75rem;
 }
 
-@media (max-width: 900px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
+.specialty-badge:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+  .skills-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .skills-grid {
+@media (max-width: 640px) {
+  .skills-section {
+    padding: 3.5rem 0;
+  }
+
+  .skills-filter-nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-bottom: 0.6rem;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    scrollbar-width: none;
+  }
+
+  .skills-filter-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .skills-cards-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-modern-card {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .skills-specialties-banner {
+    padding: 1.3rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .specialties-badges-wrap {
+    justify-content: flex-start;
+    gap: 0.45rem;
+  }
+
+  .specialty-badge {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
   }
 }
+

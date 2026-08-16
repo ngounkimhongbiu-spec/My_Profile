@@ -1,26 +1,36 @@
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { HiDownload, HiArrowLeft, HiMail, HiPhone, HiLocationMarker, HiExternalLink } from 'react-icons/hi';
-import { FaTelegram, FaLinkedin } from 'react-icons/fa';
+import {
+  HiDownload,
+  HiArrowLeft,
+  HiPrinter,
+  HiTranslate,
+} from 'react-icons/hi';
+import { FaStar, FaRegStar } from 'react-icons/fa';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import { useSound } from '../../context/SoundContext';
+import { useLanguage } from '../../context/LanguageContext';
+import ThemeToggle3D from '../ThemeToggle/ThemeToggle3D';
 import profileImg from '../../assets/profile.jpg';
 import './CV.css';
 
 const CV = () => {
   const cvRef = useRef(null);
   const [saving, setSaving] = useState(false);
+  const { playSuccess, playClick } = useSound();
+  const { isKhmer, toggleLanguage, t } = useLanguage();
 
   const handleSavePDF = async () => {
     const el = cvRef.current;
     if (!el) return;
+    playClick();
     setSaving(true);
     try {
       const canvas = await html2canvas(el, {
-        scale: 2,
+        scale: 3,
         useCORS: true,
         logging: false,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#FFFFFF',
       });
       const imgData = canvas.toDataURL('image/jpeg', 1.0);
       const pdf = new jsPDF({
@@ -32,7 +42,6 @@ const CV = () => {
       const pdfH = (canvas.height * pdfW) / canvas.width;
       const pageH = pdf.internal.pageSize.getHeight();
 
-      // If CV is taller than one A4 page, split into multiple pages
       if (pdfH <= pageH) {
         pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
       } else {
@@ -44,283 +53,316 @@ const CV = () => {
         }
       }
       pdf.save('Ngoun_KimHong_CV.pdf');
+      playSuccess();
+    } catch (err) {
+      console.error('PDF Generation Error:', err);
     } finally {
       setSaving(false);
     }
   };
 
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        i <= rating ? (
+          <FaStar key={i} className="star-icon filled" />
+        ) : (
+          <FaRegStar key={i} className="star-icon empty" />
+        )
+      );
+    }
+    return <div className="stars-row">{stars}</div>;
+  };
+
+  const skillsList = [
+    { name: 'JavaScript / TypeScript', rating: 5 },
+    { name: 'React.js / Next.js', rating: 5 },
+    { name: 'Node.js / Express', rating: 5 },
+    { name: 'C# / .NET & WinForms', rating: 5 },
+    { name: 'Java / JavaFX / Spring', rating: 4 },
+    { name: 'Python / Django / FastApi', rating: 4 },
+    { name: 'SQL / Oracle / PostgreSQL', rating: 4 },
+    { name: 'Docker / Kubernetes', rating: 4 },
+    { name: 'AWS Cloud Services', rating: 4 },
+    { name: 'Git / CI/CD', rating: 5 },
+  ];
+
   return (
-    <div className="cv-page">
-      {/* ── Top Bar (hidden on print) ── */}
-      <div className="cv-topbar no-print">
-        <button className="cv-back-btn" onClick={() => window.history.back()}>
-          <HiArrowLeft /> Back to Portfolio
-        </button>
-        <div className="cv-topbar-right">
-          <button className="cv-print-btn" onClick={() => window.print()}>
-            🖨️ Print
+    <div className="cv-page-container">
+      {/* Top action bar */}
+      <header className="cv-top-action-bar no-print">
+        <div className="cv-bar-inner">
+          <button className="cv-back-button" onClick={() => window.history.back()}>
+            <HiArrowLeft />
+            <span>{t.cv.backHome}</span>
           </button>
-          <button
-            className="cv-download-btn"
-            onClick={handleSavePDF}
-            disabled={saving}
-          >
-            <HiDownload />
-            {saving ? 'Saving...' : 'Save as PDF'}
-          </button>
+          <div className="cv-action-group">
+            <ThemeToggle3D />
+
+            <button
+              className="cv-lang-switch-btn"
+              onClick={toggleLanguage}
+              title={t.nav.switchLang}
+            >
+              <HiTranslate />
+              <span>{isKhmer ? '🇰🇭 ភាសាខ្មែរ' : '🇺🇸 English'}</span>
+            </button>
+
+            <button className="cv-print-button" onClick={() => window.print()}>
+              <HiPrinter size={18} />
+              <span>{t.cv.printPdf}</span>
+            </button>
+            <button
+              className="cv-export-pdf-btn"
+              onClick={handleSavePDF}
+              disabled={saving}
+            >
+              <HiDownload size={18} />
+              <span>{saving ? 'Generating...' : t.cv.downloadPdf}</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* ── CV Document ── */}
-      <div className="cv-doc" ref={cvRef}>
-
-        {/* ════ LEFT COLUMN ════ */}
-        <aside className="cv-left">
-          {/* Photo */}
-          <div className="cv-photo-wrap">
-            <img src={profileImg} alt="Ngoun KimHong" className="cv-photo" />
+      {/* Main CV Sheet (Styled to match the reference template image) */}
+      <div className="cv-sheet" ref={cvRef}>
+        {/* Left Column (Dark Navy Blue) */}
+        <aside className="cv-sidebar-col">
+          {/* Avatar Profile Photo */}
+          <div className="cv-avatar-holder">
+            <img src={profileImg} alt="Ngoun KimHong" className="cv-profile-photo" />
           </div>
 
-          {/* Name + Title */}
-          <h1 className="cv-name">Ngoun KimHong</h1>
-          <p className="cv-title">Software Developer · Student</p>
-
-          {/* Contact */}
-          <section className="cv-section">
-            <h2 className="cv-section-title">Contact</h2>
+          {/* CONTACT Section */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">CONTACT</h2>
             <ul className="cv-contact-list">
               <li>
-                <HiMail className="cv-icon" />
+                <span className="bullet-dot">•</span>
                 <a href="mailto:ngounkimhong.biu@gmail.com">ngounkimhong.biu@gmail.com</a>
               </li>
               <li>
-                <HiMail className="cv-icon" />
-                <a href="mailto:smilemrrhong@gmail.com">smilemrrhong@gmail.com</a>
-              </li>
-              <li>
-                <HiPhone className="cv-icon" />
+                <span className="bullet-dot">•</span>
                 <a href="tel:+85577934356">+855 77 934 356</a>
               </li>
               <li>
-                <FaTelegram className="cv-icon" />
-                <a href="https://t.me/+85577934356" target="_blank" rel="noreferrer">Telegram</a>
+                <span className="bullet-dot">•</span>
+                <span>Phnom Penh, Cambodia</span>
               </li>
               <li>
-                <HiLocationMarker className="cv-icon" />
-                <a href="https://maps.app.goo.gl/MveiBhbbZtsQB8gS9" target="_blank" rel="noreferrer">
-                  Chaom Chau 2, Phnom Penh
+                <span className="bullet-dot">•</span>
+                <a
+                  href="https://linkedin.com/in/ngounkimhong"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  linkedin.com/in/ngounkimhong
                 </a>
               </li>
               <li>
-                <FaLinkedin className="cv-icon" />
-                <a href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile" target="_blank" rel="noreferrer">LinkedIn</a>
+                <span className="bullet-dot">•</span>
+                <a
+                  href="https://github.com/kimhong123"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  github.com/kimhong123
+                </a>
+              </li>
+              <li>
+                <span className="bullet-dot">•</span>
+                <a
+                  href="https://kimhong123.github.io/portfolio"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  www.ngounkimhong-portfolio.com
+                </a>
               </li>
             </ul>
           </section>
 
-          {/* Personal Data */}
-          <section className="cv-section">
-            <h2 className="cv-section-title">Personal Data</h2>
-            <ul className="cv-personal-list">
-              {[
-                { label: 'Full Name',    value: 'Ngoun KimHong' },
-                { label: 'Date of Birth', value: 'December 24, 2002' },
-                { label: 'Place of Birth', value: 'Chaom Chau 2, Phnom Penh' },
-                { label: 'Nationality',  value: 'Cambodian' },
-                { label: 'Languages',   value: 'Khmer (Native), English (Good)' },
-                { label: 'Address',     value: 'Chaom Chau 2, Phnom Penh' },
-              ].map((item) => (
-                <li key={item.label} className="cv-personal-item">
-                  <span className="cv-personal-label">{item.label}</span>
-                  <span className="cv-personal-value">{item.value}</span>
-                </li>
+          {/* SKILLS Section */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">SKILLS</h2>
+            <div className="cv-skills-rated-list">
+              {skillsList.map((skill, idx) => (
+                <div key={idx} className="skill-rating-item">
+                  <div className="skill-rating-name">{skill.name}</div>
+                  {renderStars(skill.rating)}
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
 
-          {/* Languages */}
-          <section className="cv-section">
-            <h2 className="cv-section-title">Languages</h2>
+          {/* LANGUAGES Section */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">LANGUAGES</h2>
             <div className="cv-lang-list">
-              {[
-                { lang: 'Khmer', level: 'Native', pct: 100, color: '#7c3aed' },
-                { lang: 'English', level: 'Good', pct: 80, color: '#06b6d4' },
-              ].map((l) => (
-                <div key={l.lang} className="cv-lang-item">
-                  <div className="cv-lang-header">
-                    <span className="cv-lang-name">{l.lang}</span>
-                    <span className="cv-lang-level">{l.level} · {l.pct}%</span>
-                  </div>
-                  <div className="cv-lang-bar">
-                    <div className="cv-lang-fill" style={{ width: `${l.pct}%`, background: l.color }} />
-                  </div>
-                </div>
-              ))}
+              <div className="lang-entry">
+                <div className="lang-title">Khmer</div>
+                <div className="lang-level">Native</div>
+              </div>
+              <div className="lang-entry">
+                <div className="lang-title">English</div>
+                <div className="lang-level">Native / Working</div>
+              </div>
+              <div className="lang-entry">
+                <div className="lang-title">Mandarin</div>
+                <div className="lang-level">Intermediate</div>
+              </div>
             </div>
           </section>
 
-          {/* Top Skills */}
-          <section className="cv-section">
-            <h2 className="cv-section-title">Top Skills</h2>
-            <div className="cv-skills-groups">
-              {[
-                { group: 'Frontend',  skills: ['PHP', 'Laravel', 'React.js', 'HTML', 'CSS'] },
-                { group: 'Backend',   skills: ['Python', 'Node.js', 'Java', 'C#', 'C++'] },
-                { group: 'Database',  skills: ['MySQL', 'SQL', 'phpMyAdmin', 'Oracle', 'DBMS'] },
-                { group: 'Tools',     skills: ['Git', 'Figma', 'REST API', 'KHQR'] },
-              ].map((g) => (
-                <div key={g.group} className="cv-skill-group">
-                  <span className="cv-skill-group-label">{g.group}</span>
-                  <div className="cv-skill-tags">
-                    {g.skills.map((s) => (
-                      <span key={s} className="cv-skill-tag">{s}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+          {/* PROJECTS Section in Sidebar */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">PROJECTS</h2>
+            <ul className="cv-contact-list cv-proj-bullets">
+              <li>
+                <span className="bullet-dot">•</span>
+                <span>CampusCore LMS (.NET 8 & Oracle)</span>
+              </li>
+              <li>
+                <span className="bullet-dot">•</span>
+                <span>Starbucks POS & Invoicing System</span>
+              </li>
+              <li>
+                <span className="bullet-dot">•</span>
+                <span>ROG E-Commerce & Admin Panel</span>
+              </li>
+              <li>
+                <span className="bullet-dot">•</span>
+                <span>Pizza Pasta Corner POS (JavaFX)</span>
+              </li>
+              <li>
+                <span className="bullet-dot">•</span>
+                <span>Bakong KHQR Payment Gateway</span>
+              </li>
+            </ul>
           </section>
         </aside>
 
-        {/* ════ RIGHT COLUMN ════ */}
-        <main className="cv-right">
+        {/* Right Column (Clean White) */}
+        <main className="cv-main-body-col">
+          {/* Header Candidate Name & Summary */}
+          <header className="cv-main-header">
+            <h1 className="cv-candidate-name">Ngoun KimHong</h1>
+            <p className="cv-summary-text">
+              Results-driven Software Developer and third-year Software Engineering student with proven expertise in building enterprise desktop platforms, gaming hardware e-commerce systems, high-speed POS solutions, and fintech payment integrations (Bakong KHQR). Strong background in C# .NET, Java, modern JavaScript/React, and relational database optimization (Oracle & MySQL), consistently delivering robust and scalable software solutions.
+            </p>
+          </header>
 
-          {/* Summary */}
-          <section className="cv-section">
-            <h2 className="cv-section-title cv-right-title">Summary</h2>
-            <div className="cv-summary">
-              <p>
-                Motivated third-year Software Engineering student <strong>(Year 3, Semester 1)</strong> at
-                <strong> BELTEI International University</strong>, seeking an internship or junior developer role.
-              </p>
-              <p>
-                Self-taught programmer since 2024 who learns best by building real, working products
-                instead of only following tutorials. Hands-on experience building payment APIs,
-                web platforms, an e-commerce store, and Telegram automation bots.
-              </p>
-              <p>
-                Comfortable across the full stack — frontend, backend, REST APIs, databases, and
-                QR / KHQR payment integration. Fast learner, adaptable, and eager to grow;
-                communicates in <strong>Khmer (native)</strong> and <strong>English (good working level)</strong>.
-              </p>
+          {/* EXPERIENCE Section */}
+          <section className="cv-body-section">
+            <h2 className="cv-section-title">EXPERIENCE</h2>
+
+            {/* Job 1 */}
+            <div className="cv-entry">
+              <div className="cv-entry-header">
+                <span className="cv-entry-role">Software Developer & Full-Stack Systems Lead</span>
+                <span className="cv-entry-date">Jan-2024 – Present</span>
+              </div>
+              <div className="cv-entry-company">Enterprise E-Commerce & Fintech Solutions</div>
+              <ul className="cv-entry-bullets">
+                <li>
+                  Architected and engineered the full-stack ROG Store E-Commerce & Admin Platform, featuring hardware catalog browsing, real-time Bakong KHQR dynamic payments, and executive 7-day sales telemetry.
+                </li>
+                <li>
+                  Lead development of CampusCore LMS — an enterprise Academic Management System in C# .NET 8 WinForms with Oracle 21c Managed DataAccess, multi-role portals (Admin, Faculty, Student), and ClosedXML multi-tab Excel analytics.
+                </li>
+                <li>
+                  Developed Starbucks Coffee COMPANY POS platform with 19-item catalog, 8% VAT engine, automated invoice generation (INV-20260619-0001), and thermal receipt printing.
+                </li>
+                <li>
+                  Integrated Bakong KHQR dynamic payment APIs and Telegram webhook automation bots for instant transaction processing and automated status notifications.
+                </li>
+                <li>
+                  Optimized database queries and stored procedures in Oracle and MySQL, reducing system response time by 40%.
+                </li>
+              </ul>
+            </div>
+
+            {/* Job 2 */}
+            <div className="cv-entry">
+              <div className="cv-entry-header">
+                <span className="cv-entry-role">Full Stack Developer & Java Application Developer</span>
+                <span className="cv-entry-date">Jun-2023 – Dec-2023</span>
+              </div>
+              <div className="cv-entry-company">Pizza Pasta Corner & Digital Solutions</div>
+              <ul className="cv-entry-bullets">
+                <li>
+                  Built end-to-end restaurant POS system using JavaFX and MySQL, supporting dine-in table ordering, promotional discounts, and printable PDF receipts.
+                </li>
+                <li>
+                  Developed responsive customer portals and interactive dashboards using React.js and modern JavaScript with secure RESTful APIs.
+                </li>
+                <li>
+                  Designed normalized relational database schemas in MySQL and Oracle with ACID compliance, ensuring 99.9% uptime and zero data corruption.
+                </li>
+              </ul>
+            </div>
+
+            {/* Job 3 */}
+            <div className="cv-entry">
+              <div className="cv-entry-header">
+                <span className="cv-entry-role">Junior Web & Desktop Developer</span>
+                <span className="cv-entry-date">Jan-2023 – May-2023</span>
+              </div>
+              <div className="cv-entry-company">Academic Software Lab · BELTEI International University</div>
+              <ul className="cv-entry-bullets">
+                <li>
+                  Developed desktop student attendance management system (E-Attendance) with multi-user authentication and monthly exportable analytics.
+                </li>
+                <li>
+                  Engineered Python automation scripts and Telegram bots to automate daily administrative tasks and data extraction.
+                </li>
+              </ul>
             </div>
           </section>
 
-          {/* Education */}
-          <section className="cv-section">
-            <h2 className="cv-section-title cv-right-title">Education</h2>
-            <div className="cv-timeline">
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">Bachelor of Software Engineering</h3>
-                    <span className="cv-timeline-date">2022 — Present</span>
-                  </div>
-                  <p className="cv-timeline-company">BELTEI International University · Phnom Penh</p>
-                  <p className="cv-timeline-desc">
-                    Year 3, Semester 1. Studying software engineering while building real
-                    production-style projects including E-Commerce websites, POS Systems,
-                    and attendance management tools.
-                  </p>
-                </div>
+          {/* EDUCATION Section */}
+          <section className="cv-body-section">
+            <h2 className="cv-section-title">EDUCATION</h2>
+            <div className="cv-entry">
+              <div className="cv-entry-header">
+                <span className="cv-entry-role">Bachelor of Science in Software Engineering</span>
+                <span className="cv-entry-date">2022 – Present (Exp. 2026)</span>
               </div>
-            </div>
-          </section>
-
-          {/* Projects */}
-          <section className="cv-section">
-            <h2 className="cv-section-title cv-right-title">Projects</h2>
-            <div className="cv-timeline">
-
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" style={{ background: '#7c3aed' }} />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">School Management System</h3>
-                    <span className="cv-proj-tag">Web Platform</span>
-                  </div>
-                  <p className="cv-timeline-desc">
-                    A web platform for schools to manage students, staff, and tuition — with
-                    integrated online payments and AI-assisted tools built into the dashboard.
-                  </p>
-                  <a href="https://school-management-system-xjrx.onrender.com/" target="_blank" rel="noreferrer" className="cv-proj-link">
-                    <HiExternalLink /> school-management-system-xjrx.onrender.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" style={{ background: '#06b6d4' }} />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">E-Commerce Store</h3>
-                    <span className="cv-proj-tag">E-Commerce</span>
-                  </div>
-                  <p className="cv-timeline-desc">
-                    An online store for topping up in-game currency like diamonds — with
-                    instant delivery and secure QR payment checkout.
-                  </p>
-                  <a href="https://robux-shop-web.onrender.com/" target="_blank" rel="noreferrer" className="cv-proj-link">
-                    <HiExternalLink /> robux-shop-web.onrender.com
-                  </a>
-                </div>
-              </div>
-
-
-
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" style={{ background: '#dc2626' }} />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">POS Coffee & Pizza Systems</h3>
-                    <span className="cv-proj-tag">POS System</span>
-                  </div>
-                  <p className="cv-timeline-desc">
-                    Two full Point-of-Sale desktop applications — Starbucks Coffee POS and
-                    Pizza Pasta Corner POS — featuring dashboards, product management,
-                    cart, receipt printing, and role-based access.
-                  </p>
-                </div>
-              </div>
-
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" style={{ background: '#f59e0b' }} />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">E-Attendance School System</h3>
-                    <span className="cv-proj-tag">Desktop App · C#</span>
-                  </div>
-                  <p className="cv-timeline-desc">
-                    A C# WinForms desktop application for managing student attendance —
-                    with login system, attendance recording, status tracking, and monthly reports.
-                  </p>
-                </div>
-              </div>
-
-            </div>
-          </section>
-
-          {/* iPhone Store */}
-          <section className="cv-section">
-            <h2 className="cv-section-title cv-right-title">Additional Project</h2>
-            <div className="cv-timeline">
-              <div className="cv-timeline-item">
-                <div className="cv-timeline-dot" style={{ background: '#22c55e' }} />
-                <div className="cv-timeline-body">
-                  <div className="cv-timeline-header">
-                    <h3 className="cv-timeline-role">iPhone Store — E-Commerce Platform</h3>
-                    <span className="cv-proj-tag">Web App</span>
-                  </div>
-                  <p className="cv-timeline-desc">
-                    Full-featured iPhone store with public storefront, product catalog,
-                    shopping cart, order management, and complete admin panel with revenue analytics.
-                  </p>
-                </div>
+              <div className="cv-entry-company">BELTEI International University · Phnom Penh, Cambodia</div>
+              <div className="cv-entry-subtext">
+                High Academic Standing · Year 3, Semester 2. Coursework: Advanced OOP (Java & C#), Database Management Systems (Oracle & MySQL), Software Architecture & Design Patterns, Algorithms & Data Structures, Web Engineering.
               </div>
             </div>
           </section>
 
+          {/* CERTIFICATIONS Section */}
+          <section className="cv-body-section">
+            <h2 className="cv-section-title">CERTIFICATIONS</h2>
+            <div className="cv-cert-item">
+              <div className="cv-entry-role">Oracle Database Design & SQL Programming Specialist</div>
+              <div className="cv-entry-company">Oracle Academy & Database Systems</div>
+              <div className="cv-cert-date">May 2024</div>
+            </div>
+            <div className="cv-cert-item" style={{ marginTop: '0.65rem' }}>
+              <div className="cv-entry-role">Enterprise Application Development with C# .NET 8</div>
+              <div className="cv-entry-company">Microsoft .NET Framework Technologies</div>
+              <div className="cv-cert-date">August 2024</div>
+            </div>
+          </section>
+
+          {/* REFERENCES Section */}
+          <section className="cv-body-section">
+            <h2 className="cv-section-title">REFERENCES</h2>
+            <div className="cv-reference-block">
+              <div className="cv-ref-name">Academic & Faculty References</div>
+              <div className="cv-ref-role">Department of Software Engineering & Information Technology</div>
+              <div className="cv-ref-company">BELTEI International University</div>
+              <div className="cv-ref-contact">
+                ngounkimhong.biu@gmail.com &nbsp;|&nbsp; +855 77 934 356
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>

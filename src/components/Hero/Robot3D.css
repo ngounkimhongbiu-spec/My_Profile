@@ -1,0 +1,503 @@
+/* ==========================================================================
+   ROBOT 3D & FRAMER MOTION INTERACTIVE STAGE CSS
+   ========================================================================== */
+
+.robot-3d-stage {
+  position: absolute;
+  top: 15px;
+  right: 4%;
+  width: 620px;
+  height: calc(100% - 30px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  cursor: grab;
+  user-select: none;
+}
+
+.robot-3d-stage:active {
+  cursor: grabbing;
+}
+
+.robot-3d-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* ──────────────── 1. HOLOGRAPHIC 3D PEDESTAL PLATFORM ──────────────── */
+.robot-pedestal-assembly {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%) translateZ(-40px);
+  width: 520px;
+  height: 220px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Floor Reflection Glow */
+.pedestal-floor-glow {
+  position: absolute;
+  bottom: -20px;
+  width: 580px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 240, 255, 0.45) 0%,
+    rgba(99, 102, 241, 0.22) 40%,
+    rgba(0, 0, 0, 0) 75%
+  );
+  filter: blur(24px);
+  transform: translateZ(-20px);
+}
+
+.pedestal-disc-perspective {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: perspective(650px) rotateX(74deg);
+  transform-style: preserve-3d;
+}
+
+/* Outer Cyan Neon Ring */
+.pedestal-outer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 240, 255, 0.85);
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.75), inset 0 0 35px rgba(0, 240, 255, 0.45);
+  animation: pedestal-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes pedestal-pulse {
+  0% {
+    border-color: rgba(0, 240, 255, 0.6);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 25px rgba(0, 240, 255, 0.3);
+  }
+  100% {
+    border-color: #00f0ff;
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.95), inset 0 0 55px rgba(0, 240, 255, 0.6);
+  }
+}
+
+/* Dashed Tracker Ring Rotating */
+.pedestal-tracker-ring {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 2px dashed rgba(99, 102, 241, 0.9);
+  animation: pedestal-rotate-cw 18s linear infinite;
+}
+
+@keyframes pedestal-rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Concentric Laser Grid Disc */
+.pedestal-grid-disc {
+  position: absolute;
+  inset: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.45) 0%,
+    rgba(99, 102, 241, 0.3) 35%,
+    rgba(10, 16, 30, 0.9) 70%,
+    transparent 100%
+  );
+  border: 1.5px solid rgba(0, 240, 255, 0.5);
+  box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.55);
+}
+
+/* Central Core Emitter */
+.pedestal-core-emitter {
+  position: absolute;
+  width: 110px;
+  height: 55px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 45px #00f0ff, 0 0 90px #00f0ff, inset 0 0 20px #ffffff;
+  animation: core-emitter-glow 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes core-emitter-glow {
+  0% { transform: scale(0.9); opacity: 0.75; }
+  100% { transform: scale(1.18); opacity: 1; filter: brightness(1.4); }
+}
+
+/* Vertical Laser Beams projecting from pedestal */
+.pedestal-laser-beam {
+  position: absolute;
+  bottom: 50%;
+  width: 2px;
+  height: 140px;
+  background: linear-gradient(to top, #00f0ff 0%, rgba(0, 240, 255, 0.3) 60%, transparent 100%);
+  box-shadow: 0 0 12px #00f0ff;
+  transform-origin: bottom center;
+  animation: laser-projector 2.6s ease-in-out infinite alternate;
+}
+
+.beam-left { left: 16%; animation-delay: 0.2s; }
+.beam-center-l { left: 36%; animation-delay: 0.6s; }
+.beam-center-r { right: 36%; animation-delay: 0.4s; }
+.beam-right { right: 16%; animation-delay: 0.8s; }
+
+@keyframes laser-projector {
+  0% { height: 80px; opacity: 0.35; }
+  100% { height: 170px; opacity: 0.95; }
+}
+
+/* ──────────────── 2. 3D ORBITING ENERGY RINGS ──────────────── */
+.robot-orbit-rings-wrap {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(40px);
+  width: 380px;
+  height: 380px;
+  pointer-events: none;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.robot-waist-orbit-ring {
+  position: absolute;
+  width: 320px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.5), inset 0 0 18px rgba(0, 240, 255, 0.2);
+  transform: rotateX(72deg) rotateY(15deg);
+  animation: ring-orbit-spin 10s linear infinite;
+}
+
+@keyframes ring-orbit-spin {
+  from { transform: rotateX(72deg) rotateY(15deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateY(15deg) rotateZ(360deg); }
+}
+
+.robot-floating-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 12px #00f0ff, 0 0 24px #00f0ff;
+}
+
+.p-1 {
+  top: 25%;
+  left: 15%;
+  animation: float-orb-1 5s ease-in-out infinite alternate;
+}
+
+.p-2 {
+  bottom: 25%;
+  right: 15%;
+  animation: float-orb-2 6s ease-in-out infinite alternate;
+}
+
+.p-3 {
+  top: 60%;
+  left: 80%;
+  animation: float-orb-3 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes float-orb-1 {
+  0% { transform: translateY(0) scale(0.8); }
+  100% { transform: translateY(-30px) scale(1.2); }
+}
+
+@keyframes float-orb-2 {
+  0% { transform: translateY(0) scale(1.1); }
+  100% { transform: translateY(25px) scale(0.7); }
+}
+
+@keyframes float-orb-3 {
+  0% { transform: translateX(0) scale(0.9); }
+  100% { transform: translateX(-20px) scale(1.3); }
+}
+
+/* ──────────────── 3. MAIN METALLIC ANDROID BODY ──────────────── */
+.robot-body-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.robot-metallic-figure {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 35px rgba(0, 240, 255, 0.25));
+  position: relative;
+  z-index: 2;
+  transition: filter 0.3s ease;
+}
+
+.robot-3d-stage:hover .robot-metallic-figure {
+  filter: drop-shadow(0 25px 55px rgba(0, 0, 0, 1)) drop-shadow(0 0 45px rgba(0, 240, 255, 0.45));
+}
+
+/* Red Arc Reactor Chest Core */
+.robot-chest-arc-reactor {
+  position: absolute;
+  top: 36.2%;
+  left: 49.3%;
+  transform: translate(-50%, -50%) translateZ(45px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arc-core-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff2a4b;
+  box-shadow: 0 0 16px #ff2a4b, 0 0 30px #ff2a4b, 0 0 50px #ff002f;
+  animation: arc-pulse 2s ease-in-out infinite;
+}
+
+.arc-pulse-halo {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 42, 75, 0.7);
+  animation: arc-halo-expand 2s ease-in-out infinite;
+}
+
+@keyframes arc-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.75; }
+  50% { transform: scale(1.3); opacity: 1; filter: brightness(1.5); }
+}
+
+@keyframes arc-halo-expand {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Optical Eye Sensor */
+.robot-eye-sensor-glow {
+  position: absolute;
+  top: 15.5%;
+  left: 48.8%;
+  transform: translate(-50%, -50%) translateZ(40px);
+  width: 14px;
+  height: 4px;
+  background: #ff2a4b;
+  border-radius: 2px;
+  box-shadow: 0 0 12px #ff2a4b, 0 0 24px #ff2a4b;
+  opacity: 0.9;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Holographic Diagnostic Laser Scan Sweeper */
+.robot-laser-scan-bar {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 12px;
+  z-index: 5;
+  pointer-events: none;
+  transform: translateZ(60px);
+}
+
+.laser-beam-line {
+  width: 100%;
+  height: 3px;
+  background: #00f0ff;
+  box-shadow: 0 0 18px #00f0ff, 0 0 35px #00f0ff, 0 0 60px #00f0ff;
+}
+
+.laser-grid-mesh {
+  width: 100%;
+  height: 45px;
+  background: linear-gradient(to bottom, rgba(0, 240, 255, 0.35), transparent);
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.8);
+}
+
+/* ──────────────── 4. FLOATING 3D CYBER HUD RETICLES ──────────────── */
+.robot-floating-hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 4;
+}
+
+.hud-badge-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(4, 10, 22, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 240, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.top-left-hud {
+  top: 18%;
+  left: 4%;
+  transform: translateZ(55px);
+}
+
+.bottom-right-hud {
+  bottom: 22%;
+  right: 4%;
+  transform: translateZ(55px);
+}
+
+.hud-dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: live-blink 1.5s infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hud-text-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #00f0ff;
+  letter-spacing: 0.05em;
+}
+
+.hud-spark-icon {
+  color: #fbbf24;
+  font-size: 0.85rem;
+}
+
+/* ──────────────── 5. 3D INTERACTIVE CONTROL PILL ──────────────── */
+.robot-controls-pill-row {
+  position: absolute;
+  bottom: -5px;
+  right: 50%;
+  transform: translateX(50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.robot-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  background: rgba(6, 12, 24, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 9999px;
+  color: #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.robot-ctrl-btn:hover {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: #00f0ff;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.robot-ctrl-btn.active {
+  background: #00f0ff;
+  color: #04060c;
+  border-color: #00f0ff;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+}
+
+.scan-btn {
+  border-color: rgba(99, 102, 241, 0.5);
+  color: #a5b4fc;
+}
+
+.scan-btn:hover {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.5);
+}
+
+.spin-anim {
+  animation: spin-cw 2s linear infinite;
+}
+
+@keyframes spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .robot-3d-stage {
+    width: 520px;
+    right: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .robot-3d-stage {
+    width: 440px;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 768px) {
+  .robot-3d-stage {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    right: auto;
+    top: auto;
+    margin-top: 2rem;
+  }
+}

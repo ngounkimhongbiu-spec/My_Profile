@@ -1,377 +1,1111 @@
-.hero {
+/* ==========================================================================
+   HERO SECTION — CYBER EDITORIAL WITH LIVE ROBOT & DYNAMIC 3D PLATFORM
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  padding: 110px 0 40px;
+  background: transparent;
   overflow: hidden;
-  padding-top: 80px;
 }
 
-.hero-canvas {
+/* ──────────────── 3D LIVE ROBOT WITH DYNAMIC CYBER PLATFORM ──────────────── */
+.hero-live-robot-backdrop {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  top: 30px;
+  right: 5%;
+  width: 600px;
+  height: calc(100% - 60px);
   pointer-events: none;
-  z-index: 0;
-}
-
-.shape-1 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.25), transparent 70%);
-  top: -100px;
-  right: 10%;
-}
-
-.shape-2 {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.15), transparent 70%);
-  bottom: 10%;
-  left: 5%;
-}
-
-.shape-3 {
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.12), transparent 70%);
-  top: 40%;
-  left: 40%;
-}
-
-.hero-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  position: relative;
   z-index: 1;
-  padding-top: 2rem;
-  padding-bottom: 4rem;
-}
-
-/* Hero Content */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
-  background: rgba(124, 58, 237, 0.1);
-  border: 1px solid rgba(124, 58, 237, 0.3);
-  border-radius: 50px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--accent-1);
-  margin-bottom: 1.5rem;
-  font-family: 'Fira Code', monospace;
-}
-
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  background: #22c55e;
-  border-radius: 50%;
-  position: relative;
-}
-
-.badge-dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: rgba(34, 197, 94, 0.4);
-  animation: pulse-dot 2s infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { transform: scale(0.5); opacity: 0.8; }
-  50% { transform: scale(1.8); opacity: 0; }
-}
-
-.hero-greeting {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  font-family: 'Fira Code', monospace;
-}
-
-.hero-name {
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-  letter-spacing: -0.02em;
-}
-
-.hero-role {
-  font-size: 1.2rem;
-  font-weight: 500;
-  margin-bottom: 1.25rem;
-  color: var(--text-secondary);
-  font-family: 'Fira Code', monospace;
-}
-
-.role-prefix {
-  color: var(--accent-2);
-  margin-right: 0.3rem;
-}
-
-.role-text {
-  color: var(--text-secondary);
-}
-
-.hero-description {
-  color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.8;
-  max-width: 500px;
-  margin-bottom: 1.75rem;
-}
-
-.hero-socials {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 1.2rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
+  user-select: none;
+  transform-style: preserve-3d;
 }
 
-.social-icon:hover {
-  border-color: var(--accent-1);
-  color: var(--accent-1);
-  background: rgba(124, 58, 237, 0.1);
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-/* Visual Side */
-.hero-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.avatar-wrapper {
-  position: relative;
-  width: 320px;
-  height: 320px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.avatar-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(124, 58, 237, 0.3);
-  animation: spin-ring linear infinite;
-}
-
-.ring-1 {
+/* Transparent 3D Android with Cyber Silhouette Shadow */
+.hero-backdrop-robot-img {
   width: 100%;
   height: 100%;
-  animation-duration: 20s;
-  border-color: rgba(124, 58, 237, 0.25);
-  border-top-color: var(--accent-1);
-}
-
-.ring-2 {
-  width: 85%;
-  height: 85%;
-  animation-duration: 15s;
-  animation-direction: reverse;
-  border-color: rgba(6, 182, 212, 0.2);
-  border-right-color: var(--accent-2);
-}
-
-.ring-3 {
-  width: 70%;
-  height: 70%;
-  animation-duration: 25s;
-  border-color: rgba(245, 158, 11, 0.2);
-  border-bottom-color: var(--accent-3);
-}
-
-@keyframes spin-ring {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.hero-avatar {
-  width: 220px;
-  height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 25px rgba(0, 240, 255, 0.18));
+  animation: robot-breathing-float 6s ease-in-out infinite;
   position: relative;
   z-index: 2;
 }
 
-.avatar-image {
-  width: 100%;
-  height: 100%;
+@keyframes robot-breathing-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.012); }
+}
+
+.backdrop-robot-core-glow {
+  position: absolute;
+  top: 36%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
-  border: 3px solid rgba(124, 58, 237, 0.5);
+  background: #ff2a4b;
+  box-shadow: 0 0 16px #ff2a4b, 0 0 35px #ff2a4b;
+  opacity: 0.95;
+  z-index: 3;
+  animation: sensor-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes sensor-pulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.85); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ──────────────── DYNAMIC 3D HOLOGRAPHIC CYBER PLATFORM ──────────────── */
+.hero-robot-cyber-platform {
+  position: absolute;
+  bottom: 3.5%;
+  left: 50%;
+  transform: translateX(-50%) perspective(700px) rotateX(74deg);
+  width: 480px;
+  height: 190px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  position: relative;
+  transform-style: preserve-3d;
 }
 
-.avatar-photo {
+/* Outer Pulsing Neon Energy Ring */
+.platform-outer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 240, 255, 0.7);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 30px rgba(0, 240, 255, 0.35);
+  animation: platform-ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes platform-ring-pulse {
+  0%, 100% {
+    border-color: rgba(0, 240, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.2);
+  }
+  50% {
+    border-color: rgba(0, 240, 255, 0.95);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.8), inset 0 0 45px rgba(0, 240, 255, 0.5);
+  }
+}
+
+/* Rotating Radar Tracker Ring */
+.platform-rotating-tracker {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(99, 102, 241, 0.8);
+  animation: rotate-platform 16s linear infinite;
+}
+
+@keyframes rotate-platform {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Concentric Laser Grid Disc */
+.platform-grid-disc {
+  position: absolute;
+  inset: 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.35) 0%,
+    rgba(99, 102, 241, 0.22) 40%,
+    rgba(14, 18, 30, 0.85) 70%,
+    transparent 100%
+  );
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+/* Core Platform Power Emitter */
+.platform-core-emitter {
+  position: absolute;
+  width: 90px;
+  height: 45px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 35px #00f0ff, 0 0 70px #00f0ff;
+  opacity: 0.85;
+  animation: core-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes core-glow {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.2); opacity: 1; filter: brightness(1.3); }
+}
+
+/* Vertical Holographic Light Projector Beams */
+.platform-laser-beam {
+  position: absolute;
+  bottom: 50%;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(to top, #00f0ff, rgba(0, 240, 255, 0.2), transparent);
+  box-shadow: 0 0 10px #00f0ff;
+  transform-origin: bottom center;
+  animation: hologram-beam 2.8s ease-in-out infinite alternate;
+}
+
+.beam-1 { left: 15%; animation-delay: 0.2s; }
+.beam-2 { left: 35%; animation-delay: 0.6s; }
+.beam-3 { right: 35%; animation-delay: 0.4s; }
+.beam-4 { right: 15%; animation-delay: 0.8s; }
+
+@keyframes hologram-beam {
+  0% { height: 60px; opacity: 0.3; }
+  100% { height: 140px; opacity: 0.9; }
+}
+
+/* Floor Reflection & Ground Contact Glow */
+.backdrop-robot-floor-glow {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 240, 255, 0.28) 0%, rgba(99, 102, 241, 0.15) 45%, transparent 75%);
+  filter: blur(18px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ──────────────── TOP RIGHT LANYARD ORIGIN ANCHOR ──────────────── */
+.hero-lanyard-top-anchor {
+  position: absolute;
+  top: 85px;
+  right: 18%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anchor-pulse-core {
+  width: 8px;
+  height: 8px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00f0ff, 0 0 24px #00f0ff;
+}
+
+.anchor-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 240, 255, 0.6);
+  animation: anchor-pulse 2s infinite;
+}
+
+@keyframes anchor-pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ──────────────── DYNAMIC DIAGONAL LANYARD STRAP ROPE ──────────────── */
+.hero-dynamic-lanyard-strap {
+  position: absolute;
+  height: 26px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.85) 0%, rgba(0, 240, 255, 0.45) 50%, rgba(0, 240, 255, 0.8) 100%);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.hero-dynamic-lanyard-strap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0, rgba(255, 255, 255, 0.15) 2px, transparent 2px, transparent 4px);
+}
+
+.strap-text-runner {
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.9);
+  padding: 0 12px;
+  text-transform: uppercase;
+}
+
+.strap-laser-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+}
+
+.edge-top { top: 0; }
+.edge-bottom { bottom: 0; }
+
+/* ──────────────── LAYOUT & EDITORIAL CONTENT ──────────────── */
+.hero-layout-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 150px);
+}
+
+.hero-top-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.hero-category-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: #00f0ff;
+  font-weight: 700;
+}
+
+.hero-location-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.hero-grid-body {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.hero-left-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 620px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-editorial-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.italic-serif-word {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(135deg, #ffffff 20%, #c7d2fe 60%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cyan-dot {
+  color: #00f0ff;
+  text-shadow: 0 0 16px rgba(0, 240, 255, 0.85);
+}
+
+.hero-editorial-bio {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #94a3b8;
+  max-width: 520px;
+}
+
+.hero-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+}
+
+.hero-btn-selected-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.85rem;
+  background: #ffffff;
+  color: #06070a;
+  border-radius: 9999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.35);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-btn-selected-work:hover {
+  background: #00f0ff;
+  box-shadow: 0 6px 25px rgba(0, 240, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.hero-btn-get-touch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-btn-get-touch:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hero-btn-cv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.6rem;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 9999px;
+  color: #a5b4fc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-btn-cv-pill:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: #818cf8;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ──────────────── HANGING DRAGGABLE 360° 3D LANYARD CARD ──────────────── */
+.hero-hanging-card-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  perspective: 1200px;
+}
+
+.hero-hanging-card-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform: rotate(-18deg);
+  transition: filter 0.3s ease;
+}
+
+.hero-hanging-card-container:active {
+  cursor: grabbing;
+}
+
+/* Top Clasp Assembly */
+.card-top-clasp-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -4px;
+  z-index: 10;
+}
+
+.clasp-metal-ring {
+  width: 22px;
+  height: 8px;
+  background: linear-gradient(90deg, #64748b, #f1f5f9, #94a3b8, #475569);
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.clasp-swivel-clip {
+  width: 11px;
+  height: 15px;
+  background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #475569 100%);
+  border-radius: 2px 2px 6px 6px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* 360° Spin Quick Control Pill */
+.badge-360-spin-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  border-radius: 9999px;
+  color: #00f0ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-bottom: 6px;
+  z-index: 12;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+  transition: all 0.25s ease;
+}
+
+.badge-360-spin-hint-btn:hover {
+  background: rgba(0, 240, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.spin-icon-anim {
+  font-size: 0.75rem;
+  transition: transform 0.4s ease;
+}
+
+.badge-360-spin-hint-btn:hover .spin-icon-anim {
+  transform: rotate(180deg);
+}
+
+/* 3D Double-Sided Card Flipper Container */
+.hero-3d-card-flipper {
+  position: relative;
+  width: 235px;
+  height: 330px;
+  transform-style: preserve-3d;
+}
+
+/* Generic Card Face */
+.badge-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 15, 24, 0.94);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 0.75rem 1.1rem 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 240, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(0deg);
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, rgba(14, 18, 30, 0.96) 0%, rgba(9, 12, 20, 0.98) 100%);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+/* Slot Hole at top of Card */
+.id-card-slot-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+
+.id-card-slot-hole {
+  width: 24px;
+  height: 5px;
+  background: #06070a;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* ──────────────── FRONT CARD STYLING ──────────────── */
+.id-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.id-monogram {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.id-portfolio-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #64748b;
+  letter-spacing: 0.05em;
+}
+
+.id-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 135px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #090c14;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0.2rem 0;
+}
+
+.id-photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  border-radius: 50%;
-  display: block;
-  position: relative;
-  z-index: 1;
+  user-select: none;
 }
 
-.avatar-glow {
+.id-photo-glare {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.2), transparent 60%);
-  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  pointer-events: none;
 }
 
-/* Info Cards */
-.info-card {
-  position: absolute;
-  background: rgba(13, 13, 26, 0.9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 0.75rem 1rem;
+.id-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.id-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.id-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.id-card-footer {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  z-index: 3;
-  min-width: 140px;
+  justify-content: space-between;
+  padding-top: 0.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: #64748b;
+  letter-spacing: 0.04em;
 }
 
-.card-year {
-  top: 20px;
-  right: -20px;
+/* ──────────────── BACK CARD STYLING ──────────────── */
+.back-security-stripe {
+  background: linear-gradient(90deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  text-align: center;
 }
 
-.card-exp {
-  bottom: 30px;
-  left: -30px;
+.stripe-chip-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: #00f0ff;
+  font-weight: 700;
 }
 
-.card-icon {
-  font-size: 1.5rem;
+.back-badge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
 }
 
-.card-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
-  text-transform: uppercase;
+.back-monogram-box {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bm-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.bm-check {
+  color: #10b981;
+  font-size: 0.85rem;
+}
+
+.back-sec-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  color: #64748b;
   letter-spacing: 0.05em;
 }
 
-.card-value {
-  font-size: 0.9rem;
+.sec-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #34d399;
 }
 
-/* Scroll Indicator */
-.scroll-indicator {
+/* Gold PCB Microchip */
+.back-microchip-assembly {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+}
+
+.gold-cyber-chip {
+  width: 34px;
+  height: 28px;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 50%, #92400e 100%);
+  border-radius: 4px;
+  border: 1px solid #fef3c7;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 3px 4px;
+}
+
+.chip-line {
+  height: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 1px;
+}
+
+.chip-credentials-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cred-univ {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.cred-major,
+.cred-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: #94a3b8;
+}
+
+/* QR Code & Barcode */
+.back-qr-barcode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+.back-qr-box {
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-fake-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+
+.qr-cell {
+  background: #000000;
+  border-radius: 1px;
+}
+.qc-1 { grid-column: 1 / 2; grid-row: 1 / 2; }
+.qc-2 { grid-column: 3 / 4; grid-row: 1 / 2; }
+.qc-3 { grid-column: 2 / 3; grid-row: 2 / 3; }
+.qc-4 { grid-column: 1 / 2; grid-row: 3 / 4; }
+.qc-5 { grid-column: 3 / 4; grid-row: 3 / 4; }
+
+.back-barcode-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-grow: 1;
+}
+
+.barcode-bars-strip {
+  display: flex;
+  align-items: center;
+  gap: 1.5px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.b-bar {
+  background: #000000;
+  height: 100%;
+}
+.b-1 { width: 2px; }
+.b-2 { width: 1px; }
+.b-3 { width: 3px; }
+.b-4 { width: 1.5px; }
+.b-5 { width: 2px; }
+.b-6 { width: 1px; }
+.b-7 { width: 2.5px; }
+.b-8 { width: 1px; }
+.b-9 { width: 2px; }
+.b-10 { width: 1.5px; }
+
+.barcode-serial-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  color: #64748b;
+  letter-spacing: 0.1em;
+}
+
+.back-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.back-foot-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: #00f0ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  letter-spacing: 0.04em;
+}
+
+/* Dynamic Holographic Foil Glare */
+.card-hologram-shimmer {
   position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(0, 240, 255, 0.12) 35%,
+    rgba(168, 85, 247, 0.1) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ──────────────── BOTTOM HUD ROW ──────────────── */
+.hero-bottom-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 5;
+}
+
+.hud-mono-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.15em;
+  color: #64748b;
+}
+
+.hud-timeline-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  z-index: 10;
+  gap: 0.4rem;
+  padding: 0.4rem 1.4rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.scroll-line {
-  width: 1px;
-  height: 50px;
-  background: linear-gradient(to bottom, var(--accent-1), transparent);
+.hud-timeline-box:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
 }
 
-.scroll-indicator span {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
-  letter-spacing: 0.1em;
+.hud-timeline-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: #64748b;
+}
+
+.hud-waveform-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.wave-bar {
+  width: 2px;
+  background: #00f0ff;
+  border-radius: 1px;
+  transition: height 0.2s ease;
+}
+
+.wb-1 { height: 4px; }
+.wb-2 { height: 8px; }
+.wb-3 { height: 12px; }
+.wb-4 { height: 6px; }
+.wb-5 { height: 14px; }
+.wb-6 { height: 10px; }
+.wb-7 { height: 4px; }
+.wb-8 { height: 9px; }
+.wb-9 { height: 13px; }
+.wb-10 { height: 5px; }
+
+.hud-timeline-box:hover .wave-bar {
+  animation: hud-wave 0.8s ease-in-out infinite alternate;
+}
+
+.wb-1 { animation-delay: 0.1s; }
+.wb-2 { animation-delay: 0.25s; }
+.wb-3 { animation-delay: 0.15s; }
+.wb-4 { animation-delay: 0.3s; }
+.wb-5 { animation-delay: 0.05s; }
+.wb-6 { animation-delay: 0.35s; }
+.wb-7 { animation-delay: 0.2s; }
+.wb-8 { animation-delay: 0.12s; }
+.wb-9 { animation-delay: 0.28s; }
+.wb-10 { animation-delay: 0.18s; }
+
+@keyframes hud-wave {
+  0% { height: 3px; }
+  100% { height: 15px; box-shadow: 0 0 6px #00f0ff; }
+}
+
+/* Rotating Scroll Badge */
+.hud-scroll-badge {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scroll-circular-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-text-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: rotate-badge 14s linear infinite;
+}
+
+@keyframes rotate-badge {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scroll-svg-text {
+  fill: #64748b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  transition: fill 0.3s ease;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .hero-container {
+.hud-scroll-badge:hover .scroll-svg-text {
+  fill: #00f0ff;
+}
+
+.scroll-arrow-center {
+  color: #00f0ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.hud-scroll-badge:hover .scroll-arrow-center {
+  transform: translateY(3px);
+}
+
+@media (max-width: 1024px) {
+  .hero-grid-body {
     grid-template-columns: 1fr;
-    text-align: center;
-    gap: 3rem;
+    gap: 2rem;
   }
-
-  .hero-visual {
-    order: -1;
-  }
-
-  .hero-description {
-    margin: 0 auto 1.75rem;
-  }
-
-  .hero-socials,
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-badge {
-    justify-content: center;
-  }
-
-  .avatar-wrapper {
-    width: 260px;
-    height: 260px;
-  }
-
-  .hero-avatar {
-    width: 180px;
-    height: 180px;
-  }
-
-  .card-year {
+  .hero-live-robot-backdrop {
+    opacity: 0.35;
     right: 0;
-    top: 0;
+    width: 420px;
   }
-
-  .card-exp {
-    left: 0;
-    bottom: 10px;
+  .hero-dynamic-lanyard-strap {
+    display: none;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-editorial-title {
+    font-size: clamp(2.1rem, 7.5vw, 2.9rem);
+    line-height: 1.15;
+  }
+
+  .hero-editorial-bio {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero-btn-selected-work,
+  .hero-btn-get-touch,
+  .hero-btn-cv-pill {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 0.92rem;
+  }
+
+  .hero-sub-hud-bar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .hud-coordinates-group,
+  .hud-pass-badge {
+    font-size: 0.68rem;
+  }
+
+  .hero-hanging-card-stage {
+    min-height: 400px;
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-top-hud-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .hero-editorial-title {
+    font-size: clamp(1.95rem, 8.5vw, 2.5rem);
+  }
+
+  .hero-hanging-card-stage {
+    min-height: 360px;
+    transform: scale(0.85);
+  }
+}
+

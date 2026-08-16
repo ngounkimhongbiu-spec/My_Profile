@@ -1,236 +1,349 @@
 .contact-section {
-  background: var(--bg-primary);
   position: relative;
-  overflow: hidden;
+  z-index: 2;
 }
 
-.contact-section::before {
-  content: '';
-  position: absolute;
-  top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 400px;
-  background: radial-gradient(ellipse, rgba(124, 58, 237, 0.07), transparent 70%);
-  pointer-events: none;
-}
-
-.contact-grid {
+.contact-main-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 5rem;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
   align-items: start;
 }
 
-/* Info Side */
-.contact-heading {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  line-height: 1.4;
-  color: var(--text-primary);
-}
-
-.contact-text {
-  color: var(--text-secondary);
-  line-height: 1.8;
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-}
-
-.contact-cards {
+/* Left Column */
+.contact-left-col {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 1.25rem;
 }
 
-.contact-card {
+.contact-intro-card {
+  background: var(--bg-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.6rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #34D399;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 1rem;
+}
+
+.intro-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.intro-p {
+  color: #94A3B8;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Channels List */
+.contact-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-channel-card {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 1.15rem 1.4rem;
   background: var(--bg-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  transition: all 0.3s;
+  transition: all 0.25s ease;
+  position: relative;
 }
 
-.contact-card:not(.no-link):hover {
-  border-color: rgba(124, 58, 237, 0.4);
-  background: rgba(124, 58, 237, 0.05);
+.contact-channel-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-light);
+  transform: translateX(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-.contact-card.no-link {
-  cursor: default;
-}
-
-.contact-card-icon {
+.channel-icon-avatar {
   width: 44px;
   height: 44px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   flex-shrink: 0;
 }
 
-.contact-card-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.2rem;
+.channel-info-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.contact-card-value {
+.channel-label {
+  font-size: 0.75rem;
+  color: #64748B;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.channel-value {
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #F1F5F9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.contact-card-text {
+.channel-copy-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94A3B8;
+  font-size: 1.1rem;
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.map-link-hint {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent-3);
-  font-family: 'Fira Code', monospace;
-  display: block;
-  margin-top: 0.15rem;
-  opacity: 0.8;
-  transition: opacity 0.2s;
+.channel-copy-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: #818CF8;
+  color: #FFFFFF;
 }
 
-.location-card:hover .map-link-hint {
-  opacity: 1;
+.check-icon {
+  color: #10B981;
 }
 
-.contact-socials {
+/* Social Strip */
+.contact-socials-strip {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.15rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
-.socials-label {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
+.socials-lead-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #64748B;
 }
 
-.socials-row {
+.socials-btns-row {
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.contact-social-btn {
+.social-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.contact-social-btn:hover {
-  border-color: var(--c, var(--accent-1));
-  color: var(--c, var(--accent-1));
-  background: rgba(124, 58, 237, 0.08);
-}
-
-/* Form */
-.contact-form-wrapper {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  padding: 2.5rem;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.form-group label {
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text-secondary);
-  font-family: 'Fira Code', monospace;
-  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
-.form-group input,
-.form-group textarea {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 0.85rem 1.1rem;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  font-family: 'Space Grotesk', sans-serif;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-  resize: none;
+.social-pill-btn.linkedin {
+  background: rgba(10, 102, 194, 0.12);
+  border: 1px solid rgba(10, 102, 194, 0.3);
+  color: #60A5FA;
+}
+.social-pill-btn.linkedin:hover {
+  background: #0A66C2;
+  color: #FFFFFF;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--text-muted);
+.social-pill-btn.telegram {
+  background: rgba(44, 165, 224, 0.12);
+  border: 1px solid rgba(44, 165, 224, 0.3);
+  color: #38BDF8;
+}
+.social-pill-btn.telegram:hover {
+  background: #229ED9;
+  color: #FFFFFF;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: rgba(124, 58, 237, 0.6);
-  background: rgba(124, 58, 237, 0.05);
+.social-pill-btn.github {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #E2E8F0;
+}
+.social-pill-btn.github:hover {
+  background: #818CF8;
+  color: #FFFFFF;
 }
 
-.submit-btn {
+/* Right Column: Form */
+.contact-form-glass-card {
+  background: var(--bg-card);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 2rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.form-sparkle {
+  color: #06B6D4;
+  font-size: 1.4rem;
+}
+
+.form-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.contact-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-field-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.form-field-group input,
+.form-field-group textarea {
   width: 100%;
-  justify-content: center;
-  padding: 1rem;
-  font-size: 1rem;
-  margin-top: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  background: rgba(10, 13, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #F8FAFC;
+  font-size: 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.25s ease;
+  outline: none;
 }
 
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.form-field-group input:focus,
+.form-field-group textarea:focus {
+  border-color: #6366F1;
+  background: rgba(14, 18, 34, 0.95);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+}
+
+.form-field-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-submit-btn {
+  width: 100%;
+  padding: 0.95rem;
+  margin-top: 0.5rem;
+  font-size: 0.98rem;
+}
+
+.send-icon {
+  font-size: 1.1rem;
 }
 
 @media (max-width: 900px) {
-  .contact-grid {
+  .contact-main-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2rem;
   }
-
-  .form-row {
+  .form-inputs-row {
     grid-template-columns: 1fr;
+  }
+  .contact-form-glass-card {
+    padding: 1.5rem;
+    border-radius: 16px;
   }
 }
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 3.5rem 0;
+  }
+
+  .contact-form-glass-card {
+    padding: 1.25rem;
+  }
+
+  .form-field-group input,
+  .form-field-group textarea {
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+    padding: 0.8rem 0.95rem;
+  }
+
+  .form-submit-btn {
+    min-height: 48px;
+    font-size: 0.92rem;
+  }
+
+  .channel-card-item {
+    padding: 0.85rem 1rem;
+  }
+
+  .btn-copy-chip {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+

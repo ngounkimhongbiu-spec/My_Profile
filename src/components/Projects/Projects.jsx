@@ -1,116 +1,153 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { HiX, HiZoomIn, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
-import eattendanceImg from '../../assets/eattendance.png';
-import eattendance2 from '../../assets/eattendance-2.png';
+import {
+  HiX,
+  HiZoomIn,
+  HiChevronLeft,
+  HiChevronRight,
+  HiExternalLink,
+  HiPhotograph,
+  HiSparkles,
+  HiDesktopComputer,
+} from 'react-icons/hi';
+import campuscoreDashboard from '../../assets/campuscore-dashboard.png';
+import campuscoreSignin from '../../assets/campuscore-signin.png';
+import campuscoreStudents from '../../assets/campuscore-students.png';
+import campuscoreInstructors from '../../assets/campuscore-instructors.png';
+import pizza1 from '../../assets/pizza-1.png';
+import pizza2 from '../../assets/pizza-2.png';
+import pizza3 from '../../assets/pizza-3.png';
+import coffeePosBakong from '../../assets/coffee-pos-bakong.png';
+import coffeePosModal from '../../assets/coffee-pos-bakong-modal.png';
+import coffeePosInvoice from '../../assets/coffee-pos-invoice.png';
+import coffeePosReports from '../../assets/coffee-pos-reports.png';
+import coffeePosProducts from '../../assets/coffee-pos-products.png';
 import ecommerce1 from '../../assets/ecommerce-1.png';
 import ecommerce2 from '../../assets/ecommerce-2.png';
 import ecommerce3 from '../../assets/ecommerce-3.png';
 import ecommerce4 from '../../assets/ecommerce-4.png';
-import pizza1 from '../../assets/pizza-1.png';
-import pizza2 from '../../assets/pizza-2.png';
-import pizza3 from '../../assets/pizza-3.png';
-import coffee1 from '../../assets/coffee-1.png';
-import coffee2 from '../../assets/coffee-2.png';
-import coffee3 from '../../assets/coffee-3.png';
-import portfolio1 from '../../assets/portfolio-1.png';
-import portfolio2 from '../../assets/portfolio-2.png';
-import portfolio3 from '../../assets/portfolio-3.png';
-import portfolio4 from '../../assets/portfolio-4.png';
+import ProjectDemoModal from './ProjectDemoModal';
+import { useSound } from '../../context/SoundContext';
+import { useLanguage } from '../../context/LanguageContext';
 import './Projects.css';
 
-const projects = [
+const projectCategories = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'ecommerce', label: 'E-Commerce & ROG' },
+  { id: 'enterprise', label: 'Enterprise & Desktop' },
+  { id: 'pos', label: 'POS Systems' },
+];
+
+const projectsData = [
   {
     id: 1,
-    title: 'Starbucks Coffee — POS System',
+    title: 'CampusCore LMS — Academic Management System',
+    tagline: 'Enterprise Desktop School Platform with Oracle Database 21c & ClosedXML Multi-Tab Analytics',
     description:
-      'A professional Point-of-Sale system built for Starbucks Coffee Company. Features a secure role-based login (Admin & Cashier accounts), a real-time admin dashboard showing today\'s revenue, monthly revenue, active products, and staff count. The POS terminal displays the full product menu (Espresso, Frappuccino, Cold Brew, Tea, Pastries, Smoothies) with category filters, live cart management, tax calculation, and Cash/Card payment support. Includes a 7-day revenue bar chart, top products ranking, and recent transaction history.',
-    emoji: '☕',
+      'A comprehensive enterprise educational management platform built with C# .NET 8 WinForms. Features dedicated management modules for Student Admissions, Faculty Roster, Course Schedules, Real-Time Enrollments, and Lecture Materials. Powered by Oracle Database with Managed DataAccess, high-DPI modern design tokens, live database health telemetry, and an automated ClosedXML multi-tab Excel reporting engine for academic auditing.',
+    emoji: '🎓',
     images: [
-      { src: coffee1, label: 'Login Page' },
-      { src: coffee2, label: 'Admin Dashboard' },
-      { src: coffee3, label: 'POS Terminal' },
+      { src: campuscoreDashboard, label: 'Executive Academic Management Dashboard & Telemetry' },
+      { src: campuscoreSignin, label: 'Academic Portal Multi-Role Authentication & 1-Click Login' },
+      { src: campuscoreStudents, label: 'Student Admission Profile & Live Directory Roster' },
+      { src: campuscoreInstructors, label: 'Faculty Staff Profile & Department Instructors Roster' },
     ],
-    tags: ['Java', 'JavaFX', 'MySQL', 'POS'],
-    color: '#16a34a',
+    tags: ['C# .NET 8', 'Oracle Database 21c', 'WinForms Desktop', 'ClosedXML Excel Engine', 'OOP Architecture', 'Role-Based Security'],
+    highlights: [
+      'Role-Based Multi-Portal Architecture (Admin, Faculty, Student)',
+      'Oracle Managed DataAccess Engine & Live Telemetry',
+      'Student & Faculty Roster Management with Real-Time CRUD',
+      'Automated ClosedXML Multi-Tab Excel Auditing & Export',
+    ],
+    color: '#00F0FF',
+    github: 'https://github.com/kimhong123',
     live: null,
     featured: true,
-    category: 'POS System',
+    categoryType: 'enterprise',
+    categoryLabel: 'Enterprise System',
   },
   {
     id: 2,
-    title: 'POS Pizza Company System',
+    title: 'Starbucks Coffee COMPANY — POS & Management System',
+    tagline: 'Enterprise Coffee Shop Management System with High-Speed POS, Real-Time Analytics & Invoicing',
     description:
-      'A Point-of-Sale application tailored for a pizza restaurant — Pizza Pasta Corner. Includes product catalog with category tabs, live cart management, Friday special discounts, receipt printing with PDF export, dashboard analytics, and full order management.',
-    emoji: '🍕',
+      'A comprehensive, enterprise-grade Point of Sale (POS) and Coffee Shop Management System designed for high-volume coffee retailers. Features multi-category menu navigation (Hot Coffee, Cold Brew, Frappuccino, Tea, Pastries, Smoothies), dynamic size selection, real-time VAT tax calculation (8%), automated invoice generation (INV-20260619-0001), 7-day sales analytics dashboard, staff role management (Admin & Cashier), and thermal/PDF receipt printing.',
+    emoji: '☕',
     images: [
-      { src: pizza2, label: 'Dashboard' },
-      { src: pizza3, label: 'POS & Cart' },
-      { src: pizza1, label: 'Receipt & Print' },
+      { src: coffeePosModal, label: 'Executive Dashboard & 7-Day Revenue Analytics' },
+      { src: coffeePosBakong, label: 'High-Speed POS Terminal & Real-Time Cart Register' },
+      { src: coffeePosInvoice, label: 'Sale Details & Invoicing (INV-20260619-0001)' },
+      { src: coffeePosReports, label: 'Product & Inventory Management Roster (19 Items)' },
+      { src: coffeePosProducts, label: 'Role-Based Authentication & Access Control' },
     ],
-    tags: ['Java', 'JavaFX', 'MySQL', 'POS'],
-    color: '#dc2626',
+    tags: ['C# .NET / React', 'WinForms & Web POS', 'Role-Based Access', '8% Tax Engine', 'Inventory Roster', 'Thermal Receipt'],
+    highlights: [
+      'High-Speed POS Terminal & Real-Time Cart',
+      '7-Day Revenue Analytics & Top Products Leaderboard',
+      'Automated Invoicing (INV-20260619-0001) & Thermal Print',
+      'Multi-Role Access Control (Admin & Cashier)',
+    ],
+    color: '#006241',
+    github: 'https://github.com/kimhong123',
     live: null,
     featured: true,
-    category: 'POS System',
+    categoryType: 'pos',
+    categoryLabel: 'Retail & POS System',
   },
   {
     id: 3,
-    title: 'iPhone Store — E-Commerce',
+    title: 'Pizza Pasta Corner POS',
+    tagline: 'Dynamic Dining & Takeout POS with Table Management & PDF Receipts',
     description:
-      'A full-featured iPhone e-commerce platform with a public storefront, product catalog, shopping cart, and a complete admin panel for managing orders, products, categories, and revenue analytics.',
-    emoji: '🛒',
+      'An end-to-end restaurant management POS system built with JavaFX and MySQL. Supports custom dine-in table ordering, discount management, ingredient tracking, live bill calculation with tax, and instant printable PDF customer invoices.',
+    emoji: '🍕',
     images: [
-      { src: ecommerce4, label: 'Homepage' },
-      { src: ecommerce3, label: 'Shop' },
-      { src: ecommerce2, label: 'Products Admin' },
-      { src: ecommerce1, label: 'Orders Admin' },
+      { src: pizza2, label: 'Analytics Dashboard' },
+      { src: pizza3, label: 'POS Terminal & Cart' },
+      { src: pizza1, label: 'Receipt & PDF Printing' },
     ],
-    tags: ['Python', 'HTML', 'CSS', 'MySQL'],
-    color: '#06b6d4',
-    live: 'https://robux-shop-web.onrender.com/',
+    tags: ['Java', 'JavaFX', 'MySQL', 'PDF Export'],
+    highlights: ['Table Order Processing', 'Special Promotional Discounts', 'Instant PDF Receipt Print', 'Sales Analytics'],
+    color: '#DC2626',
+    github: 'https://github.com/kimhong123',
+    live: null,
     featured: true,
-    category: 'Web App',
+    categoryType: 'pos',
+    categoryLabel: 'POS System',
   },
   {
     id: 4,
-    title: 'E-Attendance School System',
+    title: 'ROG Store — Republic of Gamers E-Commerce Platform',
+    tagline: 'Enterprise Gaming Hardware E-Commerce with Real-Time Bakong KHQR Payment Gateway & Admin Panel',
     description:
-      'A desktop application built with C# (.NET WinForms) for managing student attendance in a school environment. Features a secure login system with Register & Sign In, a full attendance dashboard for recording student check-in/check-out, class-wise attendance reports, status tracking (Present / Absent / Late), and monthly analytics for teachers and administrators. Built with SQL Server and follows clean OOP architecture.',
-    emoji: '🏫',
+      'A full-stack enterprise e-commerce ecosystem and administrative control center tailored for ASUS ROG (Republic of Gamers) high-performance gear. Features a sleek cyberpunk storefront with dynamic catalog browsing (ROG Zephyrus G16, Strix SCAR 18, Swift OLED 4K monitors, Falchion mechanical keyboards, and ROG mice), dynamic cart calculations with VAT, and an integrated ROG AI assistant. Includes a real-time Bakong KHQR dynamic payment modal with live polling and transaction settlement. Backed by a full dark-mode ROG Admin Panel featuring 7-day revenue analytics, order lifecycle state management (Pending → Confirmed → Processing → Shipped → Delivered), customer shipping manifest, and payment audit logs.',
+    emoji: '🔥',
     images: [
-      { src: eattendance2, label: 'Login Screen' },
-      { src: eattendanceImg, label: 'Attendance Dashboard' },
+      { src: ecommerce4, label: 'ROG Storefront & Featured Gaming Products Catalog' },
+      { src: ecommerce1, label: 'Order Detail & Multi-State Lifecycle Updater (#ROG-6A80A83E59FB1)' },
+      { src: ecommerce2, label: 'Executive Admin Dashboard & 7-Day Revenue Telemetry' },
+      { src: ecommerce3, label: 'All Orders Management Table with Live Search & Date Filters' },
     ],
-    tags: ['C#', '.NET', 'SQL Server', 'WinForms'],
-    color: '#7c3aed',
+    tags: ['React.js', 'Bakong KHQR', 'E-Commerce', 'ASUS ROG', 'Admin Console', 'Real-Time Analytics', 'RESTful APIs'],
+    highlights: [
+      'Customer Storefront with Dynamic ROG Hardware Catalog & ROG AI Bot',
+      'Real-Time Bakong KHQR Payment Modal with Dynamic Payload & Expiry Timer',
+      'Executive Admin Dashboard with 7-Day Revenue Analytics & KPI Telemetry',
+      'All Orders Management Hub with Live Search, Date Filters & Status Badges',
+      'Detailed Order Fulfillment Inspector & Multi-State Lifecycle Updater',
+    ],
+    color: '#FF0033',
+    github: 'https://github.com/kimhong123',
     live: null,
     featured: true,
-    category: 'Desktop App',
-  },
-  {
-    id: 5,
-    title: 'Personal Portfolio Website',
-    description:
-      'This very portfolio you are viewing right now! A modern animated personal portfolio built with React 19, Framer Motion & GSAP. Features a particle canvas hero, smooth scroll-spy navbar, animated skill progress bars, multi-image project gallery with lightbox viewer, custom cursor, and a fully responsive dark UI — deployed and live.',
-    emoji: '💼',
-    images: [
-      { src: portfolio1, label: 'Hero Page' },
-      { src: portfolio2, label: 'About Me' },
-      { src: portfolio3, label: 'Skills' },
-      { src: portfolio4, label: 'Projects' },
-    ],
-    tags: ['React', 'Framer Motion', 'GSAP', 'CSS'],
-    color: '#22c55e',
-    live: 'https://kimhong123.github.io/portfolio',
-    featured: false,
-    category: 'Web App',
+    categoryType: 'ecommerce',
+    categoryLabel: 'E-Commerce & ROG',
   },
 ];
 
 /* ─────────────────────────────────────────
-   LIGHTBOX  (supports multi-image nav)
-───────────────────────────────────────── */
+   LIGHTBOX DIALOG (Multi-Image Nav)
+   ───────────────────────────────────────── */
 const Lightbox = ({ project, startIndex, onClose }) => {
   const [current, setCurrent] = useState(startIndex ?? 0);
   const images = project.images;
@@ -139,191 +176,192 @@ const Lightbox = ({ project, startIndex, onClose }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
       onClick={onClose}
     >
-      {/* Close */}
-      <motion.button
-        className="lightbox-close"
-        onClick={onClose}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.12 }}
-        aria-label="Close"
-      >
-        <HiX />
-      </motion.button>
-
-      {/* Counter */}
-      {total > 1 && (
-        <div className="lightbox-counter">
-          {current + 1} / {total}
-        </div>
-      )}
-
-      {/* Main content */}
       <motion.div
-        className="lightbox-content"
-        initial={{ opacity: 0, scale: 0.88, y: 28 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.88, y: 28 }}
-        transition={{ duration: 0.32, ease: [0.25, 0.1, 0.25, 1] }}
+        className="lightbox-modal"
+        initial={{ scale: 0.94, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.94, opacity: 0 }}
+        transition={{ duration: 0.25 }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Prev / Next arrows */}
-        {total > 1 && (
-          <>
-            <button className="lightbox-arrow arrow-left" onClick={prev} aria-label="Previous">
-              <HiChevronLeft />
-            </button>
-            <button className="lightbox-arrow arrow-right" onClick={next} aria-label="Next">
-              <HiChevronRight />
-            </button>
-          </>
-        )}
+        {/* Top bar */}
+        <div className="lightbox-top-bar">
+          <div className="lightbox-title-group">
+            <span className="lightbox-counter">
+              {current + 1} / {total}
+            </span>
+            <span className="lightbox-project-name">{project.title}</span>
+            <span className="lightbox-image-label">— {images[current].label}</span>
+          </div>
 
-        {/* Image with slide animation */}
-        <div className="lightbox-img-wrap">
+          <button className="lightbox-close-btn" onClick={onClose} aria-label="Close">
+            <HiX size={20} />
+          </button>
+        </div>
+
+        {/* Image viewport */}
+        <div className="lightbox-viewport">
           <AnimatePresence mode="wait">
             <motion.img
               key={current}
               src={images[current].src}
-              alt={`${project.title} — ${images[current].label}`}
-              className="lightbox-img"
-              initial={{ opacity: 0, x: 40 }}
+              alt={images[current].label}
+              className="lightbox-main-image"
+              initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.22 }}
-              draggable={false}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
             />
           </AnimatePresence>
-        </div>
 
-        {/* Footer */}
-        <div className="lightbox-footer">
-          <div className="lightbox-info">
-            <span className="lightbox-emoji">{project.emoji}</span>
-            <div>
-              <h3 className="lightbox-title">{project.title}</h3>
-              <span
-                className="lightbox-badge"
-                style={{ color: project.color, borderColor: `${project.color}60`, background: `${project.color}15` }}
+          {total > 1 && (
+            <>
+              <button
+                className="lightbox-nav-btn prev"
+                onClick={prev}
+                aria-label="Previous screenshot"
               >
-                {project.category}
-              </span>
-            </div>
-          </div>
-
-          <div className="lightbox-right">
-            {/* Screen label */}
-            <span className="lightbox-screen-label" style={{ color: project.color }}>
-              📸 {images[current].label}
-            </span>
-
-            {/* Dot indicators */}
-            {total > 1 && (
-              <div className="lightbox-dots">
-                {images.map((_, i) => (
-                  <button
-                    key={i}
-                    className={`lightbox-dot ${i === current ? 'active' : ''}`}
-                    style={{ background: i === current ? project.color : undefined }}
-                    onClick={() => setCurrent(i)}
-                    aria-label={`Go to image ${i + 1}`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+                <HiChevronLeft size={24} />
+              </button>
+              <button
+                className="lightbox-nav-btn next"
+                onClick={next}
+                aria-label="Next screenshot"
+              >
+                <HiChevronRight size={24} />
+              </button>
+            </>
+          )}
         </div>
 
         {/* Thumbnail strip */}
         {total > 1 && (
-          <div className="lightbox-thumbs">
+          <div className="lightbox-thumb-strip">
             {images.map((img, i) => (
               <button
                 key={i}
-                className={`lightbox-thumb ${i === current ? 'active' : ''}`}
-                style={{ borderColor: i === current ? project.color : 'transparent' }}
+                className={`lightbox-thumb-item ${i === current ? 'active' : ''}`}
                 onClick={() => setCurrent(i)}
-                aria-label={img.label}
+                aria-label={`Go to screenshot ${i + 1}`}
               >
                 <img src={img.src} alt={img.label} />
-                <span>{img.label}</span>
+                <span className="thumb-caption">{img.label}</span>
               </button>
             ))}
           </div>
         )}
       </motion.div>
-
-      <p className="lightbox-hint">← → Arrow keys to navigate · ESC to close</p>
     </motion.div>
   );
 };
 
 /* ─────────────────────────────────────────
    PROJECT CARD
-───────────────────────────────────────── */
-const ProjectCard = ({ project, index, isInView, onImageClick }) => {
-  const [previewIdx, setPreviewIdx] = useState(0);
-  const hasImages = project.images && project.images.length > 0;
+   ───────────────────────────────────────── */
+const ProjectCard = ({ project, index, isInView, onImageClick, onDemoClick }) => {
+  const [activeImg, setActiveImg] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const { playHover, playClick } = useSound();
 
-  const handleCardClick = (e) => {
-    // Don't navigate if clicking on image area, dots, or buttons
-    if (e.target.closest('.project-image') || e.target.closest('.project-links')) return;
-    if (project.live) window.open(project.live, '_blank', 'noreferrer');
+  const handleNext = (e) => {
+    e.stopPropagation();
+    playClick();
+    setActiveImg((prev) => (prev + 1) % project.images.length);
+  };
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    playClick();
+    setActiveImg((prev) => (prev - 1 + project.images.length) % project.images.length);
   };
 
   return (
     <motion.div
-      className={`project-card ${project.featured ? 'featured' : ''} ${project.live ? 'clickable' : ''}`}
-      initial={{ opacity: 0, y: 50 }}
+      layout
+      initial={{ opacity: 0, y: 35 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ y: -8 }}
-      onClick={handleCardClick}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+      className={`project-modern-card ${project.featured ? 'featured-card' : ''}`}
+      style={{ '--p-color': project.color }}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        playHover(2000);
+      }}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      {/* ── Image Area ── */}
+      {/* Visual Image Preview */}
       <div
-        className={`project-image ${hasImages ? 'has-screenshot' : ''}`}
-        style={{ background: `${project.color}12` }}
+        className="project-image-preview-wrap"
+        onClick={() => project.images && onImageClick(project, activeImg)}
       >
-        {hasImages ? (
+        {project.images && project.images.length > 0 ? (
           <>
-            {/* Slide preview */}
             <AnimatePresence mode="wait">
               <motion.img
-                key={previewIdx}
-                src={project.images[previewIdx].src}
-                alt={project.images[previewIdx].label}
-                className="project-screenshot"
+                key={activeImg}
+                src={project.images[activeImg].src}
+                alt={project.images[activeImg].label}
+                className="project-display-img"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               />
             </AnimatePresence>
 
-            {/* Hover overlay — click to open lightbox */}
-            <button
-              className="screenshot-expand-btn"
-              onClick={() => onImageClick(project, previewIdx)}
-              aria-label="View full image"
-            >
-              <HiZoomIn />
-              <span>View Full</span>
-            </button>
+            {/* Hover overlay with zoom hint */}
+            <div className="preview-hover-curtain">
+              <span className="view-gallery-pill">
+                <HiZoomIn size={16} />
+                <span>View Screenshots ({project.images.length})</span>
+              </span>
+            </div>
 
-            {/* Mini thumb dots on card (multi-image only) */}
+            {/* Image navigation arrows */}
             {project.images.length > 1 && (
-              <div className="card-mini-dots" onClick={(e) => e.stopPropagation()}>
+              <>
+                <button
+                  className="preview-arrow-btn prev-arrow"
+                  onClick={handlePrev}
+                  aria-label="Previous screenshot"
+                >
+                  <HiChevronLeft size={16} />
+                </button>
+                <button
+                  className="preview-arrow-btn next-arrow"
+                  onClick={handleNext}
+                  aria-label="Next screenshot"
+                >
+                  <HiChevronRight size={16} />
+                </button>
+              </>
+            )}
+
+            {/* Top Bar Badges */}
+            <div className="preview-top-badges">
+              {project.featured && (
+                <span className="featured-spark-badge">
+                  <HiSparkles size={13} />
+                  <span>Featured Architecture</span>
+                </span>
+              )}
+            </div>
+
+            {/* Preview Dots */}
+            {project.images.length > 1 && (
+              <div className="preview-dots-row">
                 {project.images.map((_, i) => (
                   <button
                     key={i}
-                    className={`card-mini-dot ${i === previewIdx ? 'active' : ''}`}
-                    style={{ background: i === previewIdx ? project.color : undefined }}
-                    onMouseEnter={() => setPreviewIdx(i)}
-                    onClick={() => setPreviewIdx(i)}
+                    className={`preview-dot ${i === activeImg ? 'active' : ''}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      playClick();
+                      setActiveImg(i);
+                    }}
                     aria-label={`Preview ${project.images[i].label}`}
                   />
                 ))}
@@ -331,102 +369,181 @@ const ProjectCard = ({ project, index, isInView, onImageClick }) => {
             )}
           </>
         ) : (
-          <div className="project-emoji">{project.emoji}</div>
+          <div className="project-emoji-display">{project.emoji}</div>
         )}
 
-        <div className="project-glow" style={{ background: `radial-gradient(circle, ${project.color}25, transparent 70%)` }} />
-        <span
-          className="project-category-badge"
-          style={{ background: `${project.color}22`, color: project.color, borderColor: `${project.color}50` }}
-        >
-          {project.category}
-        </span>
+        <div className="project-category-chip">{project.categoryLabel}</div>
       </div>
 
-      {/* ── Body ── */}
-      <div className="project-body">
-        {project.featured && null}
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-description">{project.description}</p>
+      {/* Card Content Body */}
+      <div className="project-card-body">
+        <h3 className="project-name-heading">{project.title}</h3>
+        <p className="project-tagline-text">{project.tagline}</p>
+        <p className="project-full-description">{project.description}</p>
 
-        <div className="project-tags">
+        {/* Highlights */}
+        <div className="project-highlights-grid">
+          {project.highlights.map((hl) => (
+            <div key={hl} className="project-highlight-item">
+              <span className="hl-bullet">▹</span>
+              <span>{hl}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Tech Badges */}
+        <div className="project-tech-pills-wrap">
           {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="project-tag"
-              style={{ background: `${project.color}15`, borderColor: `${project.color}40`, color: project.color }}
-            >
+            <span key={tag} className="tech-pill-badge">
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="project-links">
-          {hasImages && project.images.length > 1 && (
-            <button
-              className="project-link gallery-btn"
-              onClick={(e) => { e.stopPropagation(); onImageClick(project, 0); }}
+        {/* Action Buttons */}
+        <div className="project-footer-actions">
+          <button
+            className="action-demo-btn"
+            onClick={() => onDemoClick(project)}
+            title="Launch Interactive Live Simulator"
+          >
+            <HiDesktopComputer size={16} />
+            <span>Live Demo</span>
+          </button>
+
+          <button
+            className="action-gallery-btn"
+            onClick={() => onImageClick(project, 0)}
+          >
+            <HiPhotograph size={16} />
+            <span>Gallery ({project.images.length})</span>
+          </button>
+
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="action-live-btn"
             >
-              🖼 {project.images.length} Screenshots
-            </button>
-          )}
-          {hasImages && project.images.length === 1 && (
-            <button
-              className="project-link gallery-btn"
-              onClick={(e) => { e.stopPropagation(); onImageClick(project, 0); }}
-            >
-              🖼 View Screenshot
-            </button>
+              <span>Live Platform</span>
+              <HiExternalLink size={16} />
+            </a>
           )}
         </div>
       </div>
-
-      <div className="card-border" style={{ borderColor: `${project.color}50` }} />
     </motion.div>
   );
 };
 
 /* ─────────────────────────────────────────
-   SECTION
-───────────────────────────────────────── */
+   MAIN PROJECTS SECTION
+   ───────────────────────────────────────── */
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [lightbox, setLightbox] = useState(null);
+  const [demoProject, setDemoProject] = useState(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const [lightbox, setLightbox] = useState(null); // { project, startIndex }
+  const { playHover, playClick, playPop } = useSound();
+  const { t, isKhmer } = useLanguage();
+
+  const projectCategories = [
+    { id: 'all', label: t.projects.filterAll },
+    { id: 'ecommerce', label: t.projects.filterEcommerce || 'E-Commerce & ROG' },
+    { id: 'enterprise', label: t.projects.filterEnterprise },
+    { id: 'pos', label: t.projects.filterDesktop },
+  ];
+
+  const filteredProjects =
+    activeCategory === 'all'
+      ? projectsData
+      : projectsData.filter((p) => p.categoryType === activeCategory);
 
   return (
     <section id="projects" className="projects-section" ref={ref}>
       <div className="container">
+        {/* Section Header */}
         <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="tag">What I&apos;ve Built</span>
-          <h2 className="section-title">My <span>Projects</span></h2>
-          <p className="section-subtitle">// A selection of my recent work</p>
+          <span className="tag-mono-cyber">{t.projects.tag}</span>
+          <h2 className="section-title">
+            {isKhmer ? (
+              <>ស្នាដៃ និង <span className="font-serif-italic">គម្រោងសូហ្វវែរ</span></>
+            ) : (
+              <>Selected <span className="font-serif-italic">Work & Projects</span></>
+            )}
+          </h2>
+          <p className="section-subtitle">// {t.projects.subtitle}</p>
         </motion.div>
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              isInView={isInView}
-              onImageClick={(p, idx) => setLightbox({ project: p, startIndex: idx })}
-            />
+        {/* Filter Navigation */}
+        <div className="projects-category-nav">
+          {projectCategories.map((cat) => (
+            <button
+              key={cat.id}
+              className={`project-cat-btn ${activeCategory === cat.id ? 'active' : ''}`}
+              onClick={() => {
+                playPop();
+                setActiveCategory(cat.id);
+              }}
+              onMouseEnter={() => playHover(2400)}
+            >
+              {cat.label}
+            </button>
           ))}
         </div>
+
+        {/* Projects Grid */}
+        <motion.div layout className="projects-modern-grid">
+          <AnimatePresence>
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                isInView={isInView}
+                onImageClick={(p, start) => {
+                  playClick();
+                  setLightbox({ project: p, startIndex: start });
+                }}
+                onDemoClick={(p) => {
+                  playClick();
+                  setDemoProject(p);
+                }}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {lightbox && (
           <Lightbox
             project={lightbox.project}
             startIndex={lightbox.startIndex}
-            onClose={() => setLightbox(null)}
+            onClose={() => {
+              playClick();
+              setLightbox(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Interactive System Simulator Modal */}
+      <AnimatePresence>
+        {demoProject && (
+          <ProjectDemoModal
+            project={demoProject}
+            onClose={() => {
+              playClick();
+              setDemoProject(null);
+            }}
           />
         )}
       </AnimatePresence>

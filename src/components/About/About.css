@@ -1,262 +1,399 @@
 .about-section {
-  background: var(--bg-secondary);
   position: relative;
+  z-index: 2;
   overflow: hidden;
 }
 
-.about-section::before {
-  content: '';
-  position: absolute;
-  top: -200px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.06), transparent 70%);
-  pointer-events: none;
-}
-
-.section-header {
-  margin-bottom: 4rem;
-}
-
-.section-header .tag {
-  margin-bottom: 1rem;
-  display: inline-flex;
-}
-
-.about-grid {
+/* Bento Grid Layout */
+.about-bento-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 5rem;
-  align-items: center;
-  margin-bottom: 5rem;
+  grid-template-columns: 0.9fr 1.35fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
 }
 
-/* Image */
-.about-image-wrapper {
-  position: relative;
-}
-
-.about-image-container {
-  position: relative;
-  width: 360px;
-  max-width: 100%;
-}
-
-.about-image {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #1a1a2e, var(--bg-card));
-  border: 2px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Base Bento Card */
+.bento-card {
+  background: var(--bg-card);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
   position: relative;
   overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-.about-photo {
+.bento-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transform: translateY(-3px);
+}
+
+/* Bento 1: Profile card */
+.bento-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(20, 26, 44, 0.8) 0%, rgba(13, 16, 28, 0.95) 100%);
+}
+
+.bento-photo-wrap {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #6366F1, #06B6D4);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.bento-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  display: block;
-  border-radius: 22px;
-}
-
-.about-image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 50%,
-    rgba(124, 58, 237, 0.15)
-  );
-}
-
-.image-border-decoration {
-  position: absolute;
-  bottom: -12px;
-  right: -12px;
-  width: 100%;
-  height: 100%;
-  border: 2px solid rgba(124, 58, 237, 0.3);
-  border-radius: 24px;
-  pointer-events: none;
-}
-
-.image-dot-grid {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 100px;
-  height: 100px;
-  background-image: radial-gradient(circle, rgba(124, 58, 237, 0.4) 1px, transparent 1px);
-  background-size: 12px 12px;
-  pointer-events: none;
-}
-
-.exp-badge {
-  position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 90px;
-  height: 90px;
-  background: linear-gradient(135deg, var(--accent-1), #5b21b6);
   border-radius: 50%;
+  display: block;
+}
+
+.bento-photo-badge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  background: rgba(13, 16, 28, 0.95);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #34D399;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.bento-profile-meta {
+  width: 100%;
+}
+
+.bento-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+}
+
+.bento-role {
+  font-size: 0.92rem;
+  color: #818CF8;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.bento-loc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.loc-icon {
+  color: #F59E0B;
+}
+
+/* Bento 2: Main Story Card */
+.bento-story-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-top-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 40px var(--glow-purple);
-  border: 3px solid var(--bg-secondary);
+  font-size: 1.25rem;
 }
 
-.exp-badge-inner {
-  text-align: center;
-  line-height: 1.2;
+.story-icon {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
 }
 
-.exp-number {
-  display: block;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: white;
+.edu-badge-icon {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818CF8;
 }
 
-.exp-label {
-  font-size: 0.65rem;
-  color: rgba(255,255,255,0.8);
+.details-badge-icon {
+  background: rgba(6, 182, 212, 0.15);
+  color: #06B6D4;
+}
+
+.card-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
 }
 
-/* Content */
-.about-heading {
-  font-size: 1.6rem;
+.card-main-heading {
+  font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 1.25rem;
+  color: #FFFFFF;
   line-height: 1.3;
-  color: var(--text-primary);
+  margin-bottom: 1rem;
 }
 
-.about-text {
-  color: var(--text-secondary);
-  line-height: 1.8;
-  margin-bottom: 1.1rem;
+.card-text-body {
+  color: #94A3B8;
   font-size: 0.98rem;
+  line-height: 1.75;
+  margin-bottom: 0.85rem;
 }
 
-.about-text strong {
-  color: var(--text-primary);
+.card-text-body strong {
+  color: #F1F5F9;
+}
+
+.bento-highlights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  font-size: 0.82rem;
   font-weight: 600;
+  color: #E2E8F0;
+  font-family: 'JetBrains Mono', monospace;
 }
 
-.about-details {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  margin: 1.75rem 0;
+.hl-check {
+  color: #10B981;
+  font-weight: 700;
+}
+
+/* Bento 3: Education Card */
+.bento-education-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-degree-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+}
+
+.edu-university-name {
+  font-size: 0.95rem;
+  color: #818CF8;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.edu-duration-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: #C7D2FE;
+  font-family: 'JetBrains Mono', monospace;
+  width: fit-content;
+  margin-bottom: 1rem;
+}
+
+.edu-description {
+  color: #94A3B8;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* Bento 4: Details Table Card */
+.bento-details-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.quick-details-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
-.detail-row {
+.quick-detail-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.9rem;
 }
 
-.detail-label {
-  color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
+.detail-name {
+  color: #64748B;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  min-width: 80px;
 }
 
-.detail-sep {
-  color: var(--accent-1);
-  font-weight: 700;
+.detail-val {
+  color: #F1F5F9;
+  font-weight: 600;
 }
 
-.detail-value {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.about-actions {
+.details-card-actions {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
 }
 
-/* Stats */
-.stats-grid {
+.mini-btn {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.88rem;
+}
+
+/* Bottom Stats Cards */
+.about-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
 }
 
-.stat-card {
+.stat-metric-card {
   background: var(--bg-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  cursor: default;
-  transition: border-color 0.3s;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-.stat-card:hover {
-  border-color: rgba(124, 58, 237, 0.4);
+.stat-metric-card:hover {
+  border-color: var(--border-light);
+  box-shadow: 0 12px 30px var(--glow-c, rgba(99, 102, 241, 0.2));
 }
 
-.stat-icon {
-  display: inline-flex;
+.metric-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  font-size: 1.6rem;
-  margin: 0 auto 1rem;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
 }
 
-.stat-value {
-  font-size: 2rem;
+.metric-value-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
   font-weight: 800;
-  margin-bottom: 0.25rem;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
 }
 
-.stat-label {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-family: 'Fira Code', monospace;
+.metric-label-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin-bottom: 0.2rem;
 }
 
-@media (max-width: 900px) {
-  .about-grid {
+.metric-subdetail {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+@media (max-width: 1024px) {
+  .about-bento-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 1.5rem;
   }
-
-  .about-image-container {
-    width: 280px;
-    margin: 0 auto;
-  }
-
-  .stats-grid {
+  .about-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 500px) {
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 640px) {
+  .about-section {
+    padding: 3.5rem 0;
+  }
+  .about-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .bento-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+  .metric-headline {
+    font-size: 0.92rem;
+  }
+  .metric-subdetail {
+    font-size: 0.68rem;
+  }
+  .pillars-modern-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .quick-detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.6rem 0;
+  }
+  .detail-val {
+    font-size: 0.88rem;
   }
 }
+
+@media (max-width: 420px) {
+  .about-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+

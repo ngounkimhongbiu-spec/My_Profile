@@ -1,273 +1,505 @@
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { HiDownload, HiArrowRight } from 'react-icons/hi';
-import { FaLinkedin, FaTelegram } from 'react-icons/fa';
+import { useState, useRef, useEffect } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, animate } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { useNavigate } from 'react-router-dom';
+import {
+  HiArrowDown,
+  HiDownload,
+  HiRefresh,
+  HiSparkles,
+  HiCheckCircle,
+} from 'react-icons/hi';
+import { useSound } from '../../context/SoundContext';
+import { useLanguage } from '../../context/LanguageContext';
 import profileImg from '../../assets/profile.jpg';
+import Robot3D from './Robot3D';
 import './Hero.css';
 
 const Hero = () => {
-  const canvasRef = useRef(null);
-  const particlesRef = useRef([]);
+  const heroRef = useRef(null);
+  const anchorRef = useRef(null);
+  const cardRef = useRef(null);
   const navigate = useNavigate();
+  const { playHover, playClick, playWhoosh } = useSound();
+  const { t, isKhmer } = useLanguage();
 
-  // Particle canvas background
+  // 3D Card 360° Spin Motion Values
+  const cardRotateY = useMotionValue(0);
+  const cardRotateX = useMotionValue(0);
+  const smoothRotateY = useSpring(cardRotateY, { stiffness: 180, damping: 18 });
+  const smoothRotateX = useSpring(cardRotateX, { stiffness: 200, damping: 20 });
+
+  // Draggable Card Physical Coordinates
+  const cardX = useMotionValue(0);
+  const cardY = useMotionValue(0);
+  const springCardX = useSpring(cardX, { stiffness: 140, damping: 16 });
+  const springCardY = useSpring(cardY, { stiffness: 140, damping: 16 });
+
+  const handleHeroMouseMove = (e) => {
+    // Optional global hero hover tracking
+  };
+
+  // Dynamic Rope Geometry State
+  const [ropeData, setRopeData] = useState({
+    length: 380,
+    angle: 28,
+    anchorX: 0,
+    anchorY: 0,
+  });
+
+  const isDraggingRef = useRef(false);
+  const startDragPos = useRef({ x: 0, y: 0 });
+
+  // Compute Lanyard Rope vector between top-right anchor and the badge clasp
+  const updateRopeGeometry = () => {
+    if (!heroRef.current || !anchorRef.current || !cardRef.current) return;
+    const heroRect = heroRef.current.getBoundingClientRect();
+    const anchorRect = anchorRef.current.getBoundingClientRect();
+    const cardRect = cardRef.current.getBoundingClientRect();
+
+    // Top anchor point relative to hero
+    const ax = anchorRect.left + anchorRect.width / 2 - heroRect.left;
+    const ay = anchorRect.top + anchorRect.height / 2 - heroRect.top;
+
+    // Card attachment point (top center of card) relative to hero
+    const cx = cardRect.left + cardRect.width / 2 - heroRect.left;
+    const cy = cardRect.top + 10 - heroRect.top;
+
+    const dx = cx - ax;
+    const dy = cy - ay;
+    const length = Math.sqrt(dx * dx + dy * dy);
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+    setRopeData({
+      length: Math.max(80, length),
+      angle: angle,
+      anchorX: ax,
+      anchorY: ay,
+    });
+  };
+
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    let animId;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    // Create particles
-    particlesRef.current = Array.from({ length: 80 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 1.5 + 0.5,
-      alpha: Math.random() * 0.5 + 0.1,
-    }));
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const particles = particlesRef.current;
-
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(124, 58, 237, ${p.alpha})`;
-        ctx.fill();
-      });
-
-      // Draw connections
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(124, 58, 237, ${0.1 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.5;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      animId = requestAnimationFrame(draw);
-    };
-    draw();
+    updateRopeGeometry();
+    const unsubX = springCardX.on('change', updateRopeGeometry);
+    const unsubY = springCardY.on('change', updateRopeGeometry);
+    window.addEventListener('resize', updateRopeGeometry);
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
+      unsubX();
+      unsubY();
+      window.removeEventListener('resize', updateRopeGeometry);
     };
   }, []);
 
-  // GSAP floating shapes
-  useEffect(() => {
-    gsap.to('.shape-1', {
-      y: -30,
-      rotation: 15,
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
+  // Card Mouse Wheel 360° Spin
+  const handleCardWheel = (e) => {
+    e.preventDefault();
+    const current = cardRotateY.get();
+    const delta = e.deltaY > 0 ? 35 : -35;
+    cardRotateY.set(current + delta);
+    playHover(2000 + Math.abs((current % 360) * 4));
+  };
+
+  // Full 360° Holographic Spin Trigger
+  const handleFull360Spin = (e) => {
+    e.stopPropagation();
+    playWhoosh();
+    const current = cardRotateY.get();
+    animate(cardRotateY, current + 360, {
+      duration: 0.95,
+      ease: [0.34, 1.56, 0.64, 1],
     });
-    gsap.to('.shape-2', {
-      y: 25,
-      rotation: -10,
-      duration: 5,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: 1,
-    });
-    gsap.to('.shape-3', {
-      y: -20,
-      x: 15,
-      duration: 3.5,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: 0.5,
-    });
-    gsap.to('.hero-avatar', {
-      y: -12,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-    });
-  }, []);
+  };
+
+  // Pointer Drag & Drop Physics
+  const handleCardPointerDown = (e) => {
+    isDraggingRef.current = true;
+    startDragPos.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      initX: cardX.get(),
+      initY: cardY.get(),
+    };
+
+    const handlePointerMove = (moveEvent) => {
+      if (!isDraggingRef.current) return;
+      const dx = moveEvent.clientX - startDragPos.current.startX;
+      const dy = moveEvent.clientY - startDragPos.current.startY;
+      cardX.set(startDragPos.current.initX + dx);
+      cardY.set(startDragPos.current.initY + dy);
+      cardRotateX.set(Math.max(-25, Math.min(25, -dy * 0.15)));
+    };
+
+    const handlePointerUp = () => {
+      isDraggingRef.current = false;
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+
+      // Spring snap back to resting lanyard position
+      cardX.set(0);
+      cardY.set(0);
+      cardRotateX.set(0);
+      playClick();
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+      transition: { staggerChildren: 0.12, delayChildren: 0.15 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] } },
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] },
+    },
   };
 
   return (
-    <section id="hero" className="hero">
-      <canvas ref={canvasRef} className="hero-canvas" />
+    <section
+      id="hero"
+      className="hero-section"
+      ref={heroRef}
+      onMouseMove={handleHeroMouseMove}
+    >
+      {/* 3D Humanoid Robot Android in Live Background with Dynamic Cyber Platform */}
+      <Robot3D />
 
-      {/* Floating Shapes */}
-      <div className="shape shape-1" />
-      <div className="shape shape-2" />
-      <div className="shape shape-3" />
+      {/* Top Right Lanyard Origin Anchor Node */}
+      <div className="hero-lanyard-top-anchor" ref={anchorRef}>
+        <span className="anchor-pulse-core" />
+        <span className="anchor-pulse-ring" />
+      </div>
 
-      <div className="container hero-container">
-        {/* Left Content */}
+      {/* Dynamic Diagonal Lanyard Strap Rope */}
+      <div
+        className="hero-dynamic-lanyard-strap"
+        style={{
+          top: `${ropeData.anchorY}px`,
+          left: `${ropeData.anchorX}px`,
+          width: `${ropeData.length}px`,
+          transform: `rotate(${ropeData.angle}deg)`,
+        }}
+      >
+        <div className="strap-text-runner">
+          <span>{isKhmer ? 'ងួន គីមហុង • ២០២៦ • វិស្វកម្មសូហ្វវែរ • ងួន គីមហុង • ២០២៦ • ' : 'NGOUN KIMHONG • 2026 • PORTFOLIO • NGOUN KIMHONG • 2026 • '}</span>
+        </div>
+        <div className="strap-laser-edge edge-top" />
+        <div className="strap-laser-edge edge-bottom" />
+      </div>
+
+      <div className="container hero-layout-container">
+        {/* Top Meta Header Row */}
         <motion.div
-          className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+          className="hero-top-meta-row"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <motion.div variants={itemVariants} className="hero-badge">
-            <span className="badge-dot" />
-            <span>Available for Internship & Projects</span>
-          </motion.div>
-
-          <motion.p variants={itemVariants} className="hero-greeting">
-            Hello, I&apos;m
-          </motion.p>
-
-          <motion.h1 variants={itemVariants} className="hero-name">
-            Ngoun <span className="gradient-text">KimHong</span>
-          </motion.h1>
-
-          <motion.div variants={itemVariants} className="hero-role">
-            <span className="role-prefix">{'</>'} </span>
-            <span className="role-text">Software Engineering Student</span>
-          </motion.div>
-
-          <motion.p variants={itemVariants} className="hero-description">
-            Year 3 · Semester 1 · Passionate about building elegant software solutions.
-            I craft clean, efficient code and love turning complex problems into
-            simple, beautiful applications.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="hero-socials">
-            {[
-              { icon: <FaLinkedin />, href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', label: 'LinkedIn' },
-              { icon: <FaTelegram />, href: 'https://t.me/+85577934356', label: 'Telegram' },
-            ].map((s) => (
-              <motion.a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon"
-                aria-label={s.label}
-                whileHover={{ scale: 1.2, y: -4 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                {s.icon}
-              </motion.a>
-            ))}
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="hero-actions">
-            <Link to="projects" smooth duration={600} offset={-80}>
-              <motion.button
-                className="btn-primary"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <span>View My Work</span>
-                <HiArrowRight />
-              </motion.button>
-            </Link>
-            <motion.a
-              href="mailto:ngounkimhong.biu@gmail.com"
-              className="btn-outline"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={(e) => { e.preventDefault(); navigate('/cv'); }}
-            >
-              <HiDownload />
-              View My CV
-            </motion.a>
-          </motion.div>
+          <span className="hero-category-tag">{t.hero.devTag}</span>
+          <span className="hero-location-tag">{t.hero.location}</span>
         </motion.div>
 
-        {/* Right — Avatar */}
+        <div className="hero-grid-body">
+          {/* Left Column: Editorial Headline & Bio */}
+          <motion.div
+            className="hero-left-editorial"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {/* Signature Editorial Headline */}
+            <motion.h1 variants={itemVariants} className="hero-editorial-title">
+              {t.hero.titleP1}<br />
+              {t.hero.titleP2} <span className="italic-serif-word">{t.hero.titleP3}</span>,<br />
+              {t.hero.titleP4}<br />
+              {t.hero.titleP5}<span className="cyan-dot">.</span>
+            </motion.h1>
+
+            {/* Subtitle Paragraph */}
+            <motion.p variants={itemVariants} className="hero-editorial-bio">
+              {t.hero.bio}
+            </motion.p>
+
+            {/* Action CTAs */}
+            <motion.div variants={itemVariants} className="hero-actions-row">
+              <Link
+                to="projects"
+                smooth={true}
+                duration={600}
+                offset={-80}
+                className="hero-btn-selected-work"
+                onClick={() => {
+                  playClick();
+                  playWhoosh();
+                }}
+                onMouseEnter={() => playHover(2400)}
+              >
+                <span>{t.hero.selectedWork}</span>
+                <span className="arrow-icon">↘</span>
+              </Link>
+
+              <Link
+                to="contact"
+                smooth={true}
+                duration={600}
+                offset={-80}
+                className="hero-btn-get-touch"
+                onClick={() => {
+                  playClick();
+                  playWhoosh();
+                }}
+                onMouseEnter={() => playHover(2600)}
+              >
+                <span>{t.hero.getInTouch}</span>
+              </Link>
+
+              <button
+                className="hero-btn-cv-pill"
+                onClick={() => {
+                  playClick();
+                  navigate('/cv');
+                }}
+                onMouseEnter={() => playHover(2800)}
+                title="View Interactive CV & Download"
+              >
+                <HiDownload size={15} />
+                <span>{t.hero.interactiveCv}</span>
+              </button>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Floating Area: Hanging Draggable 360° 3D Lanyard Card */}
+          <div className="hero-hanging-card-stage">
+            <motion.div
+              ref={cardRef}
+              className="hero-hanging-card-container"
+              style={{
+                x: springCardX,
+                y: springCardY,
+                transformStyle: 'preserve-3d',
+              }}
+              onPointerDown={handleCardPointerDown}
+              onWheel={handleCardWheel}
+              onMouseEnter={() => playHover(2800)}
+            >
+              {/* Metallic Clasp & Swivel Hook */}
+              <div className="card-top-clasp-assembly">
+                <div className="clasp-metal-ring" />
+                <div className="clasp-swivel-clip" />
+              </div>
+
+              {/* 360° Spin Quick Control Pill */}
+              <button
+                className="badge-360-spin-hint-btn"
+                onClick={handleFull360Spin}
+                onMouseEnter={() => playHover(3200)}
+                title="Click to spin badge 360° / Drag or Scroll to rotate in 3D"
+              >
+                <HiRefresh className="spin-icon-anim" />
+                <span>{t.hero.spin360}</span>
+              </button>
+
+              {/* 3D Double-Sided Flipping Card Body */}
+              <motion.div
+                className="hero-3d-card-flipper"
+                style={{
+                  rotateY: smoothRotateY,
+                  rotateX: smoothRotateX,
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                {/* ────── FRONT SIDE: Portrait ID Badge (0 deg) ────── */}
+                <div className="badge-card-face card-face-front">
+                  {/* Top Clasp Slot Hole */}
+                  <div className="id-card-slot-wrap">
+                    <div className="id-card-slot-hole" />
+                  </div>
+
+                  {/* Header Row */}
+                  <div className="id-card-header">
+                    <span className="id-monogram">NKH // 2026</span>
+                    <span className="id-portfolio-tag">{t.hero.idPass}</span>
+                  </div>
+
+                  {/* Photo Frame with Developer Portrait */}
+                  <div className="id-photo-frame">
+                    <img
+                      src={profileImg}
+                      alt="Ngoun KimHong"
+                      className="id-photo-img"
+                    />
+                    <div className="id-photo-glare" />
+                  </div>
+
+                  {/* Info Details */}
+                  <div className="id-info-body">
+                    <span className="id-name">{isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong'}</span>
+                    <span className="id-role">{t.hero.idRole}</span>
+                  </div>
+
+                  {/* Footer Meta */}
+                  <div className="id-card-footer">
+                    <span>{t.hero.idLocation}</span>
+                    <span>{t.hero.idUniv}</span>
+                  </div>
+
+                  {/* Hologram Foil Shimmer */}
+                  <div className="card-hologram-shimmer" />
+                </div>
+
+                {/* ────── BACK SIDE: High-Tech Security Access Pass (180 deg) ────── */}
+                <div className="badge-card-face card-face-back">
+                  {/* Top Clasp Slot Hole */}
+                  <div className="id-card-slot-wrap">
+                    <div className="id-card-slot-hole" />
+                  </div>
+
+                  {/* Magnetic Stripe / Security Header */}
+                  <div className="back-security-stripe">
+                    <span className="stripe-chip-text">{t.hero.idBackHeader}</span>
+                  </div>
+
+                  {/* Back Header */}
+                  <div className="back-badge-header">
+                    <div className="back-monogram-box">
+                      <span className="bm-text">NKH</span>
+                      <HiCheckCircle className="bm-check" />
+                    </div>
+                    <div className="back-sec-meta">
+                      <span className="sec-label">{t.hero.passLevel}</span>
+                      <span className="sec-val">{t.hero.coreDev}</span>
+                    </div>
+                  </div>
+
+                  {/* Gold Metallic PCB Microchip */}
+                  <div className="back-microchip-assembly">
+                    <div className="gold-cyber-chip">
+                      <div className="chip-line" />
+                      <div className="chip-line" />
+                      <div className="chip-line" />
+                    </div>
+                    <div className="chip-credentials-text">
+                      <span className="cred-univ">{t.hero.univName}</span>
+                      <span className="cred-major">{t.hero.majorName}</span>
+                      <span className="cred-year">{t.hero.classYear}</span>
+                    </div>
+                  </div>
+
+                  {/* QR Matrix & Barcode */}
+                  <div className="back-qr-barcode-row">
+                    <div className="back-qr-box">
+                      <div className="qr-fake-matrix">
+                        <span className="qr-cell qc-1" />
+                        <span className="qr-cell qc-2" />
+                        <span className="qr-cell qc-3" />
+                        <span className="qr-cell qc-4" />
+                        <span className="qr-cell qc-5" />
+                      </div>
+                    </div>
+                    <div className="back-barcode-column">
+                      <div className="barcode-bars-strip">
+                        <span className="b-bar b-1" />
+                        <span className="b-bar b-2" />
+                        <span className="b-bar b-3" />
+                        <span className="b-bar b-4" />
+                        <span className="b-bar b-5" />
+                        <span className="b-bar b-6" />
+                        <span className="b-bar b-7" />
+                        <span className="b-bar b-8" />
+                        <span className="b-bar b-9" />
+                        <span className="b-bar b-10" />
+                      </div>
+                      <span className="barcode-serial-code">KH-2026-SE-001</span>
+                    </div>
+                  </div>
+
+                  {/* Card Back Footer */}
+                  <div className="back-card-footer">
+                    <span className="back-foot-tag">
+                      <HiSparkles size={10} /> {t.hero.authOperator}
+                    </span>
+                  </div>
+
+                  {/* Hologram Foil Shimmer */}
+                  <div className="card-hologram-shimmer" />
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom HUD Meta Row */}
         <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.8, x: 60 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+          className="hero-bottom-hud"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="avatar-wrapper">
-            <div className="avatar-ring ring-1" />
-            <div className="avatar-ring ring-2" />
-            <div className="avatar-ring ring-3" />
-            <div className="hero-avatar">
-              <div className="avatar-image">
-                <img src={profileImg} alt="Ngoun KimHong" className="avatar-photo" />
-                <div className="avatar-glow" />
+          <div className="hud-status-col">
+            <span className="hud-mono-text">{t.hero.statusActive}</span>
+          </div>
+
+          <div className="hud-timeline-col">
+            <div className="hud-timeline-box">
+              <span className="hud-timeline-label">{t.hero.timeline}</span>
+              <div className="hud-waveform-bars">
+                <span className="wave-bar wb-1" />
+                <span className="wave-bar wb-2" />
+                <span className="wave-bar wb-3" />
+                <span className="wave-bar wb-4" />
+                <span className="wave-bar wb-5" />
+                <span className="wave-bar wb-6" />
+                <span className="wave-bar wb-7" />
+                <span className="wave-bar wb-8" />
+                <span className="wave-bar wb-9" />
+                <span className="wave-bar wb-10" />
               </div>
             </div>
           </div>
 
-          {/* Floating Info Cards */}
-          <motion.div
-            className="info-card card-year"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span className="card-icon">🎓</span>
-            <div>
-              <div className="card-label">Year</div>
-              <div className="card-value">3rd · Sem 1</div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="info-card card-exp"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-          >
-            <span className="card-icon">💻</span>
-            <div>
-              <div className="card-label">Focus</div>
-              <div className="card-value">Full Stack</div>
-            </div>
-          </motion.div>
+          <div className="hud-scroll-col">
+            <Link
+              to="about"
+              smooth={true}
+              duration={600}
+              offset={-80}
+              className="hud-scroll-badge"
+              onClick={() => {
+                playClick();
+                playWhoosh();
+              }}
+              onMouseEnter={() => playHover(2500)}
+            >
+              <div className="scroll-circular-wrap">
+                <svg className="scroll-text-svg" viewBox="0 0 100 100">
+                  <path
+                    id="circlePath"
+                    d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                    fill="none"
+                  />
+                  <text className="scroll-svg-text">
+                    <textPath href="#circlePath" startOffset="0%">
+                      {t.hero.scrollDown}
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="scroll-arrow-center">
+                  <HiArrowDown size={14} />
+                </span>
+              </div>
+            </Link>
+          </div>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="scroll-indicator"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity }}
-      >
-        <div className="scroll-line" />
-        <span>Scroll</span>
-      </motion.div>
     </section>
   );
 };

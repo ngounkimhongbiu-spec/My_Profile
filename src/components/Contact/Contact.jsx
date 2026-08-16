@@ -1,45 +1,18 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HiMail, HiLocationMarker, HiPhone } from 'react-icons/hi';
-import { FaLinkedin, FaTelegram } from 'react-icons/fa';
+import {
+  HiMail,
+  HiLocationMarker,
+  HiPhone,
+  HiClipboardCopy,
+  HiCheck,
+  HiPaperAirplane,
+  HiSparkles,
+} from 'react-icons/hi';
+import { FaLinkedin, FaTelegram, FaGithub } from 'react-icons/fa';
+import { useSound } from '../../context/SoundContext';
+import { useLanguage } from '../../context/LanguageContext';
 import './Contact.css';
-
-const contactInfo = [
-  {
-    icon: <HiMail />,
-    label: 'Primary Email',
-    value: 'ngounkimhong.biu@gmail.com',
-    href: 'mailto:ngounkimhong.biu@gmail.com',
-    color: '#7c3aed',
-  },
-  {
-    icon: <HiMail />,
-    label: 'Secondary Email',
-    value: 'smilemrrhong@gmail.com',
-    href: 'mailto:smilemrrhong@gmail.com',
-    color: '#a855f7',
-  },
-  {
-    icon: <HiPhone />,
-    label: 'Phone / Telegram',
-    value: '+855 77 934 356',
-    href: 'https://t.me/+85577934356',
-    color: '#06b6d4',
-  },
-  {
-    icon: <HiLocationMarker />,
-    label: 'Location',
-    value: 'Phnom Penh, Cambodia 🇰🇭',
-    href: 'https://maps.app.goo.gl/MveiBhbbZtsQB8gS9',
-    color: '#f59e0b',
-    external: true,
-  },
-];
-
-const socials = [
-  { icon: <FaLinkedin />, label: 'LinkedIn', href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', color: '#0a66c2' },
-  { icon: <FaTelegram />, label: 'Telegram', href: 'https://t.me/+85577934356', color: '#2ca5e0' },
-];
 
 const Contact = () => {
   const ref = useRef(null);
@@ -47,6 +20,57 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [copiedKey, setCopiedKey] = useState(null);
+  const { playSuccess, playClick, playHover } = useSound();
+  const { t, isKhmer } = useLanguage();
+
+  const contactChannels = [
+    {
+      icon: <HiMail />,
+      title: isKhmer ? 'អ៊ីមែលផ្លូវការសាកលវិទ្យាល័យ' : 'Primary Academic Email',
+      value: 'ngounkimhong.biu@gmail.com',
+      actionText: isKhmer ? 'ផ្ញើអ៊ីមែល' : 'Send Email',
+      href: 'mailto:ngounkimhong.biu@gmail.com',
+      color: '#818CF8',
+      glow: 'rgba(99, 102, 241, 0.2)',
+    },
+    {
+      icon: <HiMail />,
+      title: isKhmer ? 'អ៊ីមែលផ្ទាល់ខ្លួន' : 'Personal Secondary Email',
+      value: 'smilemrrhong@gmail.com',
+      actionText: isKhmer ? 'ផ្ញើអ៊ីមែល' : 'Send Email',
+      href: 'mailto:smilemrrhong@gmail.com',
+      color: '#06B6D4',
+      glow: 'rgba(6, 182, 212, 0.2)',
+    },
+    {
+      icon: <HiPhone />,
+      title: isKhmer ? 'ទូរស័ព្ទ & Telegram' : 'Telegram & Direct Phone',
+      value: '+855 77 934 356',
+      actionText: 'Telegram',
+      href: 'https://t.me/+85577934356',
+      color: '#22C55E',
+      glow: 'rgba(34, 197, 94, 0.2)',
+    },
+    {
+      icon: <HiLocationMarker />,
+      title: isKhmer ? 'ទីលំនៅ & ទីតាំងធ្វើការ' : 'Residence & Office',
+      value: isKhmer ? 'ចោមចៅ២, រាជធានីភ្នំពេញ, កម្ពុជា 🇰🇭' : 'Chaom Chau 2, Phnom Penh, Cambodia 🇰🇭',
+      actionText: isKhmer ? 'មើលផែនទី' : 'View on Maps',
+      href: 'https://maps.app.goo.gl/MveiBhbbZtsQB8gS9',
+      color: '#F59E0B',
+      glow: 'rgba(245, 158, 11, 0.2)',
+    },
+  ];
+
+  const handleCopy = (text, key, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    playClick();
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2500);
+  };
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -54,173 +78,209 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    playClick();
     setSending(true);
-    // Simulate send
-    await new Promise((r) => setTimeout(r, 1500));
+    // Simulate real send
+    await new Promise((r) => setTimeout(r, 1200));
     setSending(false);
     setSent(true);
+    playSuccess();
     setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSent(false), 4000);
+    setTimeout(() => setSent(false), 5000);
   };
 
   const fadeUp = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 1, 0.5, 1] } },
   };
 
   return (
     <section id="contact" className="contact-section" ref={ref}>
       <div className="container">
+        {/* Section Header */}
         <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="tag">Get In Touch</span>
-          <h2 className="section-title">Contact <span>Me</span></h2>
-          <p className="section-subtitle">// I'd love to hear from you</p>
+          <span className="tag-mono-cyber">{t.contact.tag}</span>
+          <h2 className="section-title">
+            {isKhmer ? (
+              <>ទំនាក់ទំនង & <span className="font-serif-italic">កិច្ចសហការ</span></>
+            ) : (
+              <>Let's <span className="font-serif-italic">Connect & Collaborate</span></>
+            )}
+          </h2>
+          <p className="section-subtitle">// {t.contact.subtitle}</p>
         </motion.div>
 
-        <div className="contact-grid">
-          {/* Left Info */}
+        <div className="contact-main-grid">
+          {/* Left Column: Direct Info Cards */}
           <motion.div
-            className="contact-info"
+            className="contact-left-col"
             initial="hidden"
             animate={isInView ? 'visible' : 'hidden'}
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            <motion.h3 variants={fadeUp} className="contact-heading">
-              Let's build something amazing together
-            </motion.h3>
-            <motion.p variants={fadeUp} className="contact-text">
-              I'm currently open to internships, freelance projects, and collaboration
-              opportunities. Whether you have a project in mind or just want to say hello,
-              feel free to reach out!
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="contact-cards">
-              {contactInfo.map((item) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href || undefined}
-                  className={`contact-card ${!item.href ? 'no-link' : ''} ${item.external ? 'location-card' : ''}`}
-                  target={item.href ? '_blank' : undefined}
-                  rel="noreferrer"
-                  whileHover={item.href ? { x: 6 } : {}}
-                >
-                  <div className="contact-card-icon" style={{ color: item.color, background: `${item.color}18` }}>
-                    {item.icon}
-                  </div>
-                  <div className="contact-card-text">
-                    <div className="contact-card-label">{item.label}</div>
-                    <div className="contact-card-value">
-                      {item.value}
-                      {item.external && (
-                        <span className="map-link-hint"> · View on Maps →</span>
-                      )}
-                    </div>
-                  </div>
-                </motion.a>
-              ))}
+            <motion.div variants={fadeUp} className="contact-intro-card">
+              <div className="intro-badge">
+                <span className="live-pulse-dot" />
+                <span>{isKhmer ? 'ឆ្លើយតបរហ័ស' : 'Immediate Response'}</span>
+              </div>
+              <h3 className="intro-title">{t.contact.title}</h3>
+              <p className="intro-p">
+                {t.contact.subtitle}
+              </p>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="contact-socials">
-              <p className="socials-label">Find me on:</p>
-              <div className="socials-row">
-                {socials.map((s) => (
-                  <motion.a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-social-btn"
-                    aria-label={s.label}
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                    style={{ '--c': s.color }}
+            {/* Channels List */}
+            <div className="contact-cards-list">
+              {contactChannels.map((item, idx) => (
+                <motion.a
+                  key={item.title}
+                  variants={fadeUp}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-channel-card"
+                  style={{ '--card-glow': item.glow }}
+                >
+                  <div className="channel-icon-avatar" style={{ color: item.color, background: `${item.color}18` }}>
+                    {item.icon}
+                  </div>
+                  <div className="channel-info-block">
+                    <span className="channel-label">{item.title}</span>
+                    <span className="channel-value">{item.value}</span>
+                  </div>
+
+                  <button
+                    className="channel-copy-btn"
+                    onClick={(e) => handleCopy(item.value, idx, e)}
+                    title={t.contact.copySuccess}
                   >
-                    {s.icon}
-                    <span>{s.label}</span>
-                  </motion.a>
-                ))}
+                    {copiedKey === idx ? <HiCheck className="check-icon" /> : <HiClipboardCopy />}
+                  </button>
+                </motion.a>
+              ))}
+            </div>
+
+            {/* Social Connect Strip */}
+            <motion.div variants={fadeUp} className="contact-socials-strip">
+              <span className="socials-lead-text">{isKhmer ? 'បណ្តាញសង្គមផ្ទាល់:' : 'Direct Profiles:'}</span>
+              <div className="socials-btns-row">
+                <a
+                  href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill-btn linkedin"
+                >
+                  <FaLinkedin />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://t.me/+85577934356"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill-btn telegram"
+                >
+                  <FaTelegram />
+                  <span>Telegram</span>
+                </a>
+                <a
+                  href="https://github.com/kimhong123"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill-btn github"
+                >
+                  <FaGithub />
+                  <span>GitHub</span>
+                </a>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right Form */}
+          {/* Right Column: Contact Message Form */}
           <motion.div
-            className="contact-form-wrapper"
-            initial={{ opacity: 0, x: 40 }}
+            className="contact-right-col"
+            initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name">Your Name</label>
+            <div className="contact-form-glass-card">
+              <div className="form-card-header">
+                <HiSparkles className="form-sparkle" />
+                <h3 className="form-heading">{t.contact.formTitle}</h3>
+              </div>
+
+              <form className="contact-input-form" onSubmit={handleSubmit}>
+                <div className="form-inputs-row">
+                  <div className="form-field-group">
+                    <label htmlFor="contact-name">{t.contact.nameLabel}</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      placeholder={t.contact.namePlaceholder}
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div className="form-field-group">
+                    <label htmlFor="contact-email">{t.contact.emailLabel}</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      placeholder={t.contact.emailPlaceholder}
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="form-field-group">
+                  <label htmlFor="contact-subject">{t.contact.subjectLabel}</label>
                   <input
                     type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Ngoun KimHong"
-                    value={formData.name}
+                    id="contact-subject"
+                    name="subject"
+                    placeholder={t.contact.subjectPlaceholder}
+                    value={formData.subject}
                     onChange={handleChange}
                     required
                   />
                 </div>
-                <div className="form-group">
-                  <label htmlFor="email">Email Address</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="you@email.com"
-                    value={formData.email}
+
+                <div className="form-field-group">
+                  <label htmlFor="contact-message">{t.contact.msgLabel}</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder={t.contact.msgPlaceholder}
+                    value={formData.message}
                     onChange={handleChange}
                     required
                   />
                 </div>
-              </div>
 
-              <div className="form-group">
-                <label htmlFor="subject">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder="Project Collaboration"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="6"
-                  placeholder="Tell me about your project or idea..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <motion.button
-                type="submit"
-                className="btn-primary submit-btn"
-                disabled={sending || sent}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <span>
-                  {sent ? '✅ Message Sent!' : sending ? 'Sending...' : 'Send Message'}
-                </span>
-              </motion.button>
-            </form>
+                <motion.button
+                  type="submit"
+                  className="btn-primary form-submit-btn"
+                  disabled={sending || sent}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <HiPaperAirplane className="send-icon" />
+                  <span>
+                    {sent ? t.contact.sentSuccess : sending ? t.contact.sendingBtn : t.contact.sendBtn}
+                  </span>
+                </motion.button>
+              </form>
+            </div>
           </motion.div>
         </div>
       </div>

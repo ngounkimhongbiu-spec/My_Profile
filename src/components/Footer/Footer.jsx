@@ -1,111 +1,171 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { FaLinkedin, FaTelegram, FaHeart } from 'react-icons/fa';
+import { FaLinkedin, FaTelegram, FaGithub } from 'react-icons/fa';
+import { HiArrowUp, HiClock, HiLocationMarker } from 'react-icons/hi';
+import { useSound } from '../../context/SoundContext';
+import { useLanguage } from '../../context/LanguageContext';
 import './Footer.css';
 
 const Footer = () => {
+  const [time, setTime] = useState('');
   const year = new Date().getFullYear();
+  const { playHover, playClick, playWhoosh } = useSound();
+  const { t, isKhmer } = useLanguage();
+
+  useEffect(() => {
+    const updateTime = () => {
+      const options = {
+        timeZone: 'Asia/Phnom_Penh',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      };
+      setTime(new Intl.DateTimeFormat('en-US', options).format(new Date()));
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const scrollToTop = () => {
+    playClick();
+    playWhoosh();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <footer className="footer">
-      <div className="footer-top" />
+    <footer className="cyber-editorial-footer">
+      <div className="footer-glow-divider" />
+
       <div className="container footer-container">
-        <div className="footer-grid">
-          {/* Brand */}
-          <div className="footer-brand">
-            <div className="footer-logo">
-              <span className="logo-bracket">&lt;</span>
-              <span>KimHong</span>
-              <span className="logo-bracket"> /&gt;</span>
+        <div className="footer-top-grid">
+          {/* Brand Info in Editorial Serif */}
+          <div className="footer-brand-col">
+            <div className="footer-brand-header">
+              <span className="footer-brand-serif">{t.nav.brand}</span>
+              <span className="footer-status-badge">
+                <span className="live-pulse-dot" />
+                <span>{t.nav.available}</span>
+              </span>
             </div>
-            <p className="footer-tagline">
-              Software Engineering student passionate about crafting elegant solutions
-              and building the future with code.
+
+            <p className="footer-bio-summary">
+              {t.footer.bio}
             </p>
-            <div className="footer-socials">
-              {[
-                { icon: <FaLinkedin />, href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', label: 'LinkedIn' },
-                { icon: <FaTelegram />, href: 'https://t.me/+85577934356', label: 'Telegram' },
-              ].map((s) => (
-                <motion.a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="footer-social"
-                  whileHover={{ scale: 1.2, y: -3 }}
-                >
-                  {s.icon}
-                </motion.a>
-              ))}
+
+            {/* Live Phnom Penh Clock */}
+            <div className="footer-live-clock">
+              <HiClock className="clock-icon" />
+              <span>{t.footer.clockLabel}</span>
+              <strong className="clock-time">{time || '12:00:00 PM'}</strong>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Navigation</h4>
-            <ul className="footer-links">
+          {/* Navigation Links */}
+          <div className="footer-links-col">
+            <h4 className="footer-col-heading">{t.footer.navHeading}</h4>
+            <ul className="footer-menu-list">
               {[
-                { label: 'Home', to: 'hero' },
-                { label: 'About', to: 'about' },
-                { label: 'Skills', to: 'skills' },
-                { label: 'Projects', to: 'projects' },
-                { label: 'Contact', to: 'contact' },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} smooth duration={600} offset={-80} className="footer-link">
-                    {link.label}
+                { num: '01', label: isKhmer ? 'ទំព័រដើម' : 'Home', to: 'hero' },
+                { num: '02', label: t.nav.about, to: 'about' },
+                { num: '03', label: t.nav.skills, to: 'skills' },
+                { num: '04', label: t.nav.work, to: 'projects' },
+                { num: '05', label: t.nav.contact, to: 'contact' },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    smooth
+                    duration={600}
+                    offset={-80}
+                    className="footer-menu-link"
+                    onClick={() => {
+                      playClick();
+                      playWhoosh();
+                    }}
+                    onMouseEnter={() => playHover(2400)}
+                  >
+                    <span className="footer-num">{item.num}</span>
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Skills */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Technologies</h4>
-            <ul className="footer-links">
-              {['Java', 'Python', 'C#', 'CSS', 'React', 'MySQL', 'Git'].map((t) => (
-                <li key={t}>
-                  <span className="footer-tech">{t}</span>
-                </li>
-              ))}
+          {/* Core Technical Stack */}
+          <div className="footer-links-col">
+            <h4 className="footer-col-heading">{t.footer.stackHeading}</h4>
+            <ul className="footer-menu-list">
+              <li><span className="tech-item">Payment APIs & KHQR</span></li>
+              <li><span className="tech-item">Telegram Automation Bots</span></li>
+              <li><span className="tech-item">C# · .NET 8 WinForms</span></li>
+              <li><span className="tech-item">Java · JavaFX POS</span></li>
+              <li><span className="tech-item">Oracle & MySQL DBMS</span></li>
+              <li><span className="tech-item">React 19 & REST APIs</span></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Contact</h4>
-            <ul className="footer-links">
-              <li>
-                <a href="mailto:kimhong@email.com" className="footer-link">
-                  kimhong@email.com
+          {/* Connect Channels */}
+          <div className="footer-links-col">
+            <h4 className="footer-col-heading">{t.footer.connectHeading}</h4>
+            <div className="footer-social-buttons">
+              {[
+                {
+                  icon: <FaLinkedin />,
+                  label: 'LinkedIn',
+                  href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile',
+                },
+                {
+                  icon: <FaTelegram />,
+                  label: 'Telegram',
+                  href: 'https://t.me/+85577934356',
+                },
+                {
+                  icon: <FaGithub />,
+                  label: 'GitHub',
+                  href: 'https://github.com/kimhong123',
+                },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-link"
+                  aria-label={s.label}
+                  onClick={() => playClick()}
+                  onMouseEnter={() => playHover(2800)}
+                >
+                  {s.icon}
+                  <span>{s.label}</span>
                 </a>
-              </li>
-              <li>
-                <span className="footer-tech">Phnom Penh, Cambodia 🇰🇭</span>
-              </li>
-              <li>
-                <span className="footer-tech">Year 3 · Semester 1</span>
-              </li>
-              <li>
-                <a href="/cv.pdf" download className="footer-link">
-                  📄 Download CV
-                </a>
-              </li>
-            </ul>
+              ))}
+            </div>
+            <div className="footer-location-line">
+              <HiLocationMarker className="loc-marker" />
+              <span>{t.hero.location}</span>
+            </div>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copy">
-            © {year} <span>Ngoun KimHong</span>. Built with{' '}
-            <FaHeart className="heart-icon" /> using React, Framer Motion & GSAP.
+        {/* Bottom Metadata Bar */}
+        <div className="footer-bottom-row">
+          <p className="footer-copyright-text">
+            © {year} <strong className="font-serif">{isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong'}</strong> • {t.footer.copyright}
           </p>
-          <p className="footer-status">
-            <span className="status-dot" /> Available for opportunities
-          </p>
+
+          <button
+            className="footer-scroll-top-btn"
+            onClick={scrollToTop}
+            onMouseEnter={() => playHover(2600)}
+            aria-label="Back to top"
+          >
+            <span>{t.footer.backToTop}</span>
+            <HiArrowUp />
+          </button>
         </div>
       </div>
     </footer>
