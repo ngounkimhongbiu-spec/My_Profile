@@ -128,10 +128,10 @@ const About = () => {
             </motion.div>
 
             <motion.div variants={fadeUp} className="about-actions">
-              <a href="/cv.pdf" download className="btn-primary">
-                <span>Download CV</span>
+              <a href="#/cv" className="btn-primary">
+                <span>View My CV</span>
               </a>
-              <a href="mailto:kimhong@email.com" className="btn-outline">
+              <a href="mailto:ngounkimhong.biu@gmail.com" className="btn-outline">
                 Contact Me
               </a>
             </motion.div>

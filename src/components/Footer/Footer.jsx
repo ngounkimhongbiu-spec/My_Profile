@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { FaGithub, FaLinkedin, FaTelegram, FaHeart } from 'react-icons/fa';
+import { FaLinkedin, FaTelegram, FaHeart } from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
@@ -24,9 +24,8 @@ const Footer = () => {
             </p>
             <div className="footer-socials">
               {[
-                { icon: <FaGithub />, href: 'https://github.com', label: 'GitHub' },
                 { icon: <FaLinkedin />, href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', label: 'LinkedIn' },
-                { icon: <FaTelegram />, href: 'https://t.me', label: 'Telegram' },
+                { icon: <FaTelegram />, href: 'https://t.me/+85577934356', label: 'Telegram' },
               ].map((s) => (
                 <motion.a
                   key={s.label}

@@ -2,14 +2,16 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { HiDownload, HiArrowRight } from 'react-icons/hi';
-import { FaGithub, FaLinkedin, FaTelegram } from 'react-icons/fa';
+import { FaLinkedin, FaTelegram } from 'react-icons/fa';
 import { Link } from 'react-scroll';
+import { useNavigate } from 'react-router-dom';
 import profileImg from '../../assets/profile.jpg';
 import './Hero.css';
 
 const Hero = () => {
   const canvasRef = useRef(null);
   const particlesRef = useRef([]);
+  const navigate = useNavigate();
 
   // Particle canvas background
   useEffect(() => {
@@ -169,9 +171,8 @@ const Hero = () => {
 
           <motion.div variants={itemVariants} className="hero-socials">
             {[
-              { icon: <FaGithub />, href: 'https://github.com', label: 'GitHub' },
               { icon: <FaLinkedin />, href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', label: 'LinkedIn' },
-              { icon: <FaTelegram />, href: 'https://t.me', label: 'Telegram' },
+              { icon: <FaTelegram />, href: 'https://t.me/+85577934356', label: 'Telegram' },
             ].map((s) => (
               <motion.a
                 key={s.label}
@@ -200,14 +201,14 @@ const Hero = () => {
               </motion.button>
             </Link>
             <motion.a
-              href="/cv.pdf"
-              download
+              href="mailto:ngounkimhong.biu@gmail.com"
               className="btn-outline"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={(e) => { e.preventDefault(); navigate('/cv'); }}
             >
               <HiDownload />
-              Download CV
+              View My CV
             </motion.a>
           </motion.div>
         </motion.div>

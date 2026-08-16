@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
   SiJavascript, SiReact, SiPython, SiHtml5,
-  SiMysql, SiGit, SiGithub, SiFigma, SiSpring,
+  SiMysql, SiGit, SiFigma, SiSpring,
 } from 'react-icons/si';
 import { DiCss3, DiDotnet } from 'react-icons/di';
 import { FaJava } from 'react-icons/fa';
@@ -49,7 +49,6 @@ const skillCategories = [
     color: '#f59e0b',
     skills: [
       { name: 'Git',    icon: <SiGit />,      level: 80, color: '#f05032' },
-      { name: 'GitHub', icon: <SiGithub />,   level: 80, color: '#ffffff' },
       { name: 'MySQL',  icon: <SiMysql />,    level: 70, color: '#4479a1' },
       { name: 'Oracle', icon: <OracleIcon />, level: 65, color: '#f80000' },
       { name: 'Figma',  icon: <SiFigma />,    level: 60, color: '#f24e1e' },

@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { HiExternalLink, HiX, HiZoomIn, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
-import { FaGithub } from 'react-icons/fa';
+import { HiX, HiZoomIn, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
 import eattendanceImg from '../../assets/eattendance.png';
 import eattendance2 from '../../assets/eattendance-2.png';
 import ecommerce1 from '../../assets/ecommerce-1.png';
@@ -34,7 +33,6 @@ const projects = [
     ],
     tags: ['Java', 'JavaFX', 'MySQL', 'POS'],
     color: '#16a34a',
-    github: 'https://github.com',
     live: null,
     featured: true,
     category: 'POS System',
@@ -52,7 +50,6 @@ const projects = [
     ],
     tags: ['Java', 'JavaFX', 'MySQL', 'POS'],
     color: '#dc2626',
-    github: 'https://github.com',
     live: null,
     featured: true,
     category: 'POS System',
@@ -71,8 +68,7 @@ const projects = [
     ],
     tags: ['Python', 'HTML', 'CSS', 'MySQL'],
     color: '#06b6d4',
-    github: 'https://github.com',
-    live: null,
+    live: 'https://robux-shop-web.onrender.com/',
     featured: true,
     category: 'Web App',
   },
@@ -88,7 +84,6 @@ const projects = [
     ],
     tags: ['C#', '.NET', 'SQL Server', 'WinForms'],
     color: '#7c3aed',
-    github: 'https://github.com',
     live: null,
     featured: true,
     category: 'Desktop App',
@@ -107,8 +102,7 @@ const projects = [
     ],
     tags: ['React', 'Framer Motion', 'GSAP', 'CSS'],
     color: '#22c55e',
-    github: 'https://github.com',
-    live: 'http://localhost:5173',
+    live: 'https://kimhong123.github.io/portfolio',
     featured: false,
     category: 'Web App',
   },
@@ -274,13 +268,20 @@ const ProjectCard = ({ project, index, isInView, onImageClick }) => {
   const [previewIdx, setPreviewIdx] = useState(0);
   const hasImages = project.images && project.images.length > 0;
 
+  const handleCardClick = (e) => {
+    // Don't navigate if clicking on image area, dots, or buttons
+    if (e.target.closest('.project-image') || e.target.closest('.project-links')) return;
+    if (project.live) window.open(project.live, '_blank', 'noreferrer');
+  };
+
   return (
     <motion.div
-      className={`project-card ${project.featured ? 'featured' : ''}`}
+      className={`project-card ${project.featured ? 'featured' : ''} ${project.live ? 'clickable' : ''}`}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{ y: -8 }}
+      onClick={handleCardClick}
     >
       {/* ── Image Area ── */}
       <div
@@ -344,7 +345,7 @@ const ProjectCard = ({ project, index, isInView, onImageClick }) => {
 
       {/* ── Body ── */}
       <div className="project-body">
-        {project.featured && <span className="featured-badge">⭐ Featured</span>}
+        {project.featured && null}
         <h3 className="project-title">{project.title}</h3>
         <p className="project-description">{project.description}</p>
 
@@ -361,20 +362,20 @@ const ProjectCard = ({ project, index, isInView, onImageClick }) => {
         </div>
 
         <div className="project-links">
-          <a href={project.github} target="_blank" rel="noreferrer" className="project-link">
-            <FaGithub /> Code
-          </a>
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="project-link live">
-              <HiExternalLink /> Live Demo
-            </a>
-          )}
           {hasImages && project.images.length > 1 && (
             <button
               className="project-link gallery-btn"
-              onClick={() => onImageClick(project, 0)}
+              onClick={(e) => { e.stopPropagation(); onImageClick(project, 0); }}
             >
               🖼 {project.images.length} Screenshots
+            </button>
+          )}
+          {hasImages && project.images.length === 1 && (
+            <button
+              className="project-link gallery-btn"
+              onClick={(e) => { e.stopPropagation(); onImageClick(project, 0); }}
+            >
+              🖼 View Screenshot
             </button>
           )}
         </div>
@@ -418,17 +419,6 @@ const Projects = () => {
             />
           ))}
         </div>
-
-        <motion.div
-          className="projects-cta"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
-        >
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="btn-outline">
-            <FaGithub /> View All on GitHub
-          </a>
-        </motion.div>
       </div>
 
       <AnimatePresence>

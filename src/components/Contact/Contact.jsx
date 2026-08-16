@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { HiMail, HiLocationMarker, HiPhone } from 'react-icons/hi';
-import { FaGithub, FaLinkedin, FaTelegram } from 'react-icons/fa';
+import { FaLinkedin, FaTelegram } from 'react-icons/fa';
 import './Contact.css';
 
 const contactInfo = [
@@ -37,7 +37,6 @@ const contactInfo = [
 ];
 
 const socials = [
-  { icon: <FaGithub />, label: 'GitHub', href: 'https://github.com', color: '#ffffff' },
   { icon: <FaLinkedin />, label: 'LinkedIn', href: 'https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_top_card%3B1ffed2SFTeWO3laCjt%2FARg%3D%3D', color: '#0a66c2' },
   { icon: <FaTelegram />, label: 'Telegram', href: 'https://t.me/+85577934356', color: '#2ca5e0' },
 ];
