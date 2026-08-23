@@ -38,6 +38,7 @@
 .nav-brand-serif {
   text-decoration: none;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   display: flex;
   align-items: center;
@@ -84,6 +85,7 @@
   cursor: pointer;
   border-radius: 9999px;
   transition: all 0.25s ease;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -155,16 +157,30 @@
   box-shadow: 0 0 14px rgba(99, 102, 241, 0.4);
 }
 
-.nav-lang-btn.is-khmer {
+.nav-lang-btn.is-khmer,
+.nav-lang-btn.is-km {
   background: rgba(0, 240, 255, 0.12);
   border-color: rgba(0, 240, 255, 0.4);
   color: #00f0ff;
 }
 
-.nav-lang-btn.is-khmer:hover {
+.nav-lang-btn.is-khmer:hover,
+.nav-lang-btn.is-km:hover {
   background: #00f0ff;
   color: #04060c;
   box-shadow: 0 0 16px rgba(0, 240, 255, 0.6);
+}
+
+.nav-lang-btn.is-zh {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fb7185;
+}
+
+.nav-lang-btn.is-zh:hover {
+  background: #f43f5e;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.6);
 }
 
 .nav-lang-icon {
@@ -382,6 +398,9 @@
   color: #ffffff;
 }
 
+/* ──────────────── MOBILE RESPONSIVE FIXES (iPhone / iPad) ──────────────── */
+
+/* Tablet — iPad (≤960px) */
 @media (max-width: 960px) {
   .nav-menu {
     display: none;
@@ -391,5 +410,74 @@
   }
   .mobile-toggle-btn {
     display: flex;
+  }
+}
+
+/* iPhone / Small screens (≤640px) */
+@media (max-width: 640px) {
+  .nav-container {
+    padding: 0.4rem 0.75rem;
+    gap: 0.4rem;
+  }
+
+  /* Hide SFX button on small screens — it's in the mobile panel */
+  .nav-sfx-btn {
+    display: none;
+  }
+
+  /* Shrink lang button — show icon + short code only */
+  .nav-lang-btn {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+    gap: 0.25rem;
+  }
+
+  /* Hide the long text label in lang button, keep flag emoji */
+  .nav-lang-label {
+    display: none;
+  }
+
+  /* Shrink CV button on small screens */
+  .nav-cv-btn {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.76rem;
+    gap: 0.3rem;
+  }
+
+  /* Shrink brand text */
+  .brand-serif-text {
+    font-size: 1rem;
+  }
+
+  /* Prevent ThemeToggle from taking too much space */
+  .nav-actions {
+    gap: 0.35rem;
+  }
+}
+
+/* Very small (≤480px — iPhone SE / 12 mini) */
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0.35rem 0.65rem;
+    gap: 0.3rem;
+  }
+
+  /* Hide lang button entirely — it's in the mobile panel */
+  .nav-lang-btn {
+    display: none;
+  }
+
+  /* Tighten CV button */
+  .nav-cv-btn {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .brand-serif-text {
+    font-size: 0.95rem;
+  }
+
+  .nav-actions {
+    gap: 0.28rem;
   }
 }

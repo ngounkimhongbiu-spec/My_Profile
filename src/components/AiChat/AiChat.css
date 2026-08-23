@@ -583,25 +583,33 @@
     border-radius: 16px;
   }
 
-  .ai-input-field {
+  /* Fix: was targeting wrong class (.ai-input-field) — correct class is .ai-text-input-field */
+  .ai-text-input-field {
     font-size: 16px; /* Prevents auto-zoom on iOS */
     padding: 0.65rem 0.85rem;
   }
 
-  .ai-quick-scroll-strip {
+  /* Fix: was targeting wrong classes — correct ones below */
+  .ai-quick-questions-tray {
     gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
   }
 
-  .quick-chip-btn {
+  .ai-quick-question-btn {
     padding: 0.35rem 0.75rem;
     font-size: 0.72rem;
   }
 
-  .ai-floating-trigger-btn {
+  .ai-chat-fab-btn {
     bottom: 20px;
     right: 20px;
     width: 54px;
     height: 54px;
+  }
+
+  .ai-fab-pill-tag {
+    font-size: 0.58rem;
+    padding: 0.12rem 0.45rem;
   }
 }
 
