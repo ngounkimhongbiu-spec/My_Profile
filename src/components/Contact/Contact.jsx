@@ -22,30 +22,45 @@ const Contact = () => {
   const [sent, setSent] = useState(false);
   const [copiedKey, setCopiedKey] = useState(null);
   const { playSuccess, playClick, playHover } = useSound();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   const contactChannels = [
     {
       icon: <HiMail />,
-      title: isKhmer ? 'អ៊ីមែលផ្លូវការសាកលវិទ្យាល័យ' : 'Primary Academic Email',
+      title:
+        lang === 'km'
+          ? 'អ៊ីមែលផ្លូវការសាកលវិទ្យាល័យ'
+          : lang === 'zh'
+          ? '大学官方学术邮箱'
+          : 'Primary Academic Email',
       value: 'ngounkimhong.biu@gmail.com',
-      actionText: isKhmer ? 'ផ្ញើអ៊ីមែល' : 'Send Email',
+      actionText: lang === 'km' ? 'ផ្ញើអ៊ីមែល' : lang === 'zh' ? '发送邮件' : 'Send Email',
       href: 'mailto:ngounkimhong.biu@gmail.com',
       color: '#818CF8',
       glow: 'rgba(99, 102, 241, 0.2)',
     },
     {
       icon: <HiMail />,
-      title: isKhmer ? 'អ៊ីមែលផ្ទាល់ខ្លួន' : 'Personal Secondary Email',
+      title:
+        lang === 'km'
+          ? 'អ៊ីមែលផ្ទាល់ខ្លួន'
+          : lang === 'zh'
+          ? '个人备用邮箱'
+          : 'Personal Secondary Email',
       value: 'smilemrrhong@gmail.com',
-      actionText: isKhmer ? 'ផ្ញើអ៊ីមែល' : 'Send Email',
+      actionText: lang === 'km' ? 'ផ្ញើអ៊ីមែល' : lang === 'zh' ? '发送邮件' : 'Send Email',
       href: 'mailto:smilemrrhong@gmail.com',
       color: '#06B6D4',
       glow: 'rgba(6, 182, 212, 0.2)',
     },
     {
       icon: <HiPhone />,
-      title: isKhmer ? 'ទូរស័ព្ទ & Telegram' : 'Telegram & Direct Phone',
+      title:
+        lang === 'km'
+          ? 'ទូរស័ព្ទ & Telegram'
+          : lang === 'zh'
+          ? '电话与 Telegram 直连'
+          : 'Telegram & Direct Phone',
       value: '+855 77 934 356',
       actionText: 'Telegram',
       href: 'https://t.me/+85577934356',
@@ -54,9 +69,19 @@ const Contact = () => {
     },
     {
       icon: <HiLocationMarker />,
-      title: isKhmer ? 'ទីលំនៅ & ទីតាំងធ្វើការ' : 'Residence & Office',
-      value: isKhmer ? 'ចោមចៅ២, រាជធានីភ្នំពេញ, កម្ពុជា 🇰🇭' : 'Chaom Chau 2, Phnom Penh, Cambodia 🇰🇭',
-      actionText: isKhmer ? 'មើលផែនទី' : 'View on Maps',
+      title:
+        lang === 'km'
+          ? 'ទីលំនៅ & ទីតាំងធ្វើការ'
+          : lang === 'zh'
+          ? '居住与工作地点'
+          : 'Residence & Office',
+      value:
+        lang === 'km'
+          ? 'ចោមចៅ២, រាជធានីភ្នំពេញ, កម្ពុជា 🇰🇭'
+          : lang === 'zh'
+          ? '柬埔寨金边市 Chaom Chau 2 🇰🇭'
+          : 'Chaom Chau 2, Phnom Penh, Cambodia 🇰🇭',
+      actionText: lang === 'km' ? 'មើលផែនទី' : lang === 'zh' ? '查看地图' : 'View on Maps',
       href: 'https://maps.app.goo.gl/MveiBhbbZtsQB8gS9',
       color: '#F59E0B',
       glow: 'rgba(245, 158, 11, 0.2)',
@@ -106,8 +131,10 @@ const Contact = () => {
         >
           <span className="tag-mono-cyber">{t.contact.tag}</span>
           <h2 className="section-title">
-            {isKhmer ? (
+            {lang === 'km' ? (
               <>ទំនាក់ទំនង & <span className="font-serif-italic">កិច្ចសហការ</span></>
+            ) : lang === 'zh' ? (
+              <>联系沟通与 <span className="font-serif-italic">项目合作</span></>
             ) : (
               <>Let's <span className="font-serif-italic">Connect & Collaborate</span></>
             )}
@@ -126,7 +153,9 @@ const Contact = () => {
             <motion.div variants={fadeUp} className="contact-intro-card">
               <div className="intro-badge">
                 <span className="live-pulse-dot" />
-                <span>{isKhmer ? 'ឆ្លើយតបរហ័ស' : 'Immediate Response'}</span>
+                <span>
+                  {lang === 'km' ? 'ឆ្លើយតបរហ័ស' : lang === 'zh' ? '快速即时回复' : 'Immediate Response'}
+                </span>
               </div>
               <h3 className="intro-title">{t.contact.title}</h3>
               <p className="intro-p">
@@ -167,7 +196,9 @@ const Contact = () => {
 
             {/* Social Connect Strip */}
             <motion.div variants={fadeUp} className="contact-socials-strip">
-              <span className="socials-lead-text">{isKhmer ? 'បណ្តាញសង្គមផ្ទាល់:' : 'Direct Profiles:'}</span>
+              <span className="socials-lead-text">
+                {lang === 'km' ? 'បណ្តាញសង្គមផ្ទាល់:' : lang === 'zh' ? '个人社交与代码主页:' : 'Direct Profiles:'}
+              </span>
               <div className="socials-btns-row">
                 <a
                   href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile"

@@ -1,9 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   /* Typography Families */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-khmer: 'Battambang', 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-chinese: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
+  --font-chinese-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --font-heading: 'Outfit', sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-display: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
@@ -612,6 +614,53 @@
 [data-lang='km'] .cv-proj-summary {
   line-height: 1.8 !important;
   letter-spacing: 0.015em;
+}
+
+/* ──────────────── CHINESE (中文) TYPOGRAPHY STYLES ──────────────── */
+[data-lang='zh'],
+[data-lang='zh'] body,
+[data-lang='zh'] p,
+[data-lang='zh'] span,
+[data-lang='zh'] button,
+[data-lang='zh'] input,
+[data-lang='zh'] textarea,
+[data-lang='zh'] h1,
+[data-lang='zh'] h2,
+[data-lang='zh'] h3,
+[data-lang='zh'] h4,
+[data-lang='zh'] h5,
+[data-lang='zh'] h6,
+[data-lang='zh'] a {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif !important;
+}
+
+[data-lang='zh'] .font-serif,
+[data-lang='zh'] .font-serif-italic,
+[data-lang='zh'] .nav-brand-serif {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif !important;
+  font-style: normal !important;
+}
+
+[data-lang='zh'] p,
+[data-lang='zh'] span,
+[data-lang='zh'] .hero-editorial-bio,
+[data-lang='zh'] .about-lead-editorial,
+[data-lang='zh'] .about-story-p,
+[data-lang='zh'] .skill-desc,
+[data-lang='zh'] .proj-card-desc,
+[data-lang='zh'] .cv-proj-summary,
+[data-lang='zh'] .cv-summary-text,
+[data-lang='zh'] .cv-entry-bullets li,
+[data-lang='zh'] .card-text-body {
+  line-height: 1.75 !important;
+  letter-spacing: 0.02em;
+}
+
+[data-lang='zh'] .tag-mono-cyber,
+[data-lang='zh'] .bento-kicker,
+[data-lang='zh'] .hero-badge-kicker,
+[data-lang='zh'] .hud-text-mono {
+  letter-spacing: 0.08em;
 }
 
 * {

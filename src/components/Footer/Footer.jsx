@@ -11,7 +11,7 @@ const Footer = () => {
   const [time, setTime] = useState('');
   const year = new Date().getFullYear();
   const { playHover, playClick, playWhoosh } = useSound();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   useEffect(() => {
     const updateTime = () => {
@@ -68,7 +68,11 @@ const Footer = () => {
             <h4 className="footer-col-heading">{t.footer.navHeading}</h4>
             <ul className="footer-menu-list">
               {[
-                { num: '01', label: isKhmer ? 'ទំព័រដើម' : 'Home', to: 'hero' },
+                {
+                  num: '01',
+                  label: lang === 'km' ? 'ទំព័រដើម' : lang === 'zh' ? '主页' : 'Home',
+                  to: 'hero',
+                },
                 { num: '02', label: t.nav.about, to: 'about' },
                 { num: '03', label: t.nav.skills, to: 'skills' },
                 { num: '04', label: t.nav.work, to: 'projects' },
@@ -154,7 +158,11 @@ const Footer = () => {
         {/* Bottom Metadata Bar */}
         <div className="footer-bottom-row">
           <p className="footer-copyright-text">
-            © {year} <strong className="font-serif">{isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong'}</strong> • {t.footer.copyright}
+            © {year}{' '}
+            <strong className="font-serif">
+              {lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪 (Ngoun KimHong)' : 'Ngoun KimHong'}
+            </strong>{' '}
+            • {t.footer.copyright}
           </p>
 
           <button

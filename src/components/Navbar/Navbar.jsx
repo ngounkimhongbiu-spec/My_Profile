@@ -112,9 +112,9 @@ const Navbar = () => {
           {/* 3D Light / Dark Mode Toggle Switch */}
           <ThemeToggle3D />
 
-          {/* Bilingual Language Switcher Button */}
+          {/* Trilingual Language Switcher Button */}
           <motion.button
-            className={`nav-lang-btn ${isKhmer ? 'is-khmer' : 'is-en'}`}
+            className={`nav-lang-btn is-${lang}`}
             onClick={toggleLanguage}
             onMouseEnter={() => playHover(2900)}
             title={t.nav.switchLang}
@@ -123,7 +123,7 @@ const Navbar = () => {
           >
             <HiTranslate className="nav-lang-icon" />
             <span className="nav-lang-label">
-              {isKhmer ? '🇰🇭 ខ្មែរ' : '🇺🇸 EN'}
+              {lang === 'km' ? '🇰🇭 ខ្មែរ' : lang === 'zh' ? '🇨🇳 中文' : '🇺🇸 EN'}
             </span>
           </motion.button>
 
@@ -234,7 +234,13 @@ const Navbar = () => {
                     onClick={toggleLanguage}
                   >
                     <HiTranslate />
-                    <span>{isKhmer ? '🇰🇭 ភាសាខ្មែរ (Active)' : '🇺🇸 English (Active)'}</span>
+                    <span>
+                      {lang === 'km'
+                        ? '🇰🇭 ភាសាខ្មែរ (Active)'
+                        : lang === 'zh'
+                        ? '🇨🇳 简体中文 (Active)'
+                        : '🇺🇸 English (Active)'}
+                    </span>
                   </button>
                 </div>
 

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion';
 import { HiSparkles, HiRefresh } from 'react-icons/hi';
 import { useSound } from '../../context/SoundContext';
@@ -9,7 +9,13 @@ import './Robot3D.css';
 const Robot3D = () => {
   const containerRef = useRef(null);
   const { playClick, playWhoosh, playSuccess, playHover } = useSound();
-  const { isKhmer } = useLanguage();
+  const { isKhmer, isChinese, lang } = useLanguage();
+
+  const getInitialHud = () => {
+    if (lang === 'km') return 'ប្រព័ន្ធរ៉ូបូត // កំពុងដំណើរការ';
+    if (lang === 'zh') return '机器人系统 // 运行中 (UNIT-07 ONLINE)';
+    return 'UNIT-07 // ONLINE';
+  };
 
   // 3D Motion Coordinates (Normalized -0.5 to 0.5)
   const mouseX = useMotionValue(0);
@@ -27,8 +33,15 @@ const Robot3D = () => {
   // States
   const [isScanning, setIsScanning] = useState(false);
   const [isAutoOrbit, setIsAutoOrbit] = useState(false);
-  const [hudInfo, setHudInfo] = useState(isKhmer ? 'ប្រព័ន្ធរ៉ូបូត // កំពុងដំណើរការ' : 'UNIT-07 // ONLINE');
+  const [hudInfo, setHudInfo] = useState(getInitialHud());
   const [isHovered, setIsHovered] = useState(false);
+
+  // Update HUD text when language changes
+  useEffect(() => {
+    if (!isScanning) {
+      setHudInfo(getInitialHud());
+    }
+  }, [lang]);
 
   // Handle Mouse Movement across 3D Stage
   const handleMouseMove = (e) => {
@@ -54,14 +67,26 @@ const Robot3D = () => {
     if (isScanning) return;
     playWhoosh();
     setIsScanning(true);
-    setHudInfo(isKhmer ? 'កំពុងស្កេនឡាស៊ែរ...' : 'DIAGNOSTIC SCAN IN PROGRESS...');
+    const scanningText =
+      lang === 'km'
+        ? 'កំពុងស្កេនឡាស៊ែរ...'
+        : lang === 'zh'
+        ? '正在进行激光全息诊断...'
+        : 'DIAGNOSTIC SCAN IN PROGRESS...';
+    setHudInfo(scanningText);
 
     setTimeout(() => {
       playSuccess();
-      setHudInfo(isKhmer ? 'ស្នូល 100% // ស្ថិរភាពល្អឥតខ្ចោះ' : 'CORE 100% // NEURAL LINK STABLE');
+      const stableText =
+        lang === 'km'
+          ? 'ស្នូល 100% // ស្ថិរភាពល្អឥតខ្ចោះ'
+          : lang === 'zh'
+          ? '核心 100% // 神经连接稳定'
+          : 'CORE 100% // NEURAL LINK STABLE';
+      setHudInfo(stableText);
       setTimeout(() => {
         setIsScanning(false);
-        setHudInfo(isKhmer ? 'ប្រព័ន្ធរ៉ូបូត // កំពុងដំណើរការ' : 'UNIT-07 // ONLINE');
+        setHudInfo(getInitialHud());
       }, 2500);
     }, 1200);
   };
@@ -190,7 +215,9 @@ const Robot3D = () => {
 
           <div className="hud-badge-card bottom-right-hud">
             <HiSparkles className="hud-spark-icon" />
-            <span className="hud-text-mono">{isKhmer ? 'ហ្គីរ៉ូ: 3D សកម្ម' : 'GYRO: 3D ACTIVE'}</span>
+            <span className="hud-text-mono">
+              {lang === 'km' ? 'ហ្គីរ៉ូ: 3D សកម្ម' : lang === 'zh' ? '陀螺仪: 3D 活跃' : 'GYRO: 3D ACTIVE'}
+            </span>
           </div>
         </div>
       </motion.div>
@@ -203,7 +230,19 @@ const Robot3D = () => {
           title="Toggle 360° Continuous Orbit Rotation"
         >
           <HiRefresh className={isAutoOrbit ? 'spin-anim' : ''} />
-          <span>{isAutoOrbit ? (isKhmer ? 'បង្វិល 360°' : 'ORBITING 360°') : (isKhmer ? '3D GYRO' : '3D GYRO TILT')}</span>
+          <span>
+            {isAutoOrbit
+              ? lang === 'km'
+                ? 'បង្វិល 360°'
+                : lang === 'zh'
+                ? '360° 自动旋转'
+                : 'ORBITING 360°'
+              : lang === 'km'
+              ? '3D GYRO'
+              : lang === 'zh'
+              ? '3D 陀螺仪'
+              : '3D GYRO TILT'}
+          </span>
         </button>
 
         <button
@@ -213,7 +252,19 @@ const Robot3D = () => {
           title="Run Holographic Laser Diagnostic"
         >
           <HiSparkles />
-          <span>{isScanning ? (isKhmer ? 'កំពុងស្កេន...' : 'SCANNING...') : (isKhmer ? 'ស្កេនរ៉ូបូត' : 'SCAN ROBOT')}</span>
+          <span>
+            {isScanning
+              ? lang === 'km'
+                ? 'កំពុងស្កេន...'
+                : lang === 'zh'
+                ? '正在扫描...'
+                : 'SCANNING...'
+              : lang === 'km'
+              ? 'ស្កេនរ៉ូបូត'
+              : lang === 'zh'
+              ? '全息扫描'
+              : 'SCAN ROBOT'}
+          </span>
         </button>
       </div>
     </div>

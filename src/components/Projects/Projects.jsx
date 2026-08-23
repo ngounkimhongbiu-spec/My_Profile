@@ -446,7 +446,7 @@ const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { playHover, playClick, playPop } = useSound();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   const projectCategories = [
     { id: 'all', label: t.projects.filterAll },
@@ -472,8 +472,10 @@ const Projects = () => {
         >
           <span className="tag-mono-cyber">{t.projects.tag}</span>
           <h2 className="section-title">
-            {isKhmer ? (
+            {lang === 'km' ? (
               <>ស្នាដៃ និង <span className="font-serif-italic">គម្រោងសូហ្វវែរ</span></>
+            ) : lang === 'zh' ? (
+              <>精选作品与 <span className="font-serif-italic">实战项目</span></>
             ) : (
               <>Selected <span className="font-serif-italic">Work & Projects</span></>
             )}

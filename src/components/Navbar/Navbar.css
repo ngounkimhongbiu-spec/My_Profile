@@ -1,15 +1,19 @@
+/* ==========================================================================
+   NAVBAR — CYBER EDITORIAL FIXED PILL NAV
+   ========================================================================== */
+
 .navbar-wrapper {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 1.25rem 0;
+  padding: 1.25rem 1.5rem;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .navbar-wrapper.is-scrolled {
-  padding: 0.75rem 0;
+  padding: 0.75rem 1.5rem;
 }
 
 .nav-container {
@@ -26,6 +30,7 @@
   border-radius: 9999px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   transition: all 0.3s ease;
+  min-width: 0;
 }
 
 .navbar-wrapper.is-scrolled .nav-container {
@@ -34,7 +39,7 @@
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 240, 255, 0.08);
 }
 
-/* Brand Logo in Editorial Serif */
+/* ──────────────── BRAND ──────────────── */
 .nav-brand-serif {
   text-decoration: none;
   cursor: pointer;
@@ -42,6 +47,7 @@
   user-select: none;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .brand-serif-text {
@@ -51,6 +57,7 @@
   font-weight: 500;
   color: #f8fafc;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
@@ -59,7 +66,7 @@
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
 }
 
-/* Desktop Numbered Nav Menu */
+/* ──────────────── DESKTOP NAV MENU ──────────────── */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -101,21 +108,10 @@
   letter-spacing: -0.01em;
 }
 
-.nav-link-item:hover {
-  color: #ffffff;
-}
-
-.nav-link-item:hover .nav-link-num {
-  color: var(--accent-cyan);
-}
-
-.nav-link-item.active {
-  color: #ffffff;
-}
-
-.nav-link-item.active .nav-link-num {
-  color: var(--accent-cyan);
-}
+.nav-link-item:hover { color: #ffffff; }
+.nav-link-item:hover .nav-link-num { color: var(--accent-cyan); }
+.nav-link-item.active { color: #ffffff; }
+.nav-link-item.active .nav-link-num { color: var(--accent-cyan); }
 
 .nav-active-indicator {
   position: absolute;
@@ -126,14 +122,15 @@
   z-index: -1;
 }
 
-/* Actions on Right */
+/* ──────────────── RIGHT ACTIONS ──────────────── */
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  flex-shrink: 0;
 }
 
-/* Bilingual Language Switcher Button */
+/* Language Switcher */
 .nav-lang-btn {
   display: inline-flex;
   align-items: center;
@@ -148,6 +145,7 @@
   font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .nav-lang-btn:hover {
@@ -163,7 +161,6 @@
   border-color: rgba(0, 240, 255, 0.4);
   color: #00f0ff;
 }
-
 .nav-lang-btn.is-khmer:hover,
 .nav-lang-btn.is-km:hover {
   background: #00f0ff;
@@ -176,40 +173,13 @@
   border-color: rgba(244, 63, 94, 0.45);
   color: #fb7185;
 }
-
 .nav-lang-btn.is-zh:hover {
   background: #f43f5e;
   color: #ffffff;
   box-shadow: 0 0 16px rgba(244, 63, 94, 0.6);
 }
 
-.nav-lang-icon {
-  font-size: 0.95rem;
-}
-
-.mobile-top-toggles-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mobile-lang-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.9rem;
-  background: rgba(0, 240, 255, 0.1);
-  border: 1px solid rgba(0, 240, 255, 0.3);
-  border-radius: 9999px;
-  color: #00f0ff;
-  font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
+.nav-lang-icon { font-size: 0.95rem; }
 
 /* Available Status Pill */
 .nav-status-pill {
@@ -229,7 +199,7 @@
   color: #6ee7b7;
 }
 
-/* SFX Sound Toggle Button */
+/* SFX Button */
 .nav-sfx-btn {
   display: inline-flex;
   align-items: center;
@@ -244,27 +214,14 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
 }
-
 .nav-sfx-btn:hover {
   background: rgba(0, 240, 255, 0.08);
   border-color: rgba(0, 240, 255, 0.35);
   color: #ffffff;
 }
-
-.nav-sfx-btn.is-active {
-  border-color: rgba(0, 240, 255, 0.3);
-  color: #e2e8f0;
-}
-
-.nav-sfx-btn.is-muted {
-  opacity: 0.6;
-  border-color: rgba(255, 255, 255, 0.06);
-}
-
-.sfx-btn-text {
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
+.nav-sfx-btn.is-active { border-color: rgba(0, 240, 255, 0.3); color: #e2e8f0; }
+.nav-sfx-btn.is-muted  { opacity: 0.6; border-color: rgba(255, 255, 255, 0.06); }
+.sfx-btn-text { font-weight: 600; letter-spacing: 0.03em; }
 
 /* CV Button */
 .nav-cv-btn {
@@ -281,8 +238,8 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
   transition: all 0.25s ease;
+  white-space: nowrap;
 }
-
 .nav-cv-btn:hover {
   background: rgba(0, 240, 255, 0.15);
   border-color: var(--accent-cyan);
@@ -290,12 +247,9 @@
   box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
   transform: translateY(-1px);
 }
+.btn-icon { font-size: 0.95rem; }
 
-.btn-icon {
-  font-size: 0.95rem;
-}
-
-/* Mobile Toggle */
+/* Mobile Hamburger */
 .mobile-toggle-btn {
   display: none;
   background: transparent;
@@ -303,14 +257,15 @@
   color: #f8fafc;
   cursor: pointer;
   padding: 0.3rem;
+  flex-shrink: 0;
 }
 
-/* Mobile Dropdown Panel */
+/* ──────────────── MOBILE DROPDOWN PANEL ──────────────── */
 .mobile-nav-panel {
   position: absolute;
   top: calc(100% + 0.6rem);
-  left: 1.25rem;
-  right: 1.25rem;
+  left: 1rem;
+  right: 1rem;
   background: rgba(10, 12, 20, 0.96);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
@@ -339,28 +294,41 @@
   border-radius: 12px;
   transition: all 0.2s ease;
 }
-
-.mobile-link-left {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
+.mobile-link-left { display: flex; align-items: center; gap: 0.75rem; }
 .mobile-num {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   color: var(--accent-cyan);
 }
-
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
   background: rgba(0, 240, 255, 0.08);
   color: #ffffff;
 }
+.mobile-arrow { color: #64748b; font-size: 0.9rem; }
 
-.mobile-arrow {
-  color: #64748b;
-  font-size: 0.9rem;
+.mobile-top-toggles-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 9999px;
+  color: #00f0ff;
+  font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .mobile-cta-group {
@@ -385,92 +353,81 @@
   cursor: pointer;
   transition: all 0.25s ease;
 }
-
 .mobile-sfx-toggle {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #e2e8f0;
 }
-
 .mobile-cv-btn {
   background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(99, 102, 241, 0.3));
   border: 1px solid rgba(0, 240, 255, 0.4);
   color: #ffffff;
 }
 
-/* ──────────────── MOBILE RESPONSIVE FIXES (iPhone / iPad) ──────────────── */
+/* ──────────────── RESPONSIVE BREAKPOINTS ──────────────── */
 
-/* Tablet — iPad (≤960px) */
+/* Tablet ≤960px: hide desktop menu, show hamburger */
 @media (max-width: 960px) {
-  .nav-menu {
-    display: none;
-  }
-  .nav-status-pill {
-    display: none;
-  }
-  .mobile-toggle-btn {
-    display: flex;
-  }
+  .nav-menu       { display: none; }
+  .nav-status-pill { display: none; }
+  .nav-sfx-btn    { display: none; }
+  .mobile-toggle-btn { display: flex; }
 }
 
-/* iPhone / Small screens (≤640px) */
+/* Mobile ≤640px: tighten everything */
 @media (max-width: 640px) {
+  .navbar-wrapper {
+    padding: 0.85rem 0.75rem;
+  }
+  .navbar-wrapper.is-scrolled {
+    padding: 0.55rem 0.75rem;
+  }
   .nav-container {
-    padding: 0.4rem 0.75rem;
+    padding: 0.35rem 0.75rem;
+    gap: 0;
+  }
+  .nav-actions {
     gap: 0.4rem;
   }
 
-  /* Hide SFX button on small screens — it's in the mobile panel */
-  .nav-sfx-btn {
-    display: none;
-  }
-
-  /* Shrink lang button — show icon + short code only */
-  .nav-lang-btn {
-    padding: 0.3rem 0.55rem;
-    font-size: 0.72rem;
-    gap: 0.25rem;
-  }
-
-  /* Hide the long text label in lang button, keep flag emoji */
+  /* Hide long label text — keep just the icon */
   .nav-lang-label {
     display: none;
   }
+  .nav-lang-btn {
+    padding: 0.35rem 0.5rem;
+    gap: 0;
+  }
 
-  /* Shrink CV button on small screens */
+  /* Shrink CV button text */
+  .nav-cv-btn span {
+    display: none; /* hide "CV" text — icon only */
+  }
   .nav-cv-btn {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.76rem;
-    gap: 0.3rem;
+    padding: 0.35rem 0.55rem;
+    gap: 0;
+  }
+  .btn-icon {
+    font-size: 1.05rem;
   }
 
-  /* Shrink brand text */
   .brand-serif-text {
-    font-size: 1rem;
-  }
-
-  /* Prevent ThemeToggle from taking too much space */
-  .nav-actions {
-    gap: 0.35rem;
+    font-size: 1.05rem;
   }
 }
 
-/* Very small (≤480px — iPhone SE / 12 mini) */
-@media (max-width: 480px) {
+/* Very small ≤430px: maximum compactness */
+@media (max-width: 430px) {
+  .navbar-wrapper {
+    padding: 0.75rem 0.5rem;
+  }
   .nav-container {
-    padding: 0.35rem 0.65rem;
-    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
   }
 
-  /* Hide lang button entirely — it's in the mobile panel */
+  /* Hide lang button entirely — available in mobile menu */
   .nav-lang-btn {
     display: none;
-  }
-
-  /* Tighten CV button */
-  .nav-cv-btn {
-    padding: 0.32rem 0.6rem;
-    font-size: 0.72rem;
   }
 
   .brand-serif-text {
@@ -478,6 +435,6 @@
   }
 
   .nav-actions {
-    gap: 0.28rem;
+    gap: 0.3rem;
   }
 }

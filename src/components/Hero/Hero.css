@@ -25,6 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-user-select: none;
   user-select: none;
   transform-style: preserve-3d;
 }
@@ -446,6 +447,7 @@
   align-items: center;
   z-index: 5;
   cursor: grab;
+  -webkit-user-select: none;
   user-select: none;
   touch-action: none;
   transform: rotate(-18deg);
@@ -544,8 +546,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   transform-style: preserve-3d;
   overflow: hidden;
 }

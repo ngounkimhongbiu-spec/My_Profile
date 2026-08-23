@@ -333,7 +333,7 @@ const Skills = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { playHover, playPop } = useSound();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   const categories = [
     { id: 'all', num: '01', label: t.skills.catAll, icon: <FaLayerGroup /> },
@@ -359,8 +359,10 @@ const Skills = () => {
         >
           <span className="tag-mono-cyber">{t.skills.tag}</span>
           <h2 className="section-title">
-            {isKhmer ? (
+            {lang === 'km' ? (
               <>ជំនាញបច្ចេកវិទ្យា & <span className="font-serif-italic">Architecture Stack</span></>
+            ) : lang === 'zh' ? (
+              <>专业技能与 <span className="font-serif-italic">系统架构栈</span></>
             ) : (
               <>Technical <span className="font-serif-italic">Arsenal & Stack</span></>
             )}
@@ -421,7 +423,11 @@ const Skills = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <div className="specialties-title">
-            {isKhmer ? 'សមត្ថភាពវិស្វកម្មសូហ្វវែរចម្បង (Core Capabilities):' : 'Core Engineering Capabilities:'}
+            {lang === 'km'
+              ? 'សមត្ថភាពវិស្វកម្មសូហ្វវែរចម្បង (Core Capabilities):'
+              : lang === 'zh'
+              ? '核心软件工程能力与实战专长 (Core Capabilities):'
+              : 'Core Engineering Capabilities:'}
           </div>
           <div className="specialties-tag-row">
             {[

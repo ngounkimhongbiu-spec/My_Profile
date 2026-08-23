@@ -19,7 +19,7 @@ export const translations = {
       sfx: 'SFX',
       sfxOff: 'SFX OFF',
       cv: 'CV',
-      switchLang: 'ប្តូរជាភាសាខ្មែរ (Switch to Khmer)',
+      switchLang: 'Switch Language (ភាសា / 中文)',
     },
 
     // Hero
@@ -156,6 +156,10 @@ export const translations = {
       projectsSection: 'Featured Software Projects',
       educationSection: 'Education & Academics',
       languagesSection: 'Languages & Communication',
+      experienceSection: 'Experience',
+      certificationsSection: 'Certifications',
+      referencesSection: 'References',
+      summary: 'Results-driven Software Developer and third-year Software Engineering student with proven expertise in building enterprise desktop platforms, gaming hardware e-commerce systems, high-speed POS solutions, and fintech payment integrations (Bakong KHQR). Strong background in C# .NET, Java, modern JavaScript/React, and relational database optimization (Oracle & MySQL), consistently delivering robust and scalable software solutions.',
     },
   },
 
@@ -174,7 +178,7 @@ export const translations = {
       sfx: 'សំឡេង SFX',
       sfxOff: 'បិទសំឡេង',
       cv: 'ប្រវត្តិរូប CV',
-      switchLang: 'Switch to English',
+      switchLang: 'ប្តូរភាសា (Switch Language)',
     },
 
     // Hero
@@ -311,6 +315,169 @@ export const translations = {
       projectsSection: 'គម្រោងសូហ្វវែរលេចធ្លោ',
       educationSection: 'ការអប់រំ និងការសិក្សា',
       languagesSection: 'ភាសាទំនាក់ទំនង',
+      experienceSection: 'បទពិសោធន៍ការងារ',
+      certificationsSection: 'វិញ្ញាបនបត្រ',
+      referencesSection: 'បុគ្គលយោង',
+      summary: 'អ្នកអភិវឌ្ឍន៍សូហ្វវែរ និងជានិស្សិតឆ្នាំទី៣ ផ្នែកវិស្វកម្មសូហ្វវែរ ដែលមានបទពិសោធន៍ច្បាស់លាស់ក្នុងការបង្កើតប្រព័ន្ធ Desktop Enterprise, ប្រព័ន្ធ E-Commerce, ប្រព័ន្ធ POS ហាងទំនិញ និងការតភ្ជាប់ប្រព័ន្ធទូទាត់ប្រាក់ Bakong KHQR។ ជំនាញចម្បងលើ C# .NET, Java, JavaScript/React និងការគ្រប់គ្រង Database (Oracle & MySQL) ប្រកបដោយប្រសិទ្ធភាពខ្ពស់។',
+    },
+  },
+
+  zh: {
+    // Navbar
+    nav: {
+      brand: '阮金洪',
+      about: '关于我',
+      skills: '专业技能',
+      ai: 'AI 助手',
+      work: '项目作品',
+      education: '教育背景',
+      contact: '联系我',
+      available: '可入职 / 接单',
+      availableTooltip: '开放软件工程实习与全职研发岗位',
+      sfx: '音效 SFX',
+      sfxOff: '静音',
+      cv: '简历 CV',
+      switchLang: '切换语言 (Switch Language)',
+    },
+
+    // Hero
+    hero: {
+      devTag: '软件开发工程师 (SOFTWARE DEVELOPER)',
+      location: '金边, 柬埔寨 🇰🇭',
+      titleP1: '软件工程师',
+      titleP2: '匠心打造',
+      titleP3: '优雅卓越',
+      titleP4: '与高性能的',
+      titleP5: '系统体验',
+      bio: '我致力于构建企业级桌面系统、自动化工具及 Web 平台 — 涵盖银行支付 API (KHQR)、.NET WinForms、Java POS 系统、现代 React 应用以及智能 Telegram 机器人。',
+      selectedWork: '精选项目',
+      getInTouch: '联系我',
+      interactiveCv: '在线简历 CV',
+      spin360: '360° 3D 旋转',
+      idPass: '身份通行证 · SE',
+      idRole: '软件开发工程师',
+      idLocation: '柬埔寨金边',
+      idUniv: 'BELTEI · 大三',
+      idBackHeader: '安全开发者通行证 SECURE DEVELOPER ACCESS',
+      passLevel: '权限等级',
+      coreDev: '核心开发者 // L3',
+      majorName: '软件工程 (Software Engineering)',
+      univName: '贝尔泰国际大学 (BELTEI Int’l Univ.)',
+      classYear: '2026届 · 大三在读',
+      authOperator: '已认证系统操作员',
+      statusActive: '状态: 活跃在线',
+      timeline: '时间线',
+      scrollDown: '向下滚动 • 探索作品 •',
+    },
+
+    // About
+    about: {
+      tag: '01 // 个人简介与背景',
+      title: '以精准严谨的态度构建高扩展性系统',
+      lead: '我是贝尔泰国际大学 (BELTEI International University) 软件工程专业大三在读学生，热衷于构建实用的企业级桌面软件、金融科技支付集成系统以及智能化自动化工具。',
+      story1: '自2024年开启编程实践与自学之旅以来，结合严谨的大学课程，我始终专注于解决实际业务痛点。我开发了生产级收银 POS 系统、多币种核算引擎、自动化 Telegram 机器人以及全栈响应式 Web 应用程序。',
+      story2: '我的工程理念植根于清晰的面向对象 (OOP) 架构、高防御性数据库设计以及流畅的用户体验。无论是使用 C# .NET、Java、Python 还是 React，我都致力于打造稳定、易维护且具备高扩展性的系统。',
+      stats: [
+        { label: '贝尔泰国际大学', detail: '大三第2学期 · 软件工程' },
+        { label: '已完成项目', detail: '桌面端、Web 与 POS 系统' },
+        { label: '核心编程语言', detail: 'C#, Java, Python, JS, C++' },
+        { label: '工程实践标准', detail: '清晰 OOP 与规范数据库设计' },
+      ],
+      academicCardTitle: '学术与专业方向',
+      degree: '软件工程学士学位 (Bachelor of Software Engineering)',
+      degreeTime: '2022 — 至今 (预计 2026 年毕业)',
+      gpaBadge: '优异学术表现',
+      courseworkTitle: '核心专业课程与研究领域',
+      corePillarsTitle: '软件工程核心准则',
+      corePillars: [
+        { title: '清晰架构 (Clean Architecture)', desc: '遵循规范 OOP、模块化解耦与清晰的分层设计模式。' },
+        { title: '数据完整性 (Data Integrity)', desc: '基于 Oracle & MySQL 构建强健的关系型数据库架构，确保 ACID 事务与安全存储过程。' },
+        { title: '金融支付集成 (Fintech Integration)', desc: '安全对接银行支付网关、Webhook 监听器与动态 Bakong KHQR 二维码生成。' },
+        { title: '现代 UI/UX 交互 (Modern UI/UX)', desc: '响应式 Glassmorphic 毛玻璃风格界面，融合微交互动画与细腻触觉音效。' },
+      ],
+    },
+
+    // Skills
+    skills: {
+      tag: '02 // 技术储备',
+      title: '专业技能与技术架构栈',
+      subtitle: '深度融合企业级桌面开发、现代 Web 前端框架、关系型数据库引擎以及自动化 API 系统。',
+      catAll: '全部技术栈',
+      catLanguages: '编程语言',
+      catFrameworks: '框架与 GUI',
+      catTools: 'API 与数据库',
+      mastery: '熟练度水平',
+      dbTitle: '数据库与系统架构设计',
+      dbSubtitle: '具备设计规范化关系型架构、多表关联、ACID 事务控制以及自动化报表生成引擎的实战经验。',
+    },
+
+    // Projects
+    projects: {
+      tag: '03 // 精选作品',
+      title: '实际生产软件与项目案例',
+      subtitle: '探索真实的桌面软件系统、金融支付方案、连锁咖啡餐饮 POS 以及校园管理平台。',
+      filterAll: '全部项目',
+      filterEcommerce: '电商与 ROG 平台',
+      filterDesktop: 'POS 与收银系统',
+      filterWeb: 'Web 与 API',
+      filterEnterprise: '企业级系统',
+      liveDemo: '在线演示',
+      viewDetails: '查看详情',
+      closeModal: '关闭',
+      techStack: '技术栈',
+      architectureHighlights: '系统技术亮点',
+      galleryTitle: '系统界面截图与视图',
+      modalBadge: '项目案例深度解析',
+    },
+
+    // Contact
+    contact: {
+      tag: '04 // 联系我',
+      title: '携手共创卓越软件项目',
+      subtitle: '开放软件工程实习 (Internship)、初级开发岗位、支付网关对接以及自由职业企业级软件开发合作。',
+      formTitle: '直接发送消息',
+      nameLabel: '您的姓名',
+      namePlaceholder: '例如：张三 / John Doe',
+      emailLabel: '电子邮箱',
+      emailPlaceholder: '例如：yourname@example.com',
+      subjectLabel: '主题 / 咨询项目',
+      subjectPlaceholder: '例如：实习岗位机会 / POS 系统开发',
+      msgLabel: '消息内容',
+      msgPlaceholder: '请描述您的项目需求、开发周期或岗位详情...',
+      sendBtn: '立即发送消息',
+      sendingBtn: '正在发送...',
+      sentSuccess: '消息已成功发送！金洪将尽快给您答复。',
+      channelsTitle: '直接沟通渠道',
+      copySuccess: '已复制到剪贴板！',
+    },
+
+    // Footer
+    footer: {
+      bio: '贝尔泰国际大学软件工程专业大三在读学生。专注于支付 API 对接、Telegram 自动化机器人、企业桌面平台与高性能 Web 系统开发。',
+      navHeading: '01 // 快捷导航',
+      stackHeading: '02 // 核心技术',
+      connectHeading: '03 // 保持联系',
+      copyright: '个人作品集 — 2026。保留所有权利。',
+      backToTop: '返回顶部',
+      clockLabel: '柬埔寨金边时间 (GMT+7):',
+    },
+
+    // CV
+    cv: {
+      backHome: '返回作品集主页',
+      printPdf: '打印 / 保存 PDF',
+      downloadPdf: '下载 CV 简历 PDF',
+      title: '个人简历 (Curriculum Vitae)',
+      studentTag: '软件工程专业 · 大三在读',
+      profileSummary: '个人专业概述',
+      techSkills: '核心技术储备',
+      projectsSection: '精选软件项目',
+      educationSection: '教育与学术背景',
+      languagesSection: '语言能力',
+      experienceSection: '工作与开发经历',
+      certificationsSection: '资格认证',
+      referencesSection: '学术推荐人',
+      summary: '注重实效的软件开发工程师与软件工程大三学生，在构建企业级桌面平台、游戏硬件电商系统、高并发 POS 收银方案以及金融支付系统 (Bakong KHQR) 方面拥有深厚实践经验。精通 C# .NET、Java、现代 JavaScript/React 以及关系型数据库优化 (Oracle & MySQL)，始终致力于交付稳健且高可扩展性的软件方案。',
     },
   },
 };
@@ -331,7 +498,11 @@ export const LanguageProvider = ({ children }) => {
 
   const toggleLanguage = () => {
     playPop();
-    setLang((prev) => (prev === 'km' ? 'en' : 'km'));
+    setLang((prev) => {
+      if (prev === 'km') return 'zh';
+      if (prev === 'zh') return 'en';
+      return 'km';
+    });
   };
 
   const setLanguage = (newLang) => {
@@ -342,7 +513,17 @@ export const LanguageProvider = ({ children }) => {
   const t = translations[lang] || translations.km;
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLanguage, setLanguage, t, isKhmer: lang === 'km' }}>
+    <LanguageContext.Provider
+      value={{
+        lang,
+        toggleLanguage,
+        setLanguage,
+        t,
+        isKhmer: lang === 'km',
+        isChinese: lang === 'zh',
+        isEnglish: lang === 'en',
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );

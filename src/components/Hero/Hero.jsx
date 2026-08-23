@@ -21,7 +21,7 @@ const Hero = () => {
   const cardRef = useRef(null);
   const navigate = useNavigate();
   const { playHover, playClick, playWhoosh } = useSound();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   // 3D Card 360° Spin Motion Values
   const cardRotateY = useMotionValue(0);
@@ -190,7 +190,13 @@ const Hero = () => {
         }}
       >
         <div className="strap-text-runner">
-          <span>{isKhmer ? 'ងួន គីមហុង • ២០២៦ • វិស្វកម្មសូហ្វវែរ • ងួន គីមហុង • ២០២៦ • ' : 'NGOUN KIMHONG • 2026 • PORTFOLIO • NGOUN KIMHONG • 2026 • '}</span>
+          <span>
+            {lang === 'km'
+              ? 'ងួន គីមហុង • ២០២៦ • វិស្វកម្មសូហ្វវែរ • ងួន គីមហុង • ២០២៦ • '
+              : lang === 'zh'
+              ? '阮金洪 • 2026 • 软件工程开发 • NGOUN KIMHONG • 2026 • '
+              : 'NGOUN KIMHONG • 2026 • PORTFOLIO • NGOUN KIMHONG • 2026 • '}
+          </span>
         </div>
         <div className="strap-laser-edge edge-top" />
         <div className="strap-laser-edge edge-bottom" />
@@ -342,7 +348,9 @@ const Hero = () => {
 
                   {/* Info Details */}
                   <div className="id-info-body">
-                    <span className="id-name">{isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong'}</span>
+                    <span className="id-name">
+                      {lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪 (KimHong)' : 'Ngoun KimHong'}
+                    </span>
                     <span className="id-role">{t.hero.idRole}</span>
                   </div>
 

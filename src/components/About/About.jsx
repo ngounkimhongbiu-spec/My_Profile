@@ -46,13 +46,13 @@ const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const navigate = useNavigate();
-  const { t, isKhmer } = useLanguage();
+  const { t, isKhmer, isChinese, lang } = useLanguage();
 
   const stats = [
     {
       icon: <HiAcademicCap />,
       rawTarget: 3,
-      suffix: isKhmer ? ' ឆ្នាំ' : 'rd Year',
+      suffix: lang === 'km' ? ' ឆ្នាំ' : lang === 'zh' ? ' 年级' : 'rd Year',
       label: t.about.stats[0].label,
       detail: t.about.stats[0].detail,
       color: '#818CF8',
@@ -109,8 +109,10 @@ const About = () => {
         >
           <span className="tag-mono-cyber">{t.about.tag}</span>
           <h2 className="section-title">
-            {isKhmer ? (
+            {lang === 'km' ? (
               <>អំពី <span className="font-serif-italic">ងួន គីមហុង</span></>
+            ) : lang === 'zh' ? (
+              <>关于 <span className="font-serif-italic">阮金洪 (Ngoun KimHong)</span></>
             ) : (
               <>About <span className="font-serif-italic">Ngoun KimHong</span></>
             )}
@@ -139,7 +141,9 @@ const About = () => {
               </div>
             </div>
             <div className="bento-profile-meta">
-              <h3 className="bento-name">{isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong'}</h3>
+              <h3 className="bento-name">
+                {lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪 (Ngoun KimHong)' : 'Ngoun KimHong'}
+              </h3>
               <p className="bento-role">{t.hero.devTag}</p>
               <div className="bento-loc-tag">
                 <HiLocationMarker className="loc-icon" />
@@ -158,7 +162,9 @@ const About = () => {
               <div className="card-badge-icon story-icon">
                 <HiLightBulb />
               </div>
-              <span className="card-kicker">{isKhmer ? 'ទស្សនវិស័យ & គោលការណ៍' : 'Philosophy'}</span>
+              <span className="card-kicker">
+                {lang === 'km' ? 'ទស្សនវិស័យ & គោលការណ៍' : lang === 'zh' ? '工程理念与准则' : 'Philosophy'}
+              </span>
             </div>
             <h3 className="card-main-heading">
               {t.about.lead}
@@ -172,16 +178,16 @@ const About = () => {
 
             <div className="bento-highlights-row">
               <div className="highlight-pill">
-                <HiSparkles className="hl-sparkle" /> {isKhmer ? 'Payment APIs & KHQR' : 'Payment APIs & KHQR'}
+                <HiSparkles className="hl-sparkle" /> {lang === 'km' ? 'Payment APIs & KHQR' : lang === 'zh' ? '支付 API 与 KHQR' : 'Payment APIs & KHQR'}
               </div>
               <div className="highlight-pill">
-                <HiSparkles className="hl-sparkle" /> {isKhmer ? 'Telegram Bots' : 'Telegram Bots'}
+                <HiSparkles className="hl-sparkle" /> {lang === 'km' ? 'Telegram Bots' : lang === 'zh' ? 'Telegram 自动化机器人' : 'Telegram Bots'}
               </div>
               <div className="highlight-pill">
-                <HiSparkles className="hl-sparkle" /> {isKhmer ? 'Full-Stack & REST APIs' : 'Full-Stack & REST APIs'}
+                <HiSparkles className="hl-sparkle" /> {lang === 'km' ? 'Full-Stack & REST APIs' : lang === 'zh' ? '全栈开发 & REST API' : 'Full-Stack & REST APIs'}
               </div>
               <div className="highlight-pill">
-                <HiSparkles className="hl-sparkle" /> {isKhmer ? 'E-Commerce Store' : 'E-Commerce Store'}
+                <HiSparkles className="hl-sparkle" /> {lang === 'km' ? 'E-Commerce Store' : lang === 'zh' ? '电商与收银系统' : 'E-Commerce Store'}
               </div>
             </div>
           </motion.div>
@@ -199,11 +205,13 @@ const About = () => {
               <span className="card-kicker">{t.about.academicCardTitle}</span>
             </div>
             <h4 className="edu-degree-title">{t.about.degree}</h4>
-            <p className="edu-university-name">{t.hero.univName} · {isKhmer ? 'ភ្នំពេញ' : 'Phnom Penh'}</p>
+            <p className="edu-university-name">{t.hero.univName} · {lang === 'km' ? 'ភ្នំពេញ' : lang === 'zh' ? '柬埔寨金边' : 'Phnom Penh'}</p>
             <span className="edu-duration-tag">{t.about.degreeTime}</span>
             <p className="edu-description">
-              {isKhmer ? (
+              {lang === 'km' ? (
                 'កម្មវិធីសិក្សាស៊ីជម្រៅលើផ្នែក Object-Oriented Programming (OOP), Database Systems (Oracle/MySQL), Software Architecture, និង Full-Stack Development។'
+              ) : lang === 'zh' ? (
+                '严谨系统的专业课程体系，涵盖面向对象编程 (OOP)、数据库管理系统 (Oracle/MySQL DBMS)、软件架构与设计模式、算法以及全栈 Web 开发。'
               ) : (
                 'Rigorous curriculum spanning Object-Oriented Programming, Database Management Systems (DBMS), Software Requirements & Architecture, Algorithms, and Full-Stack Web Development.'
               )}
@@ -220,17 +228,40 @@ const About = () => {
               <div className="card-badge-icon details-badge-icon">
                 <HiTerminal />
               </div>
-              <span className="card-kicker">{isKhmer ? 'ព័ត៌មានសង្ខេប' : 'Quick Information'}</span>
+              <span className="card-kicker">
+                {lang === 'km' ? 'ព័ត៌មានសង្ខេប' : lang === 'zh' ? '快速概览' : 'Quick Information'}
+              </span>
             </div>
             <div className="quick-details-list">
               {[
-                { label: isKhmer ? 'ឈ្មោះពេញ' : 'Full Name', value: isKhmer ? 'ងួន គីមហុង' : 'Ngoun KimHong' },
-                { label: isKhmer ? 'កម្រិតសិក្សា' : 'Degree', value: isKhmer ? 'វិស្វកម្មសូហ្វវែរ (ឆ្នាំទី៣, ឆមាសទី២)' : 'Software Engineering (Year 3, Sem 2)' },
-                { label: isKhmer ? 'សាកលវិទ្យាល័យ' : 'University', value: t.hero.univName },
-                { label: isKhmer ? 'ភាសា' : 'Languages', value: isKhmer ? 'ភាសាខ្មែរ (កំណើត) · អង់គ្លេស (កម្រិតការងារល្អ)' : 'Khmer (Native) · English (Good Working Level)' },
-                { label: isKhmer ? 'ការផ្តោតសំខាន់' : 'Focus', value: isKhmer ? 'Payment APIs, Desktop POS & Bots' : 'Payment APIs, Web Platforms & Bots' },
-                { label: isKhmer ? 'ភាពទំនេរ' : 'Availability', value: isKhmer ? 'Internship & Junior Developer Roles' : 'Internship & Junior Developer Roles' },
-                { label: isKhmer ? 'អ៊ីមែល' : 'Email', value: 'ngounkimhong.biu@gmail.com' },
+                {
+                  label: lang === 'km' ? 'ឈ្មោះពេញ' : lang === 'zh' ? '姓名' : 'Full Name',
+                  value: lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪 (Ngoun KimHong)' : 'Ngoun KimHong',
+                },
+                {
+                  label: lang === 'km' ? 'កម្រិតសិក្សា' : lang === 'zh' ? '就读专业' : 'Degree',
+                  value: lang === 'km' ? 'វិស្វកម្មសូហ្វវែរ (ឆ្នាំទី៣, ឆមាសទី២)' : lang === 'zh' ? '软件工程 (大三下学期)' : 'Software Engineering (Year 3, Sem 2)',
+                },
+                {
+                  label: lang === 'km' ? 'សាកលវិទ្យាល័យ' : lang === 'zh' ? '就读院校' : 'University',
+                  value: t.hero.univName,
+                },
+                {
+                  label: lang === 'km' ? 'ភាសា' : lang === 'zh' ? '掌握语言' : 'Languages',
+                  value: lang === 'km' ? 'ភាសាខ្មែរ (កំណើត) · អង់គ្លេស (កម្រិតការងារល្អ)' : lang === 'zh' ? '高棉语 (母语) · 英语 (工作流利) · 中文 (初中级)' : 'Khmer (Native) · English (Good Working Level)',
+                },
+                {
+                  label: lang === 'km' ? 'ការផ្តោតសំខាន់' : lang === 'zh' ? '核心技术方向' : 'Focus',
+                  value: lang === 'km' ? 'Payment APIs, Desktop POS & Bots' : lang === 'zh' ? '支付 API, 桌面 POS 系统 & 自动化机器人' : 'Payment APIs, Web Platforms & Bots',
+                },
+                {
+                  label: lang === 'km' ? 'ភាពទំនេរ' : lang === 'zh' ? '求职意向' : 'Availability',
+                  value: lang === 'km' ? 'Internship & Junior Developer Roles' : lang === 'zh' ? '实习生 & 初级软件工程师岗位' : 'Internship & Junior Developer Roles',
+                },
+                {
+                  label: lang === 'km' ? 'អ៊ីមែល' : lang === 'zh' ? '电子邮箱' : 'Email',
+                  value: 'ngounkimhong.biu@gmail.com',
+                },
               ].map((item) => (
                 <div key={item.label} className="quick-detail-row">
                   <span className="detail-name">{item.label}</span>
@@ -241,7 +272,7 @@ const About = () => {
 
             <div className="details-card-actions">
               <button className="btn-primary mini-btn" onClick={() => navigate('/cv')}>
-                <span>{isKhmer ? 'មើល CV ពេញលេញ' : 'View Full CV'}</span>
+                <span>{lang === 'km' ? 'មើល CV ពេញលេញ' : lang === 'zh' ? '查看完整简历 CV' : 'View Full CV'}</span>
               </button>
             </div>
           </motion.div>
