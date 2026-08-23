@@ -7,6 +7,10 @@
   flex-direction: column;
   align-items: center;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* prevent body overflow causing black strip on right */
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Action Top Bar */
@@ -131,6 +135,8 @@
   border-radius: 4px;
   overflow: hidden;
   box-sizing: border-box;
+  /* Prevent content from leaking outside and causing horizontal scroll */
+  min-width: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -497,18 +503,76 @@
 
 /* Responsive for Mobile Devices */
 @media (max-width: 768px) {
+  .cv-page-container {
+    padding: 1.5rem 0 3rem;
+  }
+
+  .cv-top-action-bar {
+    max-width: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .cv-bar-inner {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .cv-action-group {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .cv-lang-switch-btn span,
+  .cv-print-button span {
+    display: none; /* icon only on mobile */
+  }
+
   .cv-sheet {
     grid-template-columns: 1fr;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
   }
+
   .cv-sidebar-col {
     padding: 1.75rem 1.25rem;
   }
+
   .cv-main-body-col {
     padding: 1.75rem 1.25rem;
   }
+
   .cv-entry-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-page-container {
+    padding: 1rem 0 3rem;
+  }
+
+  .cv-bar-inner {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .cv-export-pdf-btn span {
+    display: none;
+  }
+
+  .cv-candidate-name {
+    font-size: 1.45rem;
+  }
+
+  .cv-sidebar-col {
+    padding: 1.5rem 1rem;
+  }
+
+  .cv-main-body-col {
+    padding: 1.5rem 1rem;
   }
 }
