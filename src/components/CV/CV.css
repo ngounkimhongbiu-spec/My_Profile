@@ -1,36 +1,49 @@
+/* ==========================================================================
+   CV PAGE — COMPLETE RESET + CLEAN WHITE LAYOUT
+   ========================================================================== */
+
+/* Force html/body to white on CV page — eliminates the dark bleed strip */
+html:has(.cv-page-container),
+body:has(.cv-page-container) {
+  background: #f1f5f9 !important;
+  background-image: none !important;
+  overflow-x: hidden !important;
+}
+
 /* CV Page Container */
 .cv-page-container {
   min-height: 100vh;
-  background: #0b0f19;
-  padding: 2rem 1rem 4rem;
+  width: 100%;
+  background: #f1f5f9;
+  padding: 2rem 1.5rem 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* prevent body overflow causing black strip on right */
-  overflow-x: hidden;
-  width: 100%;
   box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
 }
 
-/* Action Top Bar */
+/* ──────────────── TOP ACTION BAR ──────────────── */
 .cv-top-action-bar {
   width: 100%;
   max-width: 860px;
   margin-bottom: 1.25rem;
+  box-sizing: border-box;
 }
 
 .cv-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(15, 23, 42, 0.85);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  background: rgba(15, 23, 42, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   padding: 0.65rem 1.15rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .cv-back-button {
@@ -39,25 +52,28 @@
   gap: 0.5rem;
   padding: 0.45rem 0.9rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
   color: #f1f5f9;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .cv-back-button:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   border-color: #38bdf8;
+  color: #38bdf8;
 }
 
 .cv-action-group {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  flex-wrap: wrap;
 }
 
 .cv-lang-switch-btn {
@@ -67,13 +83,14 @@
   padding: 0.45rem 0.85rem;
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 6px;
+  border-radius: 8px;
   color: #38bdf8;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .cv-lang-switch-btn:hover {
@@ -87,33 +104,35 @@
   gap: 0.4rem;
   padding: 0.45rem 0.9rem;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
   color: #f8fafc;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .cv-print-button:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .cv-export-pdf-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 1.15rem;
+  padding: 0.45rem 1.1rem;
   background: #0284c7;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .cv-export-pdf-btn:hover:not(:disabled) {
@@ -121,8 +140,13 @@
   transform: translateY(-1px);
 }
 
+.cv-export-pdf-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
-   Main CV Sheet (Exact Match to Reference Template)
+   MAIN CV SHEET
    ========================================================================== */
 .cv-sheet {
   width: 100%;
@@ -131,17 +155,14 @@
   color: #1e293b;
   display: grid;
   grid-template-columns: 280px 1fr;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+  min-width: 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12), 0 20px 60px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
   overflow: hidden;
   box-sizing: border-box;
-  /* Prevent content from leaking outside and causing horizontal scroll */
-  min-width: 0;
 }
 
-/* --------------------------------------------------------------------------
-   LEFT SIDEBAR (Dark Navy Blue)
-   -------------------------------------------------------------------------- */
+/* ──────────────── LEFT SIDEBAR (Dark Navy) ──────────────── */
 .cv-sidebar-col {
   background: #0c2340;
   color: #ffffff;
@@ -149,9 +170,9 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  min-width: 0;
 }
 
-/* Circular Avatar Frame */
 .cv-avatar-holder {
   width: 112px;
   height: 112px;
@@ -159,7 +180,7 @@
   border: 3.5px solid #ffffff;
   margin: 0 auto 1.75rem;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
   background: #ffffff;
 }
@@ -172,7 +193,6 @@
   display: block;
 }
 
-/* Section Container */
 .cv-aside-section {
   margin-bottom: 1.6rem;
 }
@@ -181,7 +201,6 @@
   margin-bottom: 0;
 }
 
-/* Section Title */
 .cv-aside-title {
   color: #ffffff;
   font-size: 0.88rem;
@@ -192,7 +211,6 @@
   line-height: 1.2;
 }
 
-/* Contact List */
 .cv-contact-list {
   list-style: none;
   padding: 0;
@@ -231,7 +249,6 @@
   text-decoration: underline;
 }
 
-/* Skills with Star Ratings */
 .cv-skills-rated-list {
   display: flex;
   flex-direction: column;
@@ -257,19 +274,10 @@
   gap: 0.2rem;
 }
 
-.star-icon {
-  font-size: 0.72rem;
-}
+.star-icon { font-size: 0.72rem; }
+.star-icon.filled { color: #ffffff; }
+.star-icon.empty  { color: rgba(255, 255, 255, 0.3); }
 
-.star-icon.filled {
-  color: #ffffff;
-}
-
-.star-icon.empty {
-  color: rgba(255, 255, 255, 0.3);
-}
-
-/* Languages List */
 .cv-lang-list {
   display: flex;
   flex-direction: column;
@@ -282,35 +290,24 @@
   gap: 0.1rem;
 }
 
-.lang-title {
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: #cbd5e1;
-}
-
-.lang-level {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #ffffff;
-}
+.lang-title  { font-size: 0.78rem; font-weight: 400; color: #cbd5e1; }
+.lang-level  { font-size: 0.8rem;  font-weight: 800; color: #ffffff; }
 
 .cv-proj-bullets li span:last-child {
   color: #f1f5f9;
   font-weight: 500;
 }
 
-/* --------------------------------------------------------------------------
-   RIGHT MAIN CONTENT (Clean White)
-   -------------------------------------------------------------------------- */
+/* ──────────────── RIGHT MAIN CONTENT (White) ──────────────── */
 .cv-main-body-col {
   background: #ffffff;
   padding: 2.2rem 2.2rem 2rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  min-width: 0;
 }
 
-/* Candidate Name & Summary Header */
 .cv-main-header {
   margin-bottom: 1.1rem;
 }
@@ -332,7 +329,6 @@
   text-align: justify;
 }
 
-/* Section Headings with Full Horizontal Rule */
 .cv-body-section {
   margin-bottom: 1.25rem;
 }
@@ -353,7 +349,6 @@
   line-height: 1.2;
 }
 
-/* Experience / Education / Job Entries */
 .cv-entry {
   margin-bottom: 0.85rem;
 }
@@ -414,7 +409,6 @@
   margin: 0.25rem 0 0;
 }
 
-/* Certifications */
 .cv-cert-item {
   display: flex;
   flex-direction: column;
@@ -426,55 +420,34 @@
   color: #64748b;
 }
 
-/* References */
 .cv-reference-block {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
 }
 
-.cv-ref-name {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #0c2340;
-}
-
-.cv-ref-role {
-  font-size: 0.78rem;
-  color: #334155;
-}
-
-.cv-ref-company {
-  font-size: 0.78rem;
-  font-style: italic;
-  color: #64748b;
-}
-
-.cv-ref-contact {
-  font-size: 0.77rem;
-  color: #334155;
-  margin-top: 0.15rem;
-}
+.cv-ref-name    { font-size: 0.84rem; font-weight: 700; color: #0c2340; }
+.cv-ref-role    { font-size: 0.78rem; color: #334155; }
+.cv-ref-company { font-size: 0.78rem; font-style: italic; color: #64748b; }
+.cv-ref-contact { font-size: 0.77rem; color: #334155; margin-top: 0.15rem; }
 
 /* ==========================================================================
-   Print / Export Styling (Optimized for standard A4 page layout)
+   PRINT
    ========================================================================== */
 @media print {
-  body {
+  html, body {
     background: #ffffff !important;
+    background-image: none !important;
     margin: 0 !important;
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  .no-print {
-    display: none !important;
-  }
+  .no-print { display: none !important; }
 
   .cv-page-container {
     padding: 0 !important;
-    margin: 0 !important;
     background: #ffffff !important;
     min-height: auto !important;
   }
@@ -484,56 +457,32 @@
     border-radius: 0 !important;
     max-width: 100% !important;
     width: 100% !important;
-    display: grid !important;
     grid-template-columns: 260px 1fr !important;
-    page-break-inside: avoid !important;
   }
 
   .cv-sidebar-col {
     background: #0c2340 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    color: #ffffff !important;
-  }
-
-  .cv-main-body-col {
-    background: #ffffff !important;
   }
 }
 
-/* Responsive for Mobile Devices */
+/* ==========================================================================
+   RESPONSIVE — MOBILE
+   ========================================================================== */
 @media (max-width: 768px) {
   .cv-page-container {
-    padding: 1.5rem 0 3rem;
-  }
-
-  .cv-top-action-bar {
-    max-width: 100%;
-    padding: 0 0.75rem;
+    padding: 1.25rem 0.75rem 3rem;
   }
 
   .cv-bar-inner {
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    border-radius: 10px;
-    padding: 0.6rem 0.85rem;
+    padding: 0.6rem 0.9rem;
   }
 
-  .cv-action-group {
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .cv-lang-switch-btn span,
-  .cv-print-button span {
-    display: none; /* icon only on mobile */
-  }
-
+  /* Stack sidebar on top of main on mobile */
   .cv-sheet {
     grid-template-columns: 1fr;
-    max-width: 100%;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: 8px;
   }
 
   .cv-sidebar-col {
@@ -547,25 +496,29 @@
   .cv-entry-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.1rem;
+    gap: 0.15rem;
   }
 }
 
 @media (max-width: 480px) {
   .cv-page-container {
-    padding: 1rem 0 3rem;
+    padding: 1rem 0.5rem 3rem;
   }
 
   .cv-bar-inner {
     padding: 0.5rem 0.7rem;
+    gap: 0.4rem;
   }
 
+  /* icon-only on very small screens */
+  .cv-lang-switch-btn span,
+  .cv-print-button span,
   .cv-export-pdf-btn span {
     display: none;
   }
 
   .cv-candidate-name {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
   }
 
   .cv-sidebar-col {
