@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { HiDownload, HiArrowLeft, HiPrinter, HiTranslate } from 'react-icons/hi';
 import {
   FaStar,
@@ -23,6 +23,45 @@ const CV = () => {
   const [saving, setSaving] = useState(false);
   const { playSuccess, playClick } = useSound();
   const { lang, toggleLanguage, t } = useLanguage();
+
+  // Force full-bleed dark navy — overrides global body background from index.css
+  useEffect(() => {
+    const prev = {
+      bg: document.body.style.background,
+      bgColor: document.body.style.backgroundColor,
+      bgImage: document.body.style.backgroundImage,
+      overflow: document.body.style.overflowX,
+      margin: document.body.style.margin,
+      padding: document.body.style.padding,
+    };
+    const html = document.documentElement;
+    const prevHtml = {
+      bg: html.style.background,
+      bgColor: html.style.backgroundColor,
+    };
+
+    // Apply dark navy to both html and body
+    html.style.background = '#091c34';
+    html.style.backgroundColor = '#091c34';
+    document.body.style.background = '#091c34';
+    document.body.style.backgroundColor = '#091c34';
+    document.body.style.backgroundImage = 'none';
+    document.body.style.overflowX = 'hidden';
+    document.body.style.margin = '0';
+    document.body.style.padding = '0';
+
+    return () => {
+      // Restore when leaving CV page
+      html.style.background = prevHtml.bg;
+      html.style.backgroundColor = prevHtml.bgColor;
+      document.body.style.background = prev.bg;
+      document.body.style.backgroundColor = prev.bgColor;
+      document.body.style.backgroundImage = prev.bgImage;
+      document.body.style.overflowX = prev.overflow;
+      document.body.style.margin = prev.margin;
+      document.body.style.padding = prev.padding;
+    };
+  }, []);
 
   const handleSavePDF = async () => {
     const el = cvRef.current;
