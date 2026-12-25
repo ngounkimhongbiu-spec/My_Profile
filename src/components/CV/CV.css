@@ -1,8 +1,8 @@
 /* ==========================================================================
-   CV PAGE — COMPLETE RESET + CLEAN WHITE LAYOUT
+   CV PAGE — COMPLETE REWRITE
    ========================================================================== */
 
-/* Force html/body to white on CV page — eliminates the dark bleed strip */
+/* MUST be first — do not remove ever */
 html:has(.cv-page-container),
 body:has(.cv-page-container) {
   background: #f1f5f9 !important;
@@ -10,7 +10,7 @@ body:has(.cv-page-container) {
   overflow-x: hidden !important;
 }
 
-/* CV Page Container */
+/* ──────────────── PAGE CONTAINER ──────────────── */
 .cv-page-container {
   min-height: 100vh;
   width: 100%;
@@ -22,7 +22,6 @@ body:has(.cv-page-container) {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   overflow-x: hidden;
-  position: relative;
 }
 
 /* ──────────────── TOP ACTION BAR ──────────────── */
@@ -145,44 +144,39 @@ body:has(.cv-page-container) {
   cursor: not-allowed;
 }
 
-/* ==========================================================================
-   MAIN CV SHEET
-   ========================================================================== */
+/* ──────────────── CV SHEET ──────────────── */
 .cv-sheet {
   width: 100%;
   max-width: 860px;
   background: #ffffff;
-  color: #1e293b;
   display: grid;
-  grid-template-columns: 280px 1fr;
-  min-width: 0;
+  grid-template-columns: 260px 1fr;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12), 0 20px 60px rgba(0, 0, 0, 0.08);
   border-radius: 6px;
   overflow: hidden;
   box-sizing: border-box;
 }
 
-/* ──────────────── LEFT SIDEBAR (Dark Navy) ──────────────── */
+/* ──────────────── SIDEBAR ──────────────── */
 .cv-sidebar-col {
   background: #0c2340;
   color: #ffffff;
-  padding: 2.2rem 1.5rem 2rem;
+  padding: 2rem 1.4rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  min-width: 0;
 }
 
+/* Profile photo */
 .cv-avatar-holder {
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  border: 3.5px solid #ffffff;
-  margin: 0 auto 1.75rem;
+  border: 4px solid #ffffff;
+  margin: 0 auto 1rem;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25), 0 4px 20px rgba(0, 0, 0, 0.4);
   flex-shrink: 0;
-  background: #ffffff;
 }
 
 .cv-profile-photo {
@@ -193,8 +187,28 @@ body:has(.cv-page-container) {
   display: block;
 }
 
+/* Sidebar name & subtitle */
+.cv-sidebar-name {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+}
+
+.cv-sidebar-subtitle {
+  color: #38bdf8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+/* Aside section */
 .cv-aside-section {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
 }
 
 .cv-aside-section:last-child {
@@ -203,39 +217,41 @@ body:has(.cv-page-container) {
 
 .cv-aside-title {
   color: #ffffff;
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin: 0 0 0.85rem;
+  border-left: 3px solid #38bdf8;
+  padding-left: 0.5rem;
+  margin: 0 0 0.75rem;
   line-height: 1.2;
 }
 
+/* Contact list */
 .cv-contact-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .cv-contact-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.45rem;
-  font-size: 0.78rem;
+  gap: 0.5rem;
+  font-size: 0.76rem;
   color: #e2e8f0;
   line-height: 1.35;
   word-break: break-all;
 }
 
-.cv-contact-list .bullet-dot {
-  color: #ffffff;
-  font-size: 0.95rem;
-  line-height: 1;
+.cv-contact-icon {
+  color: #38bdf8;
+  font-size: 0.9rem;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .cv-contact-list a {
@@ -246,23 +262,130 @@ body:has(.cv-page-container) {
 
 .cv-contact-list a:hover {
   color: #38bdf8;
-  text-decoration: underline;
 }
 
+/* Personal data */
+.cv-personal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cv-personal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.cv-personal-label {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cv-personal-value {
+  font-size: 0.76rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+/* Language progress bars */
+.cv-lang-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cv-lang-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cv-lang-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cv-lang-bar-name {
+  font-size: 0.78rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cv-lang-bar-pct {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.cv-lang-bar-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cv-lang-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  transition: width 0.6s ease;
+}
+
+/* Skills chips */
+.cv-skills-category {
+  margin-bottom: 0.75rem;
+}
+
+.cv-skills-category:last-child {
+  margin-bottom: 0;
+}
+
+.cv-skills-cat-label {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.cv-skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.cv-skill-chip {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Star ratings */
 .cv-skills-rated-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .skill-rating-item {
   display: flex;
   flex-direction: column;
-  gap: 0.18rem;
+  gap: 0.15rem;
 }
 
 .skill-rating-name {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: #ffffff;
   line-height: 1.25;
@@ -274,63 +397,54 @@ body:has(.cv-page-container) {
   gap: 0.2rem;
 }
 
-.star-icon { font-size: 0.72rem; }
-.star-icon.filled { color: #ffffff; }
-.star-icon.empty  { color: rgba(255, 255, 255, 0.3); }
-
-.cv-lang-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+.star-icon {
+  font-size: 0.68rem;
 }
 
-.lang-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+.star-icon.filled {
+  color: #38bdf8;
 }
 
-.lang-title  { font-size: 0.78rem; font-weight: 400; color: #cbd5e1; }
-.lang-level  { font-size: 0.8rem;  font-weight: 800; color: #ffffff; }
-
-.cv-proj-bullets li span:last-child {
-  color: #f1f5f9;
-  font-weight: 500;
+.star-icon.empty {
+  color: rgba(255, 255, 255, 0.25);
 }
 
-/* ──────────────── RIGHT MAIN CONTENT (White) ──────────────── */
+/* ──────────────── MAIN BODY ──────────────── */
 .cv-main-body-col {
   background: #ffffff;
-  padding: 2.2rem 2.2rem 2rem;
+  padding: 2rem 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
 }
 
+/* Main header */
 .cv-main-header {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
 }
 
 .cv-candidate-name {
   color: #0c2340;
-  font-size: 1.85rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.2rem;
   line-height: 1.15;
 }
 
-.cv-summary-text {
-  color: #334155;
-  font-size: 0.81rem;
-  line-height: 1.5;
+.cv-candidate-subtitle {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
   margin: 0;
-  text-align: justify;
 }
 
+/* Body section */
 .cv-body-section {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .cv-body-section:last-child {
@@ -339,16 +453,26 @@ body:has(.cv-page-container) {
 
 .cv-section-title {
   color: #0c2340;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  border-bottom: 2px solid #0c2340;
-  padding-bottom: 0.25rem;
-  margin: 0 0 0.75rem;
+  border-left: 3px solid #38bdf8;
+  padding-left: 0.5rem;
+  margin: 0 0 0.65rem;
   line-height: 1.2;
 }
 
+/* Summary */
+.cv-summary-text {
+  color: #334155;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0;
+  text-align: justify;
+}
+
+/* Experience entries */
 .cv-entry {
   margin-bottom: 0.85rem;
 }
@@ -359,77 +483,100 @@ body:has(.cv-page-container) {
 
 .cv-entry-header {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0.5rem;
 }
 
 .cv-entry-role {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #0c2340;
   line-height: 1.3;
 }
 
 .cv-entry-date {
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.74rem;
   color: #475569;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .cv-entry-company {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-style: italic;
   color: #64748b;
-  margin-top: 0.1rem;
-  margin-bottom: 0.35rem;
+  margin: 0.1rem 0 0.3rem;
 }
 
 .cv-entry-bullets {
   margin: 0;
-  padding-left: 1.15rem;
-  list-style-type: disc;
+  padding-left: 1.1rem;
+  list-style: disc;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .cv-entry-bullets li {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #334155;
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
 .cv-entry-subtext {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #475569;
   line-height: 1.45;
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
 }
 
+/* Certifications */
 .cv-cert-item {
   display: flex;
   flex-direction: column;
   gap: 0.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.cv-cert-item:last-child {
+  margin-bottom: 0;
 }
 
 .cv-cert-date {
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   color: #64748b;
 }
 
+/* References */
 .cv-reference-block {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
 }
 
-.cv-ref-name    { font-size: 0.84rem; font-weight: 700; color: #0c2340; }
-.cv-ref-role    { font-size: 0.78rem; color: #334155; }
-.cv-ref-company { font-size: 0.78rem; font-style: italic; color: #64748b; }
-.cv-ref-contact { font-size: 0.77rem; color: #334155; margin-top: 0.15rem; }
+.cv-ref-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0c2340;
+}
+
+.cv-ref-role {
+  font-size: 0.76rem;
+  color: #334155;
+}
+
+.cv-ref-company {
+  font-size: 0.76rem;
+  font-style: italic;
+  color: #64748b;
+}
+
+.cv-ref-contact {
+  font-size: 0.75rem;
+  color: #334155;
+  margin-top: 0.15rem;
+}
 
 /* ==========================================================================
    PRINT
@@ -444,7 +591,9 @@ body:has(.cv-page-container) {
     print-color-adjust: exact !important;
   }
 
-  .no-print { display: none !important; }
+  .no-print {
+    display: none !important;
+  }
 
   .cv-page-container {
     padding: 0 !important;
@@ -468,41 +617,29 @@ body:has(.cv-page-container) {
 }
 
 /* ==========================================================================
-   RESPONSIVE — MOBILE
+   RESPONSIVE
    ========================================================================== */
 @media (max-width: 768px) {
-  .cv-page-container {
-    padding: 1.25rem 0.75rem 3rem;
-  }
-
-  .cv-bar-inner {
-    padding: 0.6rem 0.9rem;
-  }
-
-  /* Stack sidebar on top of main on mobile */
   .cv-sheet {
     grid-template-columns: 1fr;
-    border-radius: 8px;
   }
 
   .cv-sidebar-col {
-    padding: 1.75rem 1.25rem;
+    padding: 1.5rem 1.25rem;
   }
 
   .cv-main-body-col {
-    padding: 1.75rem 1.25rem;
+    padding: 1.5rem 1.25rem;
   }
 
   .cv-entry-header {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
   }
 }
 
 @media (max-width: 480px) {
   .cv-page-container {
-    padding: 1rem 0.5rem 3rem;
+    padding: 1rem 0.75rem 3rem;
   }
 
   .cv-bar-inner {
@@ -510,7 +647,6 @@ body:has(.cv-page-container) {
     gap: 0.4rem;
   }
 
-  /* icon-only on very small screens */
   .cv-lang-switch-btn span,
   .cv-print-button span,
   .cv-export-pdf-btn span {
@@ -518,14 +654,14 @@ body:has(.cv-page-container) {
   }
 
   .cv-candidate-name {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   .cv-sidebar-col {
-    padding: 1.5rem 1rem;
+    padding: 1.25rem 1rem;
   }
 
   .cv-main-body-col {
-    padding: 1.5rem 1rem;
+    padding: 1.25rem 1rem;
   }
 }

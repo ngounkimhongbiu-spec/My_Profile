@@ -1,11 +1,15 @@
 import { useRef, useState } from 'react';
+import { HiDownload, HiArrowLeft, HiPrinter, HiTranslate } from 'react-icons/hi';
 import {
-  HiDownload,
-  HiArrowLeft,
-  HiPrinter,
-  HiTranslate,
-} from 'react-icons/hi';
-import { FaStar, FaRegStar } from 'react-icons/fa';
+  FaStar,
+  FaRegStar,
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaTelegram,
+  FaGithub,
+  FaLinkedin,
+} from 'react-icons/fa';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { useSound } from '../../context/SoundContext';
@@ -18,7 +22,7 @@ const CV = () => {
   const cvRef = useRef(null);
   const [saving, setSaving] = useState(false);
   const { playSuccess, playClick } = useSound();
-  const { isKhmer, isChinese, lang, toggleLanguage, t } = useLanguage();
+  const { lang, toggleLanguage, t } = useLanguage();
 
   const handleSavePDF = async () => {
     const el = cvRef.current;
@@ -99,7 +103,6 @@ const CV = () => {
           </button>
           <div className="cv-action-group">
             <ThemeToggle3D />
-
             <button
               className="cv-lang-switch-btn"
               onClick={toggleLanguage}
@@ -114,7 +117,6 @@ const CV = () => {
                   : '🇺🇸 English'}
               </span>
             </button>
-
             <button className="cv-print-button" onClick={() => window.print()}>
               <HiPrinter size={18} />
               <span>{t.cv.printPdf}</span>
@@ -131,76 +133,207 @@ const CV = () => {
         </div>
       </header>
 
-      {/* Main CV Sheet (Styled to match the reference template image) */}
+      {/* CV Sheet */}
       <div className="cv-sheet" ref={cvRef}>
-        {/* Left Column (Dark Navy Blue) */}
+        {/* ── LEFT SIDEBAR ── */}
         <aside className="cv-sidebar-col">
-          {/* Avatar Profile Photo */}
+          {/* Profile photo */}
           <div className="cv-avatar-holder">
             <img src={profileImg} alt="Ngoun KimHong" className="cv-profile-photo" />
           </div>
 
-          {/* CONTACT Section */}
+          {/* Name & subtitle */}
+          <h1 className="cv-sidebar-name">
+            {lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪' : 'Ngoun KimHong'}
+          </h1>
+          <p className="cv-sidebar-subtitle">
+            {lang === 'km'
+              ? 'អ្នកអភិវឌ្ឍន៍សូហ្វវែរ · និស្សិត'
+              : lang === 'zh'
+              ? '软件开发者 · 学生'
+              : 'Software Developer · Student'}
+          </p>
+
+          {/* CONTACT */}
           <section className="cv-aside-section">
             <h2 className="cv-aside-title">
               {lang === 'km' ? 'ព័ត៌មានទំនាក់ទំនង' : lang === 'zh' ? '联系方式' : 'CONTACT'}
             </h2>
             <ul className="cv-contact-list">
               <li>
-                <span className="bullet-dot">•</span>
+                <FaEnvelope className="cv-contact-icon" />
                 <a href="mailto:ngounkimhong.biu@gmail.com">ngounkimhong.biu@gmail.com</a>
               </li>
               <li>
-                <span className="bullet-dot">•</span>
+                <FaPhone className="cv-contact-icon" />
                 <a href="tel:+85577934356">+855 77 934 356</a>
               </li>
               <li>
-                <span className="bullet-dot">•</span>
+                <FaMapMarkerAlt className="cv-contact-icon" />
                 <span>
                   {lang === 'km'
-                    ? 'ភ្នំពេញ, ប្រទេសកម្ពុជា'
+                    ? 'ជោមចៅ ៣, ភ្នំពេញ'
                     : lang === 'zh'
-                    ? '柬埔寨金边市'
-                    : 'Phnom Penh, Cambodia'}
+                    ? '金边柴桢区'
+                    : 'Chaom Chau 3, Phnom Penh'}
                 </span>
               </li>
               <li>
-                <span className="bullet-dot">•</span>
-                <a
-                  href="https://linkedin.com/in/ngounkimhong"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  linkedin.com/in/ngounkimhong
-                </a>
+                <FaTelegram className="cv-contact-icon" />
+                <a href="https://t.me/077934356">077934356</a>
               </li>
               <li>
-                <span className="bullet-dot">•</span>
-                <a
-                  href="https://github.com/kimhong123"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <FaGithub className="cv-contact-icon" />
+                <a href="https://github.com/kimhong123" target="_blank" rel="noreferrer">
                   github.com/kimhong123
                 </a>
               </li>
               <li>
-                <span className="bullet-dot">•</span>
-                <a
-                  href="https://kimhong123.github.io/portfolio"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  www.ngounkimhong-portfolio.com
+                <FaLinkedin className="cv-contact-icon" />
+                <a href="https://linkedin.com/in/ngounkimhong" target="_blank" rel="noreferrer">
+                  linkedin.com/in/ngounkimhong
                 </a>
               </li>
             </ul>
           </section>
 
-          {/* SKILLS Section */}
+          {/* PERSONAL DATA */}
           <section className="cv-aside-section">
             <h2 className="cv-aside-title">
-              {lang === 'km' ? 'ជំនាញបច្ចេកទេស' : lang === 'zh' ? '专业技能' : 'SKILLS'}
+              {lang === 'km'
+                ? 'ព័ត៌មានផ្ទាល់ខ្លួន'
+                : lang === 'zh'
+                ? '个人资料'
+                : 'PERSONAL DATA'}
+            </h2>
+            <ul className="cv-personal-list">
+              <li className="cv-personal-item">
+                <span className="cv-personal-label">
+                  {lang === 'km' ? 'ថ្ងៃខែឆ្នាំកំណើត' : lang === 'zh' ? '出生日期' : 'Date of Birth'}
+                </span>
+                <span className="cv-personal-value">
+                  {lang === 'km'
+                    ? 'ថ្ងៃទី ២៥ ខែធ្នូ ឆ្នាំ ២០០២'
+                    : lang === 'zh'
+                    ? '2002年12月25日'
+                    : 'December 25, 2002'}
+                </span>
+              </li>
+              <li className="cv-personal-item">
+                <span className="cv-personal-label">
+                  {lang === 'km' ? 'សញ្ជាតិ' : lang === 'zh' ? '国籍' : 'Nationality'}
+                </span>
+                <span className="cv-personal-value">
+                  {lang === 'km' ? 'កម្ពុជា' : lang === 'zh' ? '柬埔寨' : 'Cambodian'}
+                </span>
+              </li>
+              <li className="cv-personal-item">
+                <span className="cv-personal-label">
+                  {lang === 'km' ? 'កន្លែងកំណើត' : lang === 'zh' ? '出生地' : 'Place of Birth'}
+                </span>
+                <span className="cv-personal-value">
+                  {lang === 'km' ? 'ភ្នំពេញ' : lang === 'zh' ? '金边' : 'Phnom Penh'}
+                </span>
+              </li>
+              <li className="cv-personal-item">
+                <span className="cv-personal-label">
+                  {lang === 'km' ? 'អាសយដ្ឋាន' : lang === 'zh' ? '住址' : 'Address'}
+                </span>
+                <span className="cv-personal-value">
+                  {lang === 'km'
+                    ? 'ជោមចៅ ៣, ភ្នំពេញ'
+                    : lang === 'zh'
+                    ? '金边柴桢区'
+                    : 'Chaom Chau 3, Phnom Penh'}
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          {/* LANGUAGES */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">
+              {lang === 'km' ? 'ភាសា' : lang === 'zh' ? '语言能力' : 'LANGUAGES'}
+            </h2>
+            <div className="cv-lang-bar-list">
+              <div className="cv-lang-bar-item">
+                <div className="cv-lang-bar-header">
+                  <span className="cv-lang-bar-name">
+                    {lang === 'km' ? 'ភាសាខ្មែរ' : lang === 'zh' ? '高棉语' : 'Khmer'}
+                  </span>
+                  <span className="cv-lang-bar-pct">
+                    {lang === 'km' ? 'ភាសាកំណើត' : lang === 'zh' ? '母语' : 'Native'} · 100%
+                  </span>
+                </div>
+                <div className="cv-lang-bar-track">
+                  <div className="cv-lang-bar-fill" style={{ width: '100%' }} />
+                </div>
+              </div>
+              <div className="cv-lang-bar-item">
+                <div className="cv-lang-bar-header">
+                  <span className="cv-lang-bar-name">
+                    {lang === 'km' ? 'ភាសាអង់គ្លេស' : lang === 'zh' ? '英语' : 'English'}
+                  </span>
+                  <span className="cv-lang-bar-pct">
+                    {lang === 'km' ? 'ល្អ' : lang === 'zh' ? '良好' : 'Good'} · 80%
+                  </span>
+                </div>
+                <div className="cv-lang-bar-track">
+                  <div className="cv-lang-bar-fill" style={{ width: '80%' }} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* TOP SKILLS */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">
+              {lang === 'km' ? 'ជំនាញ' : lang === 'zh' ? '专业技能' : 'TOP SKILLS'}
+            </h2>
+            <div className="cv-skills-category">
+              <div className="cv-skills-cat-label">Frontend</div>
+              <div className="cv-skills-chips">
+                {['PHP', 'Laravel', 'React.js'].map((s) => (
+                  <span key={s} className="cv-skill-chip">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div className="cv-skills-category">
+              <div className="cv-skills-cat-label">Backend</div>
+              <div className="cv-skills-chips">
+                {['Python', 'Node.js', 'Java'].map((s) => (
+                  <span key={s} className="cv-skill-chip">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div className="cv-skills-category">
+              <div className="cv-skills-cat-label">Database</div>
+              <div className="cv-skills-chips">
+                {['MySQL', 'phpMyAdmin', 'DBMS'].map((s) => (
+                  <span key={s} className="cv-skill-chip">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div className="cv-skills-category">
+              <div className="cv-skills-cat-label">
+                {lang === 'km' ? 'ឧបករណ៍' : lang === 'zh' ? '工具与集成' : 'Tools & Integrations'}
+              </div>
+              <div className="cv-skills-chips">
+                {['KHQR/Payments', 'OpenAI', 'Docker', 'Git', 'REST APIs'].map((s) => (
+                  <span key={s} className="cv-skill-chip">{s}</span>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* TECHNICAL DEPTH */}
+          <section className="cv-aside-section">
+            <h2 className="cv-aside-title">
+              {lang === 'km'
+                ? 'ជំនាញបច្ចេកទេស'
+                : lang === 'zh'
+                ? '技术深度'
+                : 'TECHNICAL DEPTH'}
             </h2>
             <div className="cv-skills-rated-list">
               {skillsList.map((skill, idx) => (
@@ -211,87 +344,91 @@ const CV = () => {
               ))}
             </div>
           </section>
-
-          {/* LANGUAGES Section */}
-          <section className="cv-aside-section">
-            <h2 className="cv-aside-title">
-              {lang === 'km' ? 'ភាសាទំនាក់ទំនង' : lang === 'zh' ? '语言能力' : 'LANGUAGES'}
-            </h2>
-            <div className="cv-lang-list">
-              <div className="lang-entry">
-                <div className="lang-title">
-                  {lang === 'km' ? 'ភាសាខ្មែរ (Khmer)' : lang === 'zh' ? '高棉语 (Khmer)' : 'Khmer'}
-                </div>
-                <div className="lang-level">
-                  {lang === 'km' ? 'ភាសាកំណើត' : lang === 'zh' ? '母语 (Native)' : 'Native'}
-                </div>
-              </div>
-              <div className="lang-entry">
-                <div className="lang-title">
-                  {lang === 'km' ? 'ភាសាអង់គ្លេស (English)' : lang === 'zh' ? '英语 (English)' : 'English'}
-                </div>
-                <div className="lang-level">
-                  {lang === 'km' ? 'កម្រិតការងារល្អ' : lang === 'zh' ? '工作流利 (Working)' : 'Native / Working'}
-                </div>
-              </div>
-              <div className="lang-entry">
-                <div className="lang-title">
-                  {lang === 'km' ? 'ភាសាចិន (Mandarin)' : lang === 'zh' ? '中文 (Mandarin)' : 'Mandarin'}
-                </div>
-                <div className="lang-level">
-                  {lang === 'km' ? 'កម្រិតមធ្យម' : lang === 'zh' ? '中级日常沟通 (Intermediate)' : 'Intermediate'}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* PROJECTS Section in Sidebar */}
-          <section className="cv-aside-section">
-            <h2 className="cv-aside-title">
-              {lang === 'km' ? 'គម្រោងសំខាន់ៗ' : lang === 'zh' ? '主要项目' : 'PROJECTS'}
-            </h2>
-            <ul className="cv-contact-list cv-proj-bullets">
-              <li>
-                <span className="bullet-dot">•</span>
-                <span>CampusCore LMS (.NET 8 & Oracle)</span>
-              </li>
-              <li>
-                <span className="bullet-dot">•</span>
-                <span>Starbucks POS & Invoicing System</span>
-              </li>
-              <li>
-                <span className="bullet-dot">•</span>
-                <span>ROG E-Commerce & Admin Panel</span>
-              </li>
-              <li>
-                <span className="bullet-dot">•</span>
-                <span>Pizza Pasta Corner POS (JavaFX)</span>
-              </li>
-              <li>
-                <span className="bullet-dot">•</span>
-                <span>Bakong KHQR Payment Gateway</span>
-              </li>
-            </ul>
-          </section>
         </aside>
 
-        {/* Right Column (Clean White) */}
+        {/* ── RIGHT MAIN CONTENT ── */}
         <main className="cv-main-body-col">
-          {/* Header Candidate Name & Summary */}
+          {/* Header */}
           <header className="cv-main-header">
             <h1 className="cv-candidate-name">
-              {lang === 'km' ? 'ងួន គីមហុង' : lang === 'zh' ? '阮金洪 (Ngoun KimHong)' : 'Ngoun KimHong'}
+              {lang === 'km'
+                ? 'ងួន គីមហុង'
+                : lang === 'zh'
+                ? '阮金洪 (Ngoun KimHong)'
+                : 'Ngoun KimHong'}
             </h1>
-            <p className="cv-summary-text">
-              {t.cv.summary}
+            <p className="cv-candidate-subtitle">
+              {lang === 'km'
+                ? 'អ្នកអភិវឌ្ឍន៍សូហ្វវែរ · និស្សិត'
+                : lang === 'zh'
+                ? '软件开发者 · 学生'
+                : 'Software Developer · Student'}
             </p>
           </header>
 
-          {/* EXPERIENCE Section */}
+          {/* SUMMARY */}
+          <section className="cv-body-section">
+            <h2 className="cv-section-title">
+              {lang === 'km' ? 'សង្ខេប' : lang === 'zh' ? '个人简介' : 'SUMMARY'}
+            </h2>
+            <p className="cv-summary-text">
+              {lang === 'km'
+                ? 'និស្សិតឆ្នាំទី ៣ ឆមាសទី ២ ជំនាញវិស្វកម្មសូហ្វវែរ នៃសាកលវិទ្យាល័យ ប៊ែលធី អន្តរជាតិ កំពុងស្វែងរកការហ្វឹកហាត់ ឬតួនាទីជានិស្សិតប្រចាំការ។ ជាអ្នកសិក្សាដោយខ្លួនឯងតាំងពីឆ្នាំ ២០២៤ ដែលរៀនបានល្អបំផុតពីការសាងសង់ផលិតផលពិតប្រាកដ។ មានបទពិសោធន៍ជាក់ស្ដែងក្នុងការបង្កើត Payment APIs, Web Platforms, ហាងអនឡាញ និង Telegram Bots ស្វ័យប្រវត្តិ។'
+                : lang === 'zh'
+                ? '就读于贝尔泰国际大学软件工程专业大三第2学期，正在寻求实习或初级开发职位。自2024年起自学编程，擅长通过构建真实可用的产品来学习。具备构建支付API、Web平台、电商系统和Telegram自动化机器人的实践经验。熟悉全栈开发——前端、后端、REST API、数据库及KHQR支付集成。学习能力强，适应性好，能以高棉语（母语）和英语（良好）进行沟通。'
+                : 'Motivated third-year Software Engineering student (Year 3, Semester 2) at BELTEI International University, seeking an internship or junior developer role. Self-taught programmer since 2024 who learns best by building real, working products. Hands-on experience building payment APIs, web platforms, e-commerce store, and Telegram automation bots. Comfortable across the full stack — frontend, backend, REST APIs, databases, and QR/KHQR payment integration. Fast learner, adaptable; communicates in Khmer (native) and English (good working level).'}
+            </p>
+          </section>
+
+          {/* EXPERIENCE */}
           <section className="cv-body-section">
             <h2 className="cv-section-title">
               {lang === 'km' ? 'បទពិសោធន៍ការងារ' : lang === 'zh' ? '工作与开发经历' : 'EXPERIENCE'}
             </h2>
+
+            {/* Telegram Bot Developer — NEW entry first */}
+            <div className="cv-entry">
+              <div className="cv-entry-header">
+                <span className="cv-entry-role">
+                  {lang === 'km'
+                    ? 'អ្នកអភិវឌ្ឍ Telegram Bot — ស្វ័យប្រវត្តិ'
+                    : lang === 'zh'
+                    ? 'Telegram 机器人开发者 — 自动化'
+                    : 'Telegram Bot Developer — Automation'}
+                </span>
+                <span className="cv-entry-date">
+                  {lang === 'km' ? '២០២៤ – បច្ចុប្បន្ន' : lang === 'zh' ? '2024年 – 至今' : '2024 – Present'}
+                </span>
+              </div>
+              <div className="cv-entry-company">
+                {lang === 'km'
+                  ? 'គម្រោងផ្ទាល់ខ្លួន'
+                  : lang === 'zh'
+                  ? '个人项目'
+                  : 'Self-Built Project'}
+              </div>
+              <ul className="cv-entry-bullets">
+                {lang === 'km' ? (
+                  <>
+                    <li>Telegram bot ដែលស្វ័យប្រវត្តិការបញ្ជាទិញ ការទូទាត់ និងការជូនដំណឹងអតិថិជន — ប្តូរការជជែកទៅជាហាងបំរើខ្លួនឯងពេញលេញ។</li>
+                    <li>ដំណើរការ KHQR payment integration និង webhook ស្វ័យប្រវត្តិ។</li>
+                    <li>បង្កើតជាមួយ Python និង Telegram Bot API, deploy ដោយ webhook/polling modes។</li>
+                  </>
+                ) : lang === 'zh' ? (
+                  <>
+                    <li>一个自动化处理订单、付款和客户通知的Telegram机器人——将聊天转化为完整的自助商店。</li>
+                    <li>集成KHQR支付处理，通过webhook回调实现自动订单确认。</li>
+                    <li>使用Python和Telegram Bot API构建，支持webhook和polling两种部署模式。</li>
+                  </>
+                ) : (
+                  <>
+                    <li>A Telegram bot that automates orders, payments, and customer notifications — turning a chat into a full self-serve storefront.</li>
+                    <li>Integrated KHQR payment processing and automated order confirmation via webhook callbacks.</li>
+                    <li>Built with Python and the Telegram Bot API; deployed with webhook and polling modes.</li>
+                  </>
+                )}
+              </ul>
+            </div>
 
             {/* Job 1 */}
             <div className="cv-entry">
@@ -429,7 +566,7 @@ const CV = () => {
             </div>
           </section>
 
-          {/* EDUCATION Section */}
+          {/* EDUCATION */}
           <section className="cv-body-section">
             <h2 className="cv-section-title">
               {lang === 'km' ? 'ការអប់រំ និងការសិក្សា' : lang === 'zh' ? '教育与学术背景' : 'EDUCATION'}
@@ -444,7 +581,11 @@ const CV = () => {
                     : 'Bachelor of Science in Software Engineering'}
                 </span>
                 <span className="cv-entry-date">
-                  {lang === 'km' ? '២០២២ – បច្ចុប្បន្ន (បញ្ចប់ ២០២៦)' : lang === 'zh' ? '2022 – 至今 (预计 2026 年毕业)' : '2022 – Present (Exp. 2026)'}
+                  {lang === 'km'
+                    ? '២០២២ – បច្ចុប្បន្ន (បញ្ចប់ ២០២៦)'
+                    : lang === 'zh'
+                    ? '2022 – 至今 (预计 2026 年毕业)'
+                    : '2022 – Present (Exp. 2026)'}
                 </span>
               </div>
               <div className="cv-entry-company">
@@ -455,18 +596,16 @@ const CV = () => {
                   : 'BELTEI International University · Phnom Penh, Cambodia'}
               </div>
               <div className="cv-entry-subtext">
-                {lang === 'km' ? (
-                  'លទ្ធផលសិក្សាល្អប្រសើរ · ឆ្នាំទី៣, ឆមាសទី២។ មុខវិជ្ជាសំខាន់ៗ: Advanced OOP (Java & C#), Database Management Systems (Oracle & MySQL), Software Architecture & Design Patterns, Algorithms & Data Structures, Web Engineering។'
-                ) : lang === 'zh' ? (
-                  '优异学术表现 · 大三第2学期。主修课程：高级面向对象编程 (Java & C#)、数据库管理系统 (Oracle & MySQL)、软件架构与设计模式、算法与数据结构、Web 工程。'
-                ) : (
-                  'High Academic Standing · Year 3, Semester 2. Coursework: Advanced OOP (Java & C#), Database Management Systems (Oracle & MySQL), Software Architecture & Design Patterns, Algorithms & Data Structures, Web Engineering.'
-                )}
+                {lang === 'km'
+                  ? 'លទ្ធផលសិក្សាល្អប្រសើរ · ឆ្នាំទី៣, ឆមាសទី២។ មុខវិជ្ជាសំខាន់ៗ: Advanced OOP (Java & C#), Database Management Systems (Oracle & MySQL), Software Architecture & Design Patterns, Algorithms & Data Structures, Web Engineering។'
+                  : lang === 'zh'
+                  ? '优异学术表现 · 大三第2学期。主修课程：高级面向对象编程 (Java & C#)、数据库管理系统 (Oracle & MySQL)、软件架构与设计模式、算法与数据结构、Web 工程。'
+                  : 'High Academic Standing · Year 3, Semester 2. Coursework: Advanced OOP (Java & C#), Database Management Systems (Oracle & MySQL), Software Architecture & Design Patterns, Algorithms & Data Structures, Web Engineering.'}
               </div>
             </div>
           </section>
 
-          {/* CERTIFICATIONS Section */}
+          {/* CERTIFICATIONS */}
           <section className="cv-body-section">
             <h2 className="cv-section-title">
               {lang === 'km' ? 'វិញ្ញាបនបត្រ និងការបញ្ជាក់' : lang === 'zh' ? '专业资格认证' : 'CERTIFICATIONS'}
@@ -490,7 +629,7 @@ const CV = () => {
                 {lang === 'km' ? 'ឧសភា ២០២៤' : lang === 'zh' ? '2024年5月' : 'May 2024'}
               </div>
             </div>
-            <div className="cv-cert-item" style={{ marginTop: '0.65rem' }}>
+            <div className="cv-cert-item">
               <div className="cv-entry-role">
                 {lang === 'km'
                   ? 'Enterprise Application Development with C# .NET 8'
@@ -511,7 +650,7 @@ const CV = () => {
             </div>
           </section>
 
-          {/* REFERENCES Section */}
+          {/* REFERENCES */}
           <section className="cv-body-section">
             <h2 className="cv-section-title">
               {lang === 'km' ? 'បុគ្គលយោង / ទំនាក់ទំនង' : lang === 'zh' ? '学术推荐人' : 'REFERENCES'}
