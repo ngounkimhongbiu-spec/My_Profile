@@ -2,19 +2,32 @@
    CV PAGE — COMPLETE REWRITE
    ========================================================================== */
 
-/* MUST be first — do not remove ever */
+/* MUST be first — kills global dark body/html on CV route */
 html:has(.cv-page-container),
 body:has(.cv-page-container) {
-  background: #f1f5f9 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #091c34 !important;
+  background-color: #091c34 !important;
   background-image: none !important;
   overflow-x: hidden !important;
+  width: 100% !important;
+  min-height: 100% !important;
+}
+
+/* Kill any margin on #root when CV is showing */
+body:has(.cv-page-container) #root {
+  background: #091c34 !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 /* ──────────────── PAGE CONTAINER ──────────────── */
 .cv-page-container {
   min-height: 100vh;
   width: 100%;
-  background: #f1f5f9;
+  background: #091c34;
   padding: 2rem 1.5rem 4rem;
   display: flex;
   flex-direction: column;
@@ -22,6 +35,7 @@ body:has(.cv-page-container) {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   overflow-x: hidden;
+  margin: 0;
 }
 
 /* ──────────────── TOP ACTION BAR ──────────────── */
@@ -628,7 +642,11 @@ body:has(.cv-page-container) {
   html:has(.cv-page-container),
   body:has(.cv-page-container) {
     background: #091c34 !important;
+    background-color: #091c34 !important;
     background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
   }
 
   /* Page container: edge-to-edge, zero padding, dark navy */
@@ -636,6 +654,9 @@ body:has(.cv-page-container) {
     background: #091c34;
     padding: 0;
     align-items: stretch;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   /* Action bar: pinned to top, full width, dark navy */
