@@ -28,10 +28,10 @@ body:has(.cv-page-container) #root {
   min-height: 100vh;
   width: 100%;
   background: #091c34;
-  padding: 2rem 1.5rem 4rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -41,9 +41,12 @@ body:has(.cv-page-container) #root {
 /* ──────────────── TOP ACTION BAR ──────────────── */
 .cv-top-action-bar {
   width: 100%;
-  max-width: 860px;
-  margin-bottom: 1.25rem;
+  max-width: 100%;
+  margin-bottom: 0;
   box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .cv-bar-inner {
@@ -52,11 +55,12 @@ body:has(.cv-page-container) #root {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.6rem;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 0.65rem 1.15rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background: rgba(9, 28, 52, 0.97);
+  border: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 0;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
 .cv-back-button {
@@ -161,12 +165,12 @@ body:has(.cv-page-container) #root {
 /* ──────────────── CV SHEET ──────────────── */
 .cv-sheet {
   width: 100%;
-  max-width: 860px;
+  max-width: 1100px;
   background: #ffffff;
   display: grid;
-  grid-template-columns: 260px 1fr;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12), 0 20px 60px rgba(0, 0, 0, 0.08);
-  border-radius: 6px;
+  grid-template-columns: 280px 1fr;
+  box-shadow: none;
+  border-radius: 0;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -175,10 +179,11 @@ body:has(.cv-page-container) #root {
 .cv-sidebar-col {
   background: #0c2340;
   color: #ffffff;
-  padding: 2rem 1.4rem;
+  padding: 2.5rem 1.75rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  min-height: 100vh;
 }
 
 /* Profile photo */
@@ -429,11 +434,12 @@ body:has(.cv-page-container) #root {
 /* ──────────────── MAIN BODY ──────────────── */
 .cv-main-body-col {
   background: #ffffff;
-  padding: 2rem 2rem 1.75rem;
+  padding: 2.5rem 2.5rem 2rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
+  min-height: 100vh;
 }
 
 /* Main header */
@@ -659,14 +665,11 @@ body:has(.cv-page-container) #root {
     max-width: 100%;
   }
 
-  /* Action bar: pinned to top, full width, dark navy */
+  /* Action bar: full width, dark navy, no border-radius */
   .cv-top-action-bar {
     max-width: 100%;
     padding: 0;
     margin-bottom: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
   }
 
   .cv-bar-inner {
