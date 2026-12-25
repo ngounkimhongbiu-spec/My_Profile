@@ -15,7 +15,7 @@ import jsPDF from 'jspdf';
 import { useSound } from '../../context/SoundContext';
 import { useLanguage } from '../../context/LanguageContext';
 import ThemeToggle3D from '../ThemeToggle/ThemeToggle3D';
-import profileImg from '../../assets/profile.jpg';
+import profileImg from '../../assets/image.png';
 import './CV.css';
 
 const CV = () => {

@@ -11,7 +11,7 @@ import {
 } from 'react-icons/hi';
 import { useSound } from '../../context/SoundContext';
 import { useLanguage } from '../../context/LanguageContext';
-import profileImg from '../../assets/profile.jpg';
+import profileImg from '../../assets/image.png';
 import Robot3D from './Robot3D';
 import './Hero.css';
 
