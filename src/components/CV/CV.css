@@ -620,51 +620,253 @@ body:has(.cv-page-container) {
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — MOBILE FULL-BLEED DARK NAVY DESIGN
    ========================================================================== */
 @media (max-width: 768px) {
-  .cv-sheet {
-    grid-template-columns: 1fr;
+
+  /* Override html/body to deep dark navy on mobile */
+  html:has(.cv-page-container),
+  body:has(.cv-page-container) {
+    background: #091c34 !important;
+    background-image: none !important;
   }
 
-  .cv-sidebar-col {
-    padding: 1.5rem 1.25rem;
-  }
-
-  .cv-main-body-col {
-    padding: 1.5rem 1.25rem;
-  }
-
-  .cv-entry-header {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 480px) {
+  /* Page container: edge-to-edge, zero padding, dark navy */
   .cv-page-container {
-    padding: 1rem 0.75rem 3rem;
+    background: #091c34;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  /* Action bar: pinned to top, full width, dark navy */
+  .cv-top-action-bar {
+    max-width: 100%;
+    padding: 0;
+    margin-bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
 
   .cv-bar-inner {
-    padding: 0.5rem 0.7rem;
-    gap: 0.4rem;
+    background: rgba(9, 28, 52, 0.97);
+    border: none;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 0;
+    padding: 0.75rem 1.1rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5);
   }
 
-  .cv-lang-switch-btn span,
-  .cv-print-button span,
-  .cv-export-pdf-btn span {
-    display: none;
+  .cv-back-button {
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.15);
+    font-size: 0.82rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  /* CV Sheet: full width, no border radius, no shadow */
+  .cv-sheet {
+    grid-template-columns: 1fr;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Sidebar: full-bleed dark navy, centered content */
+  .cv-sidebar-col {
+    background: #091c34;
+    padding: 2.5rem 1.5rem 2rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Avatar: larger and prominent */
+  .cv-avatar-holder {
+    width: 140px;
+    height: 140px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35), 0 8px 32px rgba(0,0,0,0.6);
+    margin-bottom: 1.25rem;
+  }
+
+  .cv-sidebar-name {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.3rem;
+  }
+
+  .cv-sidebar-subtitle {
+    font-size: 0.88rem;
+    color: #4da3ff;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Section titles: left-aligned with cyan left border */
+  .cv-aside-title {
+    font-size: 0.82rem;
+    text-align: left;
+    letter-spacing: 0.12em;
+    padding-left: 0.6rem;
+    border-left: 3px solid #38bdf8;
+    margin-bottom: 0.9rem;
+    width: 100%;
+  }
+
+  /* Contact list: left-aligned, larger text */
+  .cv-contact-list {
+    text-align: left;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .cv-contact-list li {
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cv-contact-icon {
+    font-size: 1rem;
+    color: #38bdf8;
+    flex-shrink: 0;
+  }
+
+  .cv-contact-list a {
+    color: #e2e8f0;
+  }
+
+  /* Personal data: left-aligned */
+  .cv-personal-list {
+    text-align: left;
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .cv-personal-label {
+    font-size: 0.7rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .cv-personal-value {
+    font-size: 0.84rem;
+    color: #e2e8f0;
+  }
+
+  /* Language bars: full width */
+  .cv-lang-bar-list {
+    width: 100%;
+    text-align: left;
+    gap: 0.9rem;
+  }
+
+  .cv-lang-bar-name { font-size: 0.84rem; }
+  .cv-lang-bar-pct  { font-size: 0.76rem; }
+
+  .cv-lang-bar-track {
+    height: 8px;
+  }
+
+  .cv-lang-bar-fill {
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+  }
+
+  /* Skills chips: left-aligned */
+  .cv-skills-category { width: 100%; text-align: left; }
+  .cv-skill-chip { font-size: 0.74rem; padding: 0.25rem 0.6rem; }
+
+  /* Aside sections left-aligned */
+  .cv-aside-section {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Main content: dark navy on mobile too */
+  .cv-main-body-col {
+    background: #0d2444;
+    padding: 1.75rem 1.5rem;
+  }
+
+  /* Main header on dark background */
+  .cv-main-header {
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .cv-candidate-name {
-    font-size: 1.4rem;
+    color: #ffffff;
+    font-size: 1.5rem;
+  }
+
+  .cv-candidate-subtitle {
+    color: #4da3ff;
+    font-size: 0.88rem;
+  }
+
+  /* Section titles on dark */
+  .cv-section-title {
+    color: #ffffff;
+    border-left-color: #38bdf8;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Summary text on dark */
+  .cv-summary-text {
+    color: #cbd5e1;
+    font-size: 0.84rem;
+    text-align: left;
+    line-height: 1.65;
+  }
+
+  /* Entry styles on dark */
+  .cv-entry-role    { color: #ffffff; font-size: 0.86rem; }
+  .cv-entry-date    { color: #94a3b8; font-size: 0.76rem; }
+  .cv-entry-company { color: #64748b; font-size: 0.78rem; }
+  .cv-entry-bullets li { color: #cbd5e1; font-size: 0.8rem; line-height: 1.5; }
+  .cv-entry-subtext { color: #94a3b8; font-size: 0.78rem; }
+  .cv-entry-header  { flex-direction: column; gap: 0.15rem; }
+
+  /* Cert & reference on dark */
+  .cv-cert-date  { color: #64748b; }
+  .cv-ref-name   { color: #ffffff; }
+  .cv-ref-role   { color: #cbd5e1; }
+  .cv-ref-company { color: #94a3b8; }
+  .cv-ref-contact { color: #cbd5e1; }
+}
+
+@media (max-width: 480px) {
+  .cv-bar-inner {
+    padding: 0.65rem 0.9rem;
+    gap: 0.4rem;
+  }
+
+  /* Icon-only buttons on very small screens */
+  .cv-lang-switch-btn span,
+  .cv-print-button span {
+    display: none;
   }
 
   .cv-sidebar-col {
-    padding: 1.25rem 1rem;
+    padding: 2rem 1.25rem 1.75rem;
+  }
+
+  .cv-avatar-holder {
+    width: 125px;
+    height: 125px;
+  }
+
+  .cv-sidebar-name {
+    font-size: 1.3rem;
   }
 
   .cv-main-body-col {
-    padding: 1.25rem 1rem;
+    padding: 1.5rem 1.25rem;
   }
 }
