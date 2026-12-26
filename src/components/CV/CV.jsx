@@ -407,28 +407,99 @@ const CV = () => {
           <h2 className="cv-section-title">
             {lang === 'km' ? 'វិញ្ញាបនបត្រ' : lang === 'zh' ? '专业认证' : 'CERTIFICATIONS'}
           </h2>
+
+          {/* Certificate 1 — BELTEI Computer Training */}
           <div className="cv-cert-item">
-            <div className="cv-cert-name">
-              {lang === 'km'
-                ? 'Oracle Database Design & SQL Programming Specialist'
-                : lang === 'zh'
-                ? 'Oracle 数据库设计与 SQL 编程专家认证'
-                : 'Oracle Database Design & SQL Programming Specialist'}
+            <div className="cv-cert-header">
+              <div className="cv-cert-name">
+                {lang === 'km'
+                  ? 'វិញ្ញាបនបត្របញ្ចប់ការសិក្សា — ការបណ្តុះបណ្តាលកុំព្យូទ័រ'
+                  : lang === 'zh'
+                  ? '计算机培训课程结业证书'
+                  : 'Certificate of Completion — Computer Training Courses'}
+              </div>
+              <div className="cv-cert-date">
+                {lang === 'km' ? 'សីហា ១៨, ២០២៥' : lang === 'zh' ? '2025年8月18日' : 'August 18, 2025'}
+              </div>
             </div>
             <div className="cv-cert-org">
-              {lang === 'km' ? 'Oracle Academy' : lang === 'zh' ? 'Oracle Academy' : 'Oracle Academy'}
+              {lang === 'km'
+                ? 'សាកលវិទ្យាល័យ បែលធី អន្តរជាតិ · ភ្នំពេញ, កម្ពុជា'
+                : lang === 'zh'
+                ? '贝尔泰国际大学 · 金边，柬埔寨'
+                : 'BELTEI International University · Phnom Penh, Cambodia'}
             </div>
-            <div className="cv-cert-date">
-              {lang === 'km' ? 'ឧសភា ២០២៤' : lang === 'zh' ? '2024年5月' : 'May 2024'}
+            <div className="cv-cert-detail">
+              {lang === 'km'
+                ? 'Microsoft Word, Excel, PowerPoint, Internet & Email — ចេញដោយ LY NAVUTH (ប្រធានសាកលវិទ្យាល័យ) · Code No. 2515'
+                : lang === 'zh'
+                ? '课程涵盖：Microsoft Word、Excel、PowerPoint、互联网及电子邮件 — 由校长 LY NAVUTH 颁发 · 编号 2515'
+                : 'Subjects: Microsoft Word, Excel, PowerPoint, Internet & Email — Issued by President LY NAVUTH · Code No. 2515'}
             </div>
           </div>
+
+          {/* Certificate 2 — Academic Transcript 2024-2025 */}
           <div className="cv-cert-item">
-            <div className="cv-cert-name">
+            <div className="cv-cert-header">
+              <div className="cv-cert-name">
+                {lang === 'km'
+                  ? 'វិទ្យាសាស្ត្របរិញ្ញាបត្រ — ការអប់រំ GPA 3.32 / ២០២៤–២០២៥'
+                  : lang === 'zh'
+                  ? '学士学位学业成绩单 · GPA 3.32（2024–2025学年）'
+                  : 'Academic Transcript — GPA 3.32 · Academic Year 2024–2025'}
+              </div>
+              <div className="cv-cert-date">
+                {lang === 'km' ? '២០២៤ – ២០២៥' : lang === 'zh' ? '2024–2025学年' : '2024 – 2025'}
+              </div>
+            </div>
+            <div className="cv-cert-org">
               {lang === 'km'
-                ? 'Enterprise Application Development with C# .NET 8'
+                ? 'សាកលវិទ្យាល័យ បែលធី អន្តរជាតិ · ID: 059367'
                 : lang === 'zh'
-                ? 'C# .NET 8 企业级应用程序开发认证'
-                : 'Enterprise Application Development with C# .NET 8'}
+                ? '贝尔泰国际大学 · 学号：059367'
+                : 'BELTEI International University · Student ID: 059367'}
+            </div>
+            <div className="cv-cert-detail">
+              {lang === 'km'
+                ? 'មុខវិជ្ជា: English for Computer (B), Web-Based Development I (B), C++ Programming I & II (C), Computer Graphic Design I (C), Principles of Economics (A), Mathematics for Computing (D), Web Page Dynamic (C), Advanced MS Application (C), Practical Training (4 Credits)'
+                : lang === 'zh'
+                ? '课程成绩：计算机英语 (B)、Web开发基础I (B)、C++程序设计I & II (C)、计算机图形设计 (C)、经济学原理 (A)、计算数学 (D)、动态网页 (C)、高级MS应用 (C)、实训 (4学分)'
+                : 'Subjects: English for Computer (B), Web-Based Development I (B), C++ Programming I & II (C), Computer Graphic Design I (C), Principles of Economics (A), Mathematics for Computing (D), Web Page Dynamic (C), Advanced MS Application (C), Practical Training (4 Credits)'}
+            </div>
+          </div>
+
+          {/* Certificate 3 — Oracle */}
+          <div className="cv-cert-item">
+            <div className="cv-cert-header">
+              <div className="cv-cert-name">
+                {lang === 'km'
+                  ? 'Oracle Database Design & SQL Programming Specialist'
+                  : lang === 'zh'
+                  ? 'Oracle 数据库设计与 SQL 编程专家认证'
+                  : 'Oracle Database Design & SQL Programming Specialist'}
+              </div>
+              <div className="cv-cert-date">
+                {lang === 'km' ? 'ឧសភា ២០២៤' : lang === 'zh' ? '2024年5月' : 'May 2024'}
+              </div>
+            </div>
+            <div className="cv-cert-org">
+              {lang === 'km' ? 'Oracle Academy & Database Systems' : lang === 'zh' ? 'Oracle Academy' : 'Oracle Academy & Database Systems'}
+            </div>
+          </div>
+
+          {/* Certificate 4 — Microsoft .NET */}
+          <div className="cv-cert-item">
+            <div className="cv-cert-header">
+              <div className="cv-cert-name">
+                {lang === 'km'
+                  ? 'Enterprise Application Development with C# .NET 8'
+                  : lang === 'zh'
+                  ? 'C# .NET 8 企业级应用程序开发认证'
+                  : 'Enterprise Application Development with C# .NET 8'}
+              </div>
+              <div className="cv-cert-date">
+                {lang === 'km' ? 'សីហា ២០២៤' : lang === 'zh' ? '2024年8月' : 'August 2024'}
+              </div>
             </div>
             <div className="cv-cert-org">
               {lang === 'km'
@@ -437,10 +508,8 @@ const CV = () => {
                 ? '微软 .NET Framework 技术认证'
                 : 'Microsoft .NET Framework Technologies'}
             </div>
-            <div className="cv-cert-date">
-              {lang === 'km' ? 'សីហា ២០២៤' : lang === 'zh' ? '2024年8月' : 'August 2024'}
-            </div>
           </div>
+
         </section>
 
         {/* TOP SKILLS */}

@@ -430,29 +430,55 @@ body:has(.cv-page-container) #root {
 
 /* ──────────────── CERTIFICATIONS ──────────────── */
 .cv-cert-item {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f0fdf4;
 }
 
 .cv-cert-item:last-child {
   margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Header row: name left, date right */
+.cv-cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
 }
 
 .cv-cert-name {
   font-size: 0.85rem;
   font-weight: 700;
   color: #111827;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.cv-cert-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-style: italic;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 0.1rem;
 }
 
 .cv-cert-org {
   font-size: 0.8rem;
   color: #2a9d8f;
-  font-weight: 500;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
 }
 
-.cv-cert-date {
+.cv-cert-detail {
   font-size: 0.76rem;
-  color: #9ca3af;
-  font-style: italic;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 0.2rem;
 }
 
 /* ──────────────── REFERENCES ──────────────── */
