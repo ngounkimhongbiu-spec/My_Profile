@@ -468,47 +468,8 @@ const CV = () => {
             </div>
           </div>
 
-          {/* Certificate 3 — Oracle */}
-          <div className="cv-cert-item">
-            <div className="cv-cert-header">
-              <div className="cv-cert-name">
-                {lang === 'km'
-                  ? 'Oracle Database Design & SQL Programming Specialist'
-                  : lang === 'zh'
-                  ? 'Oracle 数据库设计与 SQL 编程专家认证'
-                  : 'Oracle Database Design & SQL Programming Specialist'}
-              </div>
-              <div className="cv-cert-date">
-                {lang === 'km' ? 'ឧសភា ២០២៤' : lang === 'zh' ? '2024年5月' : 'May 2024'}
-              </div>
-            </div>
-            <div className="cv-cert-org">
-              {lang === 'km' ? 'Oracle Academy & Database Systems' : lang === 'zh' ? 'Oracle Academy' : 'Oracle Academy & Database Systems'}
-            </div>
-          </div>
-
-          {/* Certificate 4 — Microsoft .NET */}
-          <div className="cv-cert-item">
-            <div className="cv-cert-header">
-              <div className="cv-cert-name">
-                {lang === 'km'
-                  ? 'Enterprise Application Development with C# .NET 8'
-                  : lang === 'zh'
-                  ? 'C# .NET 8 企业级应用程序开发认证'
-                  : 'Enterprise Application Development with C# .NET 8'}
-              </div>
-              <div className="cv-cert-date">
-                {lang === 'km' ? 'សីហា ២០២៤' : lang === 'zh' ? '2024年8月' : 'August 2024'}
-              </div>
-            </div>
-            <div className="cv-cert-org">
-              {lang === 'km'
-                ? 'Microsoft .NET Framework Technologies'
-                : lang === 'zh'
-                ? '微软 .NET Framework 技术认证'
-                : 'Microsoft .NET Framework Technologies'}
-            </div>
-          </div>
+          {/* Certificate 3 — Oracle — REMOVED */}
+          {/* Certificate 4 — Microsoft .NET — REMOVED */}
 
         </section>
 
